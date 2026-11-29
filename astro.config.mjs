@@ -11,8 +11,10 @@ const calcConfirmed =
 
 // https://astro.build/config
 export default defineConfig({
-  // Domain produksi: dipakai untuk canonical, gambar OG, dan sitemap.
-  site: 'https://bangunasa.com',
+  // Domain produksi: dipakai untuk canonical, gambar OG, dan sitemap. Pratinjau GitHub Pages mengisi SITE_URL dan SITE_BASE
+  // lewat .github/workflows/pages.yml; tanpa keduanya, hasilnya untuk bangunasa.com.
+  site: process.env.SITE_URL || 'https://bangunasa.com',
+  base: process.env.SITE_BASE || '/',
   // Dua bahasa: Indonesia di "/" (utama) dan Inggris di "/en/". Teks ada di src/i18n.
   i18n: {
     defaultLocale: 'id',
