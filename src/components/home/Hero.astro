@@ -95,12 +95,20 @@ const hasVideo = Boolean(hd || sd);
       video.remove();
       return;
     }
-    if (!video.getAttribute('src')) video.src = src;
+    // Unduhan video dimulai setelah halaman selesai dimuat dan browser lengang, supaya foto hero dan isi halaman didahulukan.
+    const start = () => {
+      if (!video.isConnected) return;
+      if (!video.getAttribute('src')) video.src = src;
+      video.play().catch(() => {});
+    };
+    const later = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200);
+    if (document.readyState === 'complete') later();
+    else addEventListener('load', later, { once: true });
     // Fade video in only once frames are really playing; until then the photo is visible.
     const reveal = () => video.classList.add('is-playing');
     if (!video.paused && video.currentTime > 0) reveal();
     else video.addEventListener('playing', reveal, { once: true });
-    video.play().catch(() => {});
     // Hemat baterai: jeda saat hero di luar layar.
     // Hero tetap "terlihat" bagi browser saat tertutup section di atasnya, jadi cek juga posisi tirai itu.
     const covered = () => (document.querySelector('[data-curtain]')?.getBoundingClientRect().top ?? 1) <= 0;

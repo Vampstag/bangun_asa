@@ -8,10 +8,10 @@ export const id = {
   lang: 'id',
   ogLocale: 'id_ID',
   meta: {
-    tagline: 'Jasa Konstruksi di Tuban dan Malang, Jawa Timur',
+    tagline: 'Jasa Konstruksi di Tuban dan Malang',
     slogan: 'Membangun Asa Menjadi Nyata',
     description:
-      'Jasa konstruksi untuk pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial, berbasis di Tuban dan Malang, Jawa Timur. Dipercaya 200+ klien, dengan proses yang transparan dan dapat dipertanggungjawabkan.',
+      'Jasa pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial, di Tuban dan Malang, Jawa Timur. Dipercaya 200+ klien, proses transparan.',
     areaServed: ['Jawa Timur', 'Jawa Tengah', 'Jawa Barat'],
   },
   nav: [
@@ -24,6 +24,7 @@ export const id = {
   navCta: { label: 'Konsultasi Gratis', href: '/#kontak' },
   ui: {
     home: 'beranda',
+    skip: 'Lewati ke isi halaman',
     mainNav: 'Utama',
     menuOpen: 'Buka menu',
     menuClose: 'Tutup menu',
@@ -107,8 +108,8 @@ export const id = {
     navigation: 'Navigasi',
     contact: 'Hubungi kami',
     follow: 'Ikuti',
-    headOffice: 'Head Office · Tuban',
-    office: 'Office · Malang',
+    headOffice: 'Kantor pusat · Tuban',
+    office: 'Kantor · Malang',
     privacy: 'Kebijakan privasi',
     cookies: 'Pengaturan cookie',
   },
@@ -219,7 +220,7 @@ export const id = {
       meta: {
         title: 'Layanan',
         description:
-          'Pembangunan unit baru dan jasa renovasi (sebagian maupun total) untuk rumah tinggal hingga bangunan komersial oleh Bangun Asa Konstruksi, dengan proses yang transparan dan tim yang terintegrasi.',
+          'Pembangunan unit baru dan jasa renovasi, sebagian maupun total, untuk rumah tinggal hingga bangunan komersial. Prosesnya transparan, timnya terintegrasi.',
       },
       title: 'Dari Rumah hingga|Ruang Usaha,|Dibangun Benar',
       lead: 'Dua layanan, satu standar kerja: proses yang terencana dan transparan, tim yang terintegrasi, dan kualitas yang dapat dipertanggungjawabkan, dari perencanaan hingga bangunan siap digunakan.',
@@ -248,7 +249,7 @@ export const id = {
       meta: {
         title: 'Tentang Kami',
         description:
-          'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi untuk rumah tinggal hingga bangunan komersial, berkantor di Tuban dan Malang, dengan proses yang transparan dan dapat dipertanggungjawabkan.',
+          'Bangun Asa Konstruksi, perusahaan jasa konstruksi berkantor di Tuban dan Malang. Proses transparan dari rumah tinggal sampai bangunan komersial.',
       },
       title: 'Setiap Bangunan|Punya Cerita',
       lead: 'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi yang hadir dengan keyakinan bahwa setiap bangunan memiliki cerita di baliknya.',
@@ -351,7 +352,7 @@ export const id = {
       meta: {
         title: 'Kalkulator Estimasi Biaya',
         description:
-          'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya. Dasar hitungannya terbuka: harga pasar, koefisien lantai resmi, dan indeks biaya BPS tiap daerah.',
+          'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya, berdasarkan harga pasar, koefisien lantai resmi, dan indeks biaya BPS.',
       },
       title: 'Berapa Biaya|Rumah Impian Anda?',
       lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya bisa Anda lihat. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',

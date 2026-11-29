@@ -84,7 +84,8 @@ const jsonLd = {
     <meta name="theme-color" content="#F7F6F3" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* pratinjau GitHub Pages (PUBLIC_DEMO=1) tidak boleh diindeks agar tidak bersaing dengan domain asli */}
+    {(noindex || import.meta.env.PUBLIC_DEMO === '1') && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
@@ -145,6 +146,9 @@ const jsonLd = {
     <Analytics />
   </head>
   <body>
+    <a class="skip" href="#top" data-skip>
+      {d.ui.skip}
+    </a>
     <Preloader />
     <slot />
     <WhatsAppButton />

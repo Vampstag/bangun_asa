@@ -140,6 +140,14 @@ function initMotion(): () => void {
     (e) => {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       if (!a) return;
+      if (a.hasAttribute('data-skip')) {
+        // lompat melewati header: fokus pindah ke isi halaman, tab berikutnya langsung ke tautan pertama di dalamnya
+        e.preventDefault();
+        const main = $('main');
+        main?.setAttribute('tabindex', '-1');
+        main?.focus({ preventScroll: true });
+        return;
+      }
       const id = a.getAttribute('href') ?? '';
       if (id.length < 2 && id !== '#top') return;
       const target = id === '#top' ? document.body : $(id);

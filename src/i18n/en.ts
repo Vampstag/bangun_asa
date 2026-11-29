@@ -8,10 +8,10 @@ export const en: Dict = {
   lang: 'en',
   ogLocale: 'en_US',
   meta: {
-    tagline: 'Construction Services in Tuban and Malang, East Java',
+    tagline: 'Construction Services in Tuban and Malang',
     slogan: 'Building Hope Into Reality',
     description:
-      'Construction services for new builds and renovations, from homes to commercial buildings, based in Tuban and Malang, East Java. Trusted by 200+ clients, with a transparent and accountable process.',
+      'New builds and renovations, from homes to commercial buildings, in Tuban and Malang, East Java. Trusted by 200+ clients, with a transparent process.',
     areaServed: ['East Java', 'Central Java', 'West Java'],
   },
   nav: [
@@ -24,6 +24,7 @@ export const en: Dict = {
   navCta: { label: 'Free Consultation', href: '/#kontak' },
   ui: {
     home: 'home',
+    skip: 'Skip to content',
     mainNav: 'Main',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -225,7 +226,7 @@ export const en: Dict = {
       meta: {
         title: 'Services',
         description:
-          'New builds and renovation services (partial or total) for homes through commercial buildings by Bangun Asa Konstruksi, with a transparent process and an integrated team.',
+          'New builds and renovations, partial or total, for homes through commercial buildings. A transparent process and an integrated team.',
       },
       title: 'From Homes to|Workplaces,|Built Right',
       lead: 'Two services, one standard of work: a planned and transparent process, an integrated team, and quality you can stand behind, from planning until the building is ready to use.',
@@ -254,7 +255,7 @@ export const en: Dict = {
       meta: {
         title: 'About Us',
         description:
-          'Bangun Asa Konstruksi is a construction company for homes through commercial buildings, with offices in Tuban and Malang and a transparent, accountable process.',
+          'Bangun Asa Konstruksi, a construction company with offices in Tuban and Malang. A transparent process from homes to commercial buildings.',
       },
       title: 'Every Building|Has a Story',
       lead: 'Bangun Asa Konstruksi is a construction company founded on the belief that every building has a story behind it.',
