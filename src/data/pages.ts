@@ -64,7 +64,6 @@ export function getPages(lang?: string) {
       /** Judul dan ringkasan tiap layanan dipakai bersama dengan beranda. */
       items: services.items.map((s, i) => ({
         ...s,
-        tag: p.pages.services.tags[i],
         scope: p.pages.services.scopes[i],
       })),
       cta: services.cta,

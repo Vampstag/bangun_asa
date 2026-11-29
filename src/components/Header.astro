@@ -23,7 +23,7 @@ const menu = [...nav, { label: d.ui.menuContact, href: contactHref }];
 ---
 
 <header class:list={['hdr', { 'on-dark': theme === 'dark' }]} data-hdr>
-  <a class="logo" href={href('/', here)} aria-label={`${SITE.brand} — ${d.ui.home}`}>
+  <a class="logo" href={href('/', here)} aria-label={`${SITE.brand}, ${d.ui.home}`}>
     <!-- Dua varian logo; CSS memilih salah satunya sesuai latar (terang/gelap). -->
     <Image class="logo__img logo__img--dark" src={logo} alt="" height={68} loading="eager" />
     <Image class="logo__img logo__img--light" src={logoLight} alt="" height={68} loading="eager" />

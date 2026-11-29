@@ -8,6 +8,8 @@
  * Pelacakan: setiap klik WhatsApp, telepon, kirim form, kalkulator, sosial, dan peta dikirim ke GA4, TikTok Pixel, dan
  * Meta Pixel bila ID-nya diisi (dashboard, "Pelacakan iklan dan statistik"). Isian pribadi (nama, lokasi) tidak dikirim.
  */
+import { hitEvent, hitView } from './hit';
+
 interface Cs {
   name: string;
   tel: string;
@@ -92,6 +94,7 @@ const META: Record<string, string> = { whatsapp_click: 'Contact', phone_click: '
 export function track(name: string, params: Record<string, string> = {}) {
   const w = window as Tags;
   const data = { page: location.pathname, ...params };
+  hitEvent(name, params);
   (w.__baEvents ??= []).push({ name, params: data });
   if (import.meta.env.DEV) console.debug('[lacak]', name, data);
   w.gtag?.('event', name, data);
@@ -134,6 +137,7 @@ document.addEventListener('astro:page-load', () => {
   calcSeen = false;
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"], a[href^="tel:"]')) route(a);
   const w = window as Tags;
+  hitView();
   w.gtag?.('event', 'page_view', { page_location: location.href, page_title: document.title });
   w.ttq?.page();
   w.fbq?.('track', 'PageView');

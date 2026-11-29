@@ -5,25 +5,23 @@ Untuk developer. Panduan untuk editor non-IT ada di [PANDUAN-EDITOR.md](PANDUAN-
 ## Cara kerjanya
 
 ```
-Editor login di bangunasa.com/admin  →  simpan  →  commit otomatis ke GitHub
+Editor login di bangunasa.com/admin  →  Terbitkan  →  API PHP membuat commit ke GitHub
         →  GitHub Actions: cek + build  →  unggah via FTP ke cPanel  →  situs terbarui (± 2 menit)
 ```
 
-- Dashboard: [Sveltia CMS](https://sveltiacms.app/) (gratis, open source, kompatibel dengan Decap CMS). Berkas aplikasinya disalin dari `node_modules` ke `public/admin/` oleh `tools/sync-cms.cjs` (otomatis saat `npm run dev` dan `npm run build`).
-- Isi yang bisa diedit tersimpan sebagai file JSON di `src/data/content/`:
-  - `projects.json`: daftar proyek (Karya terpilih)
-  - `testimonials.json`: testimoni
-  - `settings.json`: alamat, nomor CS, Instagram, TikTok
+- Dashboard admin buatan sendiri: halaman Astro di `src/pages/admin/` dan API PHP kecil di `public/admin/api/`. Login dengan username dan password,
+  tampilan sesuai merek, gratis. **Cara memasang, menguji, dan mengamankannya: [PANDUAN-ADMIN-DEPLOY.md](PANDUAN-ADMIN-DEPLOY.md).**
+- Isi yang bisa diedit tersimpan sebagai file JSON di `src/data/content/`: `copy.json` (teks halaman per bahasa, ditimpakan ke kamus bawaan di `src/i18n`),
+  `projects.json`, `testimonials.json`, `settings.json` (alamat, nomor CS, sosial), `calculator.json`, dan `tracking.json`.
 - Foto unggahan masuk ke `src/assets/uploads/` dan dioptimasi otomatis saat build.
-- Konfigurasi form dashboard: `public/admin/config.yml`.
-- Tidak ada server atau database tambahan, jadi tidak ada backend yang bisa diretas. Hak mengubah konten = hak tulis di repo GitHub.
+- Situs tetap statis; yang berjalan sebagai PHP hanya `/admin/api/`. Hak mengubah konten = punya akun admin; token GitHub yang memegang hak tulis ke repo hanya ada di server.
 - Kalau konten yang disimpan merusak situs (mis. JSON rusak), langkah `npm run verify` di GitHub Actions gagal dan **tidak ada yang terunggah**; situs yang sedang tayang tetap aman.
 
 ## 1. Repo GitHub
 
 Repo: https://github.com/Vampstag/bangun_asa. Folder `bangun-asa-web` sudah diinisialisasi sebagai repo git (cabang `main`) dan repo itu terpasang sebagai `origin`.
 
-> Folder induk `05_Bangun Asa` juga punya repo git kosong (tanpa commit) yang berisi `heritage-template/`. **Jangan pakai repo itu.** Repo proyek ini ada di dalam `bangun-asa-web` (akar repo = folder ini), karena path di `config.yml` dan workflow mengasumsikan itu. Jangan unggah `heritage-template/` ke GitHub.
+> Folder induk `05_Bangun Asa` juga punya repo git kosong (tanpa commit) yang berisi `heritage-template/`. **Jangan pakai repo itu.** Repo proyek ini ada di dalam `bangun-asa-web` (akar repo = folder ini), karena path di API admin dan workflow mengasumsikan itu. Jangan unggah `heritage-template/` ke GitHub.
 
 Commit pertama dan push (dijalankan dari folder `bangun-asa-web`):
 
@@ -57,39 +55,17 @@ Server klien sekarang berisi situs PHP lama. Deploy hanya **menambah/menimpa** f
 4. `public/.htaccess` mengalihkan alamat lama (`portfolio.php`, `testimonial.php`, `services.php`, dll.) ke bagian yang setara di situs baru. Aktifkan paksa HTTPS di file itu setelah SSL menyala.
 5. Pastikan dashboard admin PHP lama dimatikan atau dihapus; login `admin` bawaan-nya lemah.
 
-## 3. Login dashboard (GitHub OAuth)
+## 3. Login dashboard dan akun editor
 
-GitHub tidak mengizinkan login langsung dari situs statis, jadi perlu **satu layanan kecil gratis** sebagai perantara. Yang paling umum dan gratis: Cloudflare Worker `sveltia-cms-auth`.
-
-1. Daftar Cloudflare (gratis) dan deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) mengikuti README resminya (ikuti langkah di sana karena bisa berubah). Hasilnya alamat `https://NAMA.AKUN.workers.dev`.
-2. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**:
-   - Homepage URL: `https://bangunasa.com`
-   - Authorization callback URL: `https://NAMA.AKUN.workers.dev/callback`
-   - Simpan *Client ID* dan buat *Client secret*.
-3. Isi `GITHUB_CLIENT_ID` dan `GITHUB_CLIENT_SECRET` sebagai secret di Worker (ikuti README). Disarankan batasi `ALLOWED_DOMAINS` ke `bangunasa.com`.
-4. Edit `public/admin/config.yml`:
-   ```yaml
-   backend:
-     repo: PEMILIK/NAMA-REPO
-     base_url: https://NAMA.AKUN.workers.dev
-   ```
-5. Commit dan push. Buka `https://bangunasa.com/admin/` → **Sign in with GitHub**.
-
-Alternatif untuk uji lokal tanpa Worker: jalankan `npm run dev`, buka `http://localhost:4321/admin/index.html` (di server dev Astro alamat `/admin/` tanpa `index.html` belum jalan; di cPanel normal), di Chrome/Edge pilih **Work with Local Repository** lalu pilih folder `bangun-asa-web`. Perubahan langsung tertulis ke file lokal (belum di-commit).
-
-## 4. Menambah editor
-
-- Editor perlu **akun GitHub gratis** dan diundang sebagai *Collaborator* (hak **Write**) di repo: repo → *Settings → Collaborators*.
-- **Akun GitHub boleh didaftarkan dengan email domain** (mis. `nama@bangunasa.com`). Tetapi login dashboard tetap lewat tombol GitHub; belum ada login "langsung pakai email domain" tanpa GitHub pada setup gratis ini.
-- Kalau nanti editor menolak akun GitHub, pilihannya layanan login perantara berbayar/terhosting (mis. DecapBridge) atau membangun login sendiri. Itu perubahan terpisah.
-- Aktifkan verifikasi 2 langkah di akun GitHub pemilik repo dan editor.
+Login memakai username dan password milik admin sendiri (bukan akun GitHub), jadi **tidak perlu Cloudflare Worker, OAuth App, atau mengundang
+editor ke repo**. Cara memasang dan menambah akun: [PANDUAN-ADMIN-DEPLOY.md](PANDUAN-ADMIN-DEPLOY.md), bagian "Pasang di server".
 
 ## 5. Operasional
 
-- **Membatalkan kesalahan**: repo → *Commits* → pilih commit konten yang salah → *Revert*. Deploy otomatis berjalan lagi.
+- **Membatalkan kesalahan**: menu **Riwayat perubahan** di admin (Pulihkan), atau repo → *Commits* → pilih commit konten yang salah → *Revert*. Deploy otomatis berjalan lagi.
 - **Deploy gagal**: lihat tab *Actions*; pesan error menunjukkan apakah itu konten rusak, FTP salah, atau hal lain.
-- **Menambah isi yang bisa diedit** (mis. artikel/blog): tambah koleksi di `public/admin/config.yml`, buat file datanya, dan baca di kode seperti `src/data/testimonials.ts`.
-- Bagian lain situs (teks section, layanan, FAQ, tim) masih ada di `src/i18n/id.ts` dan `en.ts`. Itu belum lewat dashboard; ubah lewat developer, atau pindahkan ke dashboard secara bertahap.
+- **Menambah isi yang bisa diedit**: lihat "Menambah kolom atau halaman yang bisa diedit" di [PANDUAN-ADMIN-DEPLOY.md](PANDUAN-ADMIN-DEPLOY.md).
+- Teks halaman (hero, layanan, FAQ, tentang, dan lainnya) bisa diedit lewat menu **Halaman** di admin. Yang masih lewat developer: nama tim (ada di dalam foto), tata letak, dan warna.
 
 ## 6. Media sosial: video TikTok otomatis
 
@@ -148,6 +124,6 @@ halaman berganti menjadi tarif yang ditetapkan tim. Teks spesifikasi tiap finish
 
 ## Keamanan
 
-- Jangan menaruh kredensial (FTP, cPanel, database, OAuth secret) di repo, di `config.yml`, atau di chat. Hanya di GitHub Secrets / secret Worker.
+- Jangan menaruh kredensial (FTP, cPanel, token GitHub, password) di repo atau di chat. Hanya di GitHub Secrets (FTP) dan berkas konfigurasi admin di luar `public_html` (token GitHub, hash password).
 - Password hosting klien yang sama atau mirip di banyak akun harus diganti, dan verifikasi 2 langkah diaktifkan di email dan akun hosting.
-- `/admin/` ditandai `noindex` dan diblok di `robots.txt`. Itu bukan pengaman: pengamannya adalah login GitHub dan hak tulis repo.
+- `/admin/` ditandai `noindex` dan diblok di `robots.txt`. Itu bukan pengaman: pengamannya adalah login admin dan token GitHub yang hanya ada di server. Rincian: [PANDUAN-ADMIN-DEPLOY.md](PANDUAN-ADMIN-DEPLOY.md), bagian Keamanan.

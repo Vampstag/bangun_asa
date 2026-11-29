@@ -1,0 +1,150 @@
+---
+/**
+ * Hero halaman Tentang: logo resmi Bangun Asa versi 3D, satu layar penuh di latar gelap dengan sorot merah lembut, tanpa
+ * teks lain (judul halaman ada di bagian cerita tepat di bawahnya). Bentuk logo ditelusuri dari file resmi, lihat
+ * tools/trace-logo.cjs.
+ */
+import { SITE, langOf } from '../../data/site';
+import { t } from '../../i18n';
+import Badge3D from '../home/Badge3D.astro';
+
+const ui = t(langOf(Astro.url.pathname)).ui;
+---
+
+<section class="abh" data-theme="dark" aria-label={SITE.brand}>
+  <div class="wrap">
+    <Badge3D kind="logo" label={`Logo ${SITE.brand}`} class="abh__logo" />
+  </div>
+  {/* petunjuk bahwa halaman berlanjut; diketuk meluncur ke cerita di bawah (motion.ts) */}
+  <a class="abh__cue" href="#cerita">
+    <span>{ui.scrollDown}</span>
+    <svg
+      viewBox="0 0 12 12"
+      width="12"
+      height="12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+    </svg>
+  </a>
+</section>
+
+<style is:global>
+  .abh {
+    position: relative;
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    padding-top: 76px; /* ruang header, supaya logo berada di tengah bagian yang terlihat */
+    background: radial-gradient(62% 52% at 50% 52%, rgba(248, 19, 45, 0.17), transparent 74%), var(--dark);
+  }
+  .abh__cue {
+    position: absolute;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    translate: -50% 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: rgba(247, 246, 243, 0.6);
+    transition:
+      color 0.3s ease,
+      opacity 0.4s ease,
+      visibility 0s;
+  }
+  /* sudah menggulir: petunjuknya tidak diperlukan lagi, hilang. Muncul lagi bila kembali ke atas. */
+  .abh__cue.is-away {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      color 0.3s ease,
+      opacity 0.4s ease,
+      visibility 0s 0.4s;
+  }
+  .abh__cue:hover {
+    color: #fff;
+  }
+  /* tulisan terang-redup pelan, panah turun sedikit; tanpa garis. Mati bila pengguna memilih kurangi gerak. */
+  @media (prefers-reduced-motion: no-preference) {
+    .abh__cue span {
+      animation: abh-breathe 2.4s ease-in-out infinite;
+    }
+    .abh__cue svg {
+      animation: abh-nudge 2.4s ease-in-out infinite;
+    }
+  }
+  @keyframes abh-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes abh-nudge {
+    0%,
+    100% {
+      translate: 0 -2px;
+    }
+    50% {
+      translate: 0 4px;
+    }
+  }
+  /* tanpa lebar penuh, pembungkus di dalam grid menyusut menjadi nol */
+  .abh > .wrap {
+    width: 100%;
+  }
+  .abh .abh__logo {
+    height: min(72svh, 660px);
+  }
+  @media (max-width: 900px) {
+    .abh {
+      /* ruang untuk petunjuk geser di bawah logo */
+      padding-bottom: 76px;
+    }
+    .abh .abh__logo {
+      /* susunan logo sama dengan desktop (mendatar): kanvas cukup setinggi logo + ruang untuk miring */
+      height: clamp(200px, 54vw, 320px);
+    }
+  }
+  /* layar pendek (mis. HP dimiringkan): logo dan garis diperkecil supaya petunjuk tetap di layar pertama.
+     Ditaruh paling bawah supaya mengalahkan ukuran di atas. */
+  @media (max-height: 520px) {
+    .abh {
+      padding-top: 64px;
+      padding-bottom: 66px;
+    }
+    .abh .abh__logo {
+      height: calc(100svh - 130px);
+    }
+    .abh__cue {
+      bottom: 4px;
+    }
+  }
+</style>
+
+<script>
+  // Dipasang ulang setiap halaman dimuat (termasuk setelah transisi halaman Astro).
+  document.addEventListener('astro:page-load', () => {
+    const cue = document.querySelector<HTMLElement>('.abh__cue');
+    if (!cue) return;
+    const update = () => cue.classList.toggle('is-away', window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', update), { once: true });
+  });
+</script>

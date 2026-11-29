@@ -7,7 +7,7 @@ import { t } from '../i18n';
  * sebelum pengunjung menekan tombol. Tautan petunjuk arah selalu tersedia tanpa JavaScript.
  */
 const d = t(langOf(Astro.url.pathname));
-const { address, map } = SITE.contact;
+const { map } = SITE.contact;
 const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(map.destination)}`;
 ---
 
@@ -29,7 +29,6 @@ const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURICo
     </button>
   </div>
   <div class="map__meta">
-    <p>{address}</p>
     <p class="map__links">
       <a href={dirUrl} target="_blank" rel="noopener">
         {d.map.directions}

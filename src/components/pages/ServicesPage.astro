@@ -1,7 +1,7 @@
 ---
 /**
- * Halaman Layanan (/services dan /en/services), pola Heritage: hero foto, kartu "termasuk di setiap layanan",
- * kartu layanan beserta cakupannya, cara kerja 7 langkah, FAQ, ajakan, form.
+ * Halaman Layanan (/services dan /en/services): hero foto, kartu dua layanan beserta cakupannya dan model 3D,
+ * cara kerja 7 langkah, FAQ, form.
  */
 import Layout from '../../layouts/Layout.astro';
 import Header from '../Header.astro';
@@ -12,7 +12,6 @@ import QuoteForm from '../QuoteForm.astro';
 import SectionHead from '../SectionHead.astro';
 import Faq from '../home/Faq.astro';
 import PageHeroH from './PageHeroH.astro';
-import CtaPhoto from './CtaPhoto.astro';
 import Process from '../home/Process.astro';
 import Model3D from '../home/Model3D.astro';
 import HBtn from './HBtn.astro';
@@ -22,15 +21,13 @@ import { getPages } from '../../data/pages';
 import { t } from '../../i18n';
 import type { IconName } from '../../data/icons';
 import heroImage from '../../assets/real/proyek-4.webp';
-import bandImage from '../../assets/real/proyek-1.webp';
 
 const lang = langOf(Astro.url.pathname);
 const { services: S } = getPages(lang);
-const includedIcons: IconName[] = ['consult', 'eye', 'plan', 'quality'];
-const serviceIcons: IconName[] = ['home', 'tools', 'layout', 'shop'];
-// Pilihan "jenis proyek" di form yang diisi otomatis: rumah, renovasi, renovasi, ruko.
-const prefill = [0, 5, 5, 1];
-const models = ['new', 'renovation', 'total', 'commercial'] as const;
+const serviceIcons: IconName[] = ['home', 'tools'];
+// Pilihan "jenis proyek" di form yang diisi otomatis: rumah tinggal (unit baru), renovasi.
+const prefill = [0, 5];
+const models = ['new', 'renovation'] as const;
 ---
 
 <Layout title={S.meta.title} description={S.meta.description}>
@@ -42,25 +39,6 @@ const models = ['new', 'renovation', 'total', 'commercial'] as const;
       image={heroImage}
       action={{ label: t(lang).navCta.label, href: '#kontak' }}
     />
-
-    <!-- Yang termasuk di semua layanan -->
-    <section class="tone tone--top" aria-label={S.includedLabel}>
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>
-          {S.includedLabel}
-        </p>
-        <ul class="ic-grid">
-          {S.included.map((x, i) => (
-            <li class="ic" data-reveal>
-              <span class="ic__ico">
-                <Icon name={includedIcons[i]} />
-              </span>
-              <span class="ic__txt">{x}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
 
     <!-- Kartu layanan + cakupan -->
     <section class="sec tone" id="cakupan">
@@ -74,7 +52,6 @@ const models = ['new', 'renovation', 'total', 'commercial'] as const;
                   <Icon name={serviceIcons[i]} />
                 </span>
                 <h3 class="sc__title">{s.title}</h3>
-                <p class="sc__tag">{s.tag}</p>
                 <p class="sc__text">{s.text}</p>
                 <button class="sc__more" type="button" aria-expanded="false" data-scope-toggle>
                   {S.scopeToggle}
@@ -96,7 +73,6 @@ const models = ['new', 'renovation', 'total', 'commercial'] as const;
 
     <Process />
     <Faq />
-    <CtaPhoto image={bandImage} />
     <Cta>
       <QuoteForm />
     </Cta>

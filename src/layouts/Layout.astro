@@ -6,6 +6,7 @@ import { SITE, altLangUrl, langOf } from '../data/site';
 import { t } from '../i18n';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Analytics from '../components/Analytics.astro';
+import Consent from '../components/Consent.astro';
 import Preloader from '../components/Preloader.astro';
 
 interface Props {
@@ -20,7 +21,7 @@ const lang = langOf(Astro.url.pathname);
 const d = t(lang);
 
 const { title, description = d.meta.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.brand}` : `${SITE.brand} — ${d.meta.tagline}`;
+const fullTitle = title ? `${title} | ${SITE.brand}` : `${SITE.brand} | ${d.meta.tagline}`;
 
 const base = import.meta.env.BASE_URL;
 const origin = Astro.site ?? Astro.url;
@@ -48,14 +49,25 @@ const jsonLd = {
   logo: abs(`${base}favicon.png`),
   image: ogImage,
   telephone: SITE.contact.phones.map((p) => p.tel),
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Perum Bale Agung Latsari No. B3, Kec. Tuban',
-    addressLocality: 'Tuban',
-    addressRegion: 'Jawa Timur',
-    postalCode: '62310',
-    addressCountry: 'ID',
-  },
+  // Head Office (Tuban) dan kantor kedua (Malang), sesuai brief klien.
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Perum Bale Agung Latsari No. B3, Kec. Tuban',
+      addressLocality: 'Tuban',
+      addressRegion: 'Jawa Timur',
+      postalCode: '62310',
+      addressCountry: 'ID',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Jl. Merdeka Selatan No. 5, Kauman, Kec. Klojen',
+      addressLocality: 'Malang',
+      addressRegion: 'Jawa Timur',
+      postalCode: '65119',
+      addressCountry: 'ID',
+    },
+  ],
   geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
   hasMap: SITE.contact.map.openUrl,
   areaServed: d.meta.areaServed,
@@ -136,6 +148,7 @@ const jsonLd = {
     <Preloader />
     <slot />
     <WhatsAppButton />
+    <Consent />
     <!-- Daftar CS aktif untuk sistem giliran (src/scripts/leads.ts). -->
     <script
       type="application/json"
@@ -148,6 +161,7 @@ const jsonLd = {
     />
     <script>
       import '../scripts/leads';
+      import '../scripts/consent';
     </script>
     <script>
       import { mountMotion, unmountMotion } from '../scripts/motion';

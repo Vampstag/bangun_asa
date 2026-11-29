@@ -8,10 +8,10 @@ export const id = {
   lang: 'id',
   ogLocale: 'id_ID',
   meta: {
-    tagline: 'Jasa Konstruksi di Tuban, Jawa Timur',
-    slogan: 'Mewujudkan Asa Menjadi Nyata',
+    tagline: 'Jasa Konstruksi di Tuban dan Malang, Jawa Timur',
+    slogan: 'Membangun Asa Menjadi Nyata',
     description:
-      'Bangun Asa Konstruksi melayani pembangunan dan renovasi rumah tinggal hingga bangunan komersial di Tuban, Jawa Timur, dan seluruh Pulau Jawa. Berdiri sejak 2024 dengan tim berpengalaman 10+ tahun dan 200+ rumah terbangun. Proses transparan.',
+      'Jasa konstruksi untuk pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial, berbasis di Tuban dan Malang, Jawa Timur. Dipercaya 200+ klien, dengan proses yang transparan dan dapat dipertanggungjawabkan.',
     areaServed: ['Jawa Timur', 'Jawa Tengah', 'Jawa Barat'],
   },
   nav: [
@@ -32,6 +32,7 @@ export const id = {
     swipePrev: 'Sebelumnya',
     swipeNext: 'Berikutnya',
     menuText: 'Menu',
+    scrollDown: 'Geser ke bawah',
     menuCloseText: 'Tutup',
     menuContact: 'Kontak',
     language: 'Bahasa',
@@ -101,7 +102,30 @@ export const id = {
     },
   },
   whatsappText: 'Halo Bangun Asa Konstruksi, saya ingin konsultasi proyek. Mohon informasi lebih lanjut. Terima kasih.',
-  footer: { location: 'Lokasi kami', navigation: 'Navigasi', contact: 'Hubungi kami', follow: 'Ikuti' },
+  footer: {
+    location: 'Lokasi kami',
+    navigation: 'Navigasi',
+    contact: 'Hubungi kami',
+    follow: 'Ikuti',
+    headOffice: 'Head Office · Tuban',
+    office: 'Office · Malang',
+    privacy: 'Kebijakan privasi',
+    cookies: 'Pengaturan cookie',
+  },
+  notFound: {
+    meta: 'Halaman tidak ditemukan',
+    title: 'Halaman tidak ditemukan',
+    text: 'Halaman yang Anda cari tidak ada atau sudah dipindahkan. Mari kembali ke arah yang benar.',
+    cta: 'Kembali ke beranda',
+    alt: 'Rumah hasil proyek Bangun Asa Konstruksi',
+  },
+  consent: {
+    label: 'Izin cookie',
+    text: 'Kami memakai cookie dari Google, TikTok, dan Meta untuk mengukur iklan kami. Statistik dasar situs ini tidak memakai cookie.',
+    accept: 'Terima',
+    decline: 'Tolak',
+    policy: 'Kebijakan privasi',
+  },
   menu: {
     nav: 'Menu',
     chatWith: 'Chat WhatsApp dengan',
@@ -156,12 +180,12 @@ export const id = {
   },
   pages: {
     projects: {
+      label: 'Arsip proyek',
       meta: {
         title: 'Proyek',
         description:
           'Arsip proyek pembangunan dan renovasi rumah yang dikerjakan Bangun Asa Konstruksi di Tuban dan kota-kota lain di Jawa Timur.',
       },
-      label: 'Arsip proyek',
       title: 'Rumah yang Telah|Kami Bangun',
       lead: 'Rumah yang pernah kami bangun dan renovasi, dari Tuban sampai kota-kota lain di Jawa Timur. Klik foto untuk memperbesar.',
       filters: {
@@ -191,76 +215,59 @@ export const id = {
       },
     },
     services: {
+      label: 'Layanan',
       meta: {
         title: 'Layanan',
         description:
-          'Pembangunan baru, renovasi, renovasi total, dan bangunan komersial oleh Bangun Asa Konstruksi, dengan proses transparan dan masa garansi (retensi).',
+          'Pembangunan unit baru dan jasa renovasi (sebagian maupun total) untuk rumah tinggal hingga bangunan komersial oleh Bangun Asa Konstruksi, dengan proses yang transparan dan tim yang terintegrasi.',
       },
-      label: 'Layanan',
       title: 'Dari Rumah hingga|Ruang Usaha,|Dibangun Benar',
-      lead: 'Apa pun jenis proyeknya, alurnya sama: konsultasi dan survei gratis, rincian biaya (RAB) yang terbuka, pengawasan di lapangan, lalu masa garansi (retensi).',
-      includedLabel: 'Termasuk di setiap layanan',
-      included: [
-        'Konsultasi dan survei lapangan gratis',
-        'Estimasi rincian biaya (RAB) yang transparan',
-        'Pengawasan lapangan dan laporan perkembangan',
-        'Pengecekan kualitas dan masa garansi (retensi)',
-      ],
-      head: { label: 'Cakupan layanan', title: 'Empat Layanan, Satu Standar' },
+      lead: 'Dua layanan, satu standar kerja: proses yang terencana dan transparan, tim yang terintegrasi, dan kualitas yang dapat dipertanggungjawabkan, dari perencanaan hingga bangunan siap digunakan.',
+      head: { label: 'Cakupan layanan', title: 'Dua Layanan, Satu Standar' },
       scopeToggle: 'Lihat cakupan pekerjaan',
       scopeLabel: 'Cakupan',
-      tags: [
-        'Rumah · Ruko · Kantor',
-        'Rumah · Bangunan komersial',
-        'Rumah · Bangunan komersial',
-        'Ruko · Kantor · Gudang · Kafe',
-      ],
       scopes: [
         [
+          'Rumah tinggal, ruko, kantor, gudang, kafe, restoran, dan bangunan komersial lainnya',
           'Persiapan dan perencanaan: konsultasi, survei, desain, dan RAB',
           'Pelaksanaan konstruksi dari lahan kosong',
           'Penyelesaian akhir dan pengecekan kualitas',
           'Serah terima, bangunan siap digunakan',
         ],
         [
-          'Renovasi rumah lama',
-          'Penambahan ruang',
-          'Perubahan layout',
-          'Peningkatan kualitas tampilan',
-          'Perbaikan bagian bangunan yang rusak',
-        ],
-        [
-          'Penataan ulang denah dan layout',
-          'Pemilihan material',
+          'Renovasi sebagian: penambahan ruang, perubahan layout, dan perbaikan bagian yang rusak',
+          'Renovasi total: penataan ulang denah dan layout, serta pemilihan material',
+          'Peningkatan fungsi, kenyamanan, dan tampilan bangunan',
           'Pelaksanaan di lapangan dari awal sampai akhir',
           'Finishing dan pengecekan kualitas',
-        ],
-        [
-          'Ruko',
-          'Kantor',
-          'Gudang',
-          'Kafe dan restoran',
-          'Dikerjakan tim terintegrasi: arsitek, estimator, dan pengawas lapangan',
         ],
       ],
     },
     about: {
+      label: 'Profil',
       meta: {
         title: 'Tentang Kami',
         description:
-          'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi untuk rumah tinggal hingga bangunan komersial di Tuban, Jawa Timur, dengan proses yang transparan dan dapat dipertanggungjawabkan.',
+          'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi untuk rumah tinggal hingga bangunan komersial, berkantor di Tuban dan Malang, dengan proses yang transparan dan dapat dipertanggungjawabkan.',
       },
-      label: 'Profil',
       title: 'Setiap Bangunan|Punya Cerita',
-      lead: 'Kami membangun rumah, kantor, dan tempat usaha dengan keyakinan bahwa di balik setiap bangunan ada harapan pemiliknya.',
-      storyLabel: 'Cerita kami',
+      lead: 'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi yang hadir dengan keyakinan bahwa setiap bangunan memiliki cerita di baliknya.',
       story: [
-        'Sebuah rumah adalah tempat keluarga bertumbuh. Sebuah kantor adalah ruang lahirnya berbagai ide. Sebuah bangunan komersial menjadi awal berkembangnya sebuah usaha.',
-        'Karena itu, bagi kami membangun berarti menghadirkan ruang hidup yang memberi setiap orang tempat untuk membangun harapan dan masa depan yang lebih baik.',
+        'Karena itu, kami membangun untuk menghadirkan *ruang hidup*, tempat setiap orang membangun *harapan dan masa depan yang lebih baik*. Struktur adalah sarananya.',
+        'Berpengalaman lebih dari 10 tahun, Bangun Asa Konstruksi telah dipercaya menangani lebih dari 200 proyek dan klien dari berbagai kebutuhan pembangunan, mulai dari rumah tinggal, renovasi, hingga bangunan komersial. Pengalaman tersebut terus menguatkan komitmen kami untuk menghadirkan layanan konstruksi yang profesional, transparan, dan bertanggung jawab.',
+        'Melalui sistem kerja yang terukur, komunikasi yang terbuka, serta standar kualitas yang konsisten, kami berupaya menjadi *mitra terpercaya* dalam setiap perjalanan pembangunan, mulai dari tahap perencanaan hingga bangunan siap digunakan.',
       ],
-      statsLabel: 'Dalam angka',
+      trio: [
+        { k: 'Rumah', t: 'Tempat keluarga bertumbuh.' },
+        { k: 'Kantor', t: 'Ruang lahirnya berbagai ide.' },
+        { k: 'Bangunan komersial', t: 'Awal berkembangnya sebuah usaha.' },
+      ],
+      facts: [
+        { n: '10', s: '+', t: 'Tahun pengalaman' },
+        { n: '200', s: '+', t: 'Proyek dan klien' },
+      ],
       vmLabel: 'Visi dan misi',
-      whyTitle: 'Lima Alasan Memilih Bangun Asa',
+      whyTitle: 'Enam Alasan Memilih Bangun Asa',
       vision: {
         label: 'Visi',
         text: 'Menjadi bagian dari terciptanya lebih banyak ruang hidup yang memungkinkan setiap manusia membangun harapan dan masa depan yang lebih baik.',
@@ -269,19 +276,83 @@ export const id = {
         label: 'Misi',
         items: [
           'Menghadirkan proses pembangunan yang jujur, transparan, dan dapat dipercaya sebagai fondasi hubungan jangka panjang.',
-          'Mewujudkan ruang hidup yang tidak hanya layak huni, tetapi mampu meningkatkan kualitas hidup penggunanya.',
+          'Mewujudkan ruang hidup yang layak huni sekaligus meningkatkan kualitas hidup penggunanya.',
           'Mendorong pendekatan pembangunan yang lebih efektif, efisien, dan relevan dengan kebutuhan masa depan.',
           'Memberikan kontribusi positif terhadap peningkatan kualitas praktik di industri konstruksi.',
         ],
       },
     },
+    privacy: {
+      meta: {
+        title: 'Kebijakan Privasi',
+        description:
+          'Data apa yang diterima situs Bangun Asa Konstruksi, untuk apa, dan pilihan Anda. Statistik dasar tanpa cookie; pelacak iklan hanya dimuat bila Anda setuju.',
+      },
+      label: 'Kebijakan privasi',
+      title: 'Data Anda,|Dijelaskan Singkat',
+      lead: 'Singkatnya: statistik dasar situs ini tidak memakai cookie dan tidak menyimpan alamat IP. Pelacak iklan (Google, TikTok, Meta) hanya dimuat bila Anda menekan Terima.',
+      updatedLabel: 'Terakhir diperbarui',
+      updated: '29 November 2026',
+      contactTitle: 'Hubungi kami soal data Anda',
+      sections: [
+        {
+          title: 'Siapa kami',
+          body: [
+            'PT Bangun Asa Konstruksi ("Bangun Asa", "kami") mengelola situs bangunasa.com. Halaman ini menjelaskan data apa yang kami terima saat Anda memakai situs, untuk apa, dan pilihan yang Anda miliki.',
+          ],
+        },
+        {
+          title: 'Data yang kami terima',
+          body: [
+            'Statistik kunjungan. Kami menghitung kunjungan dengan sistem sendiri: halaman yang dibuka, dari mana Anda datang (mis. Instagram atau Google), ukuran layar, jenis perangkat dan browser, lama membaca, dan tombol yang diketuk (WhatsApp, telepon, formulir). Sistem ini tidak memakai cookie, tidak menyimpan alamat IP, dan tidak mengenali Anda secara pribadi.',
+            'Saat Anda menghubungi kami. Formulir penawaran dan kalkulator tidak mengirim isiannya ke server kami. Keduanya membuka WhatsApp dengan pesan yang sudah terisi, dan pesan baru terkirim bila Anda menekan kirim di WhatsApp. Data yang Anda sampaikan lewat WhatsApp, telepon, atau tatap muka kami pakai untuk menjawab dan menyusun penawaran.',
+            'Penyimpanan di perangkat Anda. Situs menyimpan sebentar nomor customer service yang ditugaskan kepada Anda (30 hari, supaya Anda tidak berpindah-pindah admin) dan, bila ada, pilihan cookie Anda. Tidak ada data pribadi di dalamnya.',
+          ],
+        },
+        {
+          title: 'Cookie dan pelacak iklan',
+          body: [
+            'Bila kami mengaktifkan pengukuran iklan, situs dapat memuat Google Analytics, TikTok Pixel, dan Meta Pixel (Facebook dan Instagram). Alat ini memasang cookie dan mengirim data penggunaan (halaman yang dilihat, tombol yang diketuk, perangkat, perkiraan lokasi) ke penyedianya untuk mengukur iklan kami. Isian pribadi seperti nama dan lokasi proyek tidak kami kirim.',
+            'Alat ini baru dimuat setelah Anda menekan Terima di bilah cookie. Bila Anda menolak, tidak ada yang dimuat dan situs berfungsi seperti biasa. Anda dapat mengubah pilihan kapan saja lewat tautan Pengaturan cookie di bagian bawah situs.',
+          ],
+        },
+        {
+          title: 'Untuk apa data dipakai',
+          body: [
+            'Mengetahui halaman dan iklan mana yang efektif, memperbaiki situs, menjawab permintaan Anda, dan menyusun penawaran. Kami tidak menjual data Anda.',
+          ],
+        },
+        {
+          title: 'Dengan siapa data dibagikan',
+          body: [
+            'Hanya penyedia layanan yang kami pakai untuk menjalankan situs: hosting, GitHub (penyimpanan dan penerbitan situs), WhatsApp (percakapan), serta Google, TikTok, dan Meta bila Anda menyetujui pelacak iklan. Mereka memproses data menurut kebijakan masing-masing, dan sebagian servernya berada di luar Indonesia.',
+          ],
+        },
+        {
+          title: 'Berapa lama disimpan',
+          body: [
+            'Statistik kunjungan disimpan paling lama sekitar dua tahun. Percakapan dan data permintaan penawaran disimpan selama diperlukan untuk melayani Anda dan memenuhi kewajiban kami.',
+          ],
+        },
+        {
+          title: 'Hak Anda',
+          body: [
+            'Sesuai UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022), Anda berhak meminta akses, memperbaiki, atau menghapus data pribadi Anda, menarik persetujuan, dan mengajukan keberatan. Hubungi kami lewat kontak di bawah; kami akan menanggapi secepatnya.',
+          ],
+        },
+        {
+          title: 'Perubahan kebijakan',
+          body: ['Bila ada perubahan, halaman ini diperbarui dan tanggal di atas berganti.'],
+        },
+      ],
+    },
     calculator: {
+      label: 'Kalkulator',
       meta: {
         title: 'Kalkulator Estimasi Biaya',
         description:
           'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya. Dasar hitungannya terbuka: harga pasar, koefisien lantai resmi, dan indeks biaya BPS tiap daerah.',
       },
-      label: 'Kalkulator',
       title: 'Berapa Biaya|Rumah Impian Anda?',
       lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya bisa Anda lihat. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
       draft:
@@ -478,29 +549,16 @@ export const id = {
   },
   home: {
     hero: {
-      tag: 'Jasa Konstruksi · Tuban, Jawa Timur',
-      title: 'Mewujudkan Asa|Menjadi Nyata',
-      lead: 'Kami membangun dan merenovasi rumah, ruko, kantor, dan bangunan komersial. Prosesnya jelas, anggarannya terbuka, hasilnya bisa Anda percaya.',
+      tag: 'Jasa Konstruksi · Tuban dan Malang',
+      title: 'Membangun Asa|Menjadi Nyata',
+      lead: 'Pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial. Dikerjakan secara profesional, transparan, dan bertanggung jawab, dari perencanaan sampai bangunan siap digunakan.',
       cta: 'Ajukan penawaran gratis',
       waCta: 'Chat WhatsApp Sekarang',
       workLink: 'Lihat hasil kerja kami',
       alt: 'Rumah dua lantai modern hasil proyek Bangun Asa Konstruksi',
     },
     trust: {
-      aria: 'Jenis bangunan dan rekam jejak',
-      clientsLabel: 'Yang kami bangun',
-      clientsLead:
-        'Dari rumah keluarga sampai ruang usaha, kami kerjakan dengan perencanaan matang dan biaya yang terbuka.',
-      items: [
-        'Rumah Tinggal',
-        'Ruko',
-        'Kantor',
-        'Gudang',
-        'Kafe & Restoran',
-        'Renovasi Sebagian',
-        'Renovasi Total',
-        'Bangunan Komersial',
-      ],
+      aria: 'Angka rekam jejak',
       legalLabel: 'Legalitas',
       legal: [
         { name: 'Badan usaha', text: 'PT BANGUN ASA KONSTRUKSI' },
@@ -529,41 +587,40 @@ export const id = {
     },
     intro: {
       label: 'Tentang kami',
-      text: 'Kami mendampingi Anda dari ide sampai kunci diserahkan. Rumah tinggal, ruko, hingga bangunan komersial, dari renovasi kecil sampai proyek besar, kami kerjakan dengan teliti, jujur, dan konsisten.',
+      text: 'Bangun Asa Konstruksi hadir dengan keyakinan bahwa setiap bangunan memiliki cerita di baliknya. Kami menjadi mitra terpercaya dalam setiap perjalanan pembangunan, mulai dari perencanaan hingga bangunan siap digunakan, dengan sistem kerja yang terukur, komunikasi yang terbuka, dan standar kualitas yang konsisten.',
       imageAlt: 'Rumah minimalis modern hasil proyek Bangun Asa Konstruksi',
       why: {
         label: 'Mengapa Bangun Asa',
         items: [
           {
-            title: 'Biaya Jelas sejak Awal',
-            text: 'Anggaran disusun rinci sejak awal, jadi Anda tahu kebutuhan dananya sebelum proyek berjalan. Tujuannya supaya biaya tak terduga di tengah jalan bisa ditekan.',
+            title: 'Transparan di Setiap Proses',
+            text: 'Kepercayaan dibangun melalui keterbukaan. Mulai dari penyusunan anggaran, spesifikasi material, jadwal pelaksanaan, hingga laporan progres pekerjaan, seluruh proses kami jalankan secara jelas dan dapat dipertanggungjawabkan. Dengan demikian, klien dapat memantau perkembangan proyek secara lebih tenang dan percaya diri.',
           },
           {
-            title: 'Pengalaman Nyata, 200+ Unit Rumah',
-            text: 'Tim kami berpengalaman lebih dari 10 tahun di industri konstruksi dan terlibat membangun lebih dari 200 unit rumah. Kami paham tantangan di lapangan, baik teknis maupun non-teknis.',
+            title: 'Fleksibel Menyesuaikan Anggaran',
+            text: 'Setiap proyek memiliki kebutuhan dan kemampuan investasi yang berbeda. Karena itu, kami tidak menerapkan pendekatan yang kaku. Tim Bangun Asa akan membantu menyusun solusi konstruksi yang sesuai dengan anggaran yang dimiliki, mulai dari desain, pemilihan material, hingga metode pelaksanaan, tanpa mengabaikan aspek keamanan, fungsi, dan kualitas bangunan.',
           },
           {
-            title: 'Komunikasi yang Cepat dan Jelas',
-            text: 'Setiap tahap kami jelaskan dengan bahasa yang mudah, jadi Anda bisa mengikuti perkembangan tanpa bingung.',
+            title: 'Kualitas yang Dapat Dipertanggungjawabkan',
+            text: 'Kami percaya bahwa bangunan yang baik adalah bangunan yang mampu memberikan manfaat dalam jangka panjang. Setiap proyek dikerjakan dengan standar mutu yang tinggi, menggunakan material yang sesuai spesifikasi, serta diawasi secara menyeluruh agar menghasilkan bangunan yang kokoh, rapi, fungsional, dan memiliki nilai yang bertahan lama.',
           },
           {
-            title: 'Kualitas yang Bisa Dipertanggungjawabkan',
-            text: 'Ada pengecekan kualitas di setiap tahap dan masa garansi (retensi) setelah serah terima, sebagai bukti kami bertanggung jawab atas hasil kerja.',
+            title: 'Tim Profesional yang Terintegrasi',
+            text: 'Setiap proyek ditangani oleh tim yang terdiri dari arsitek, estimator, pengawas lapangan, dan tenaga konstruksi yang bekerja dalam satu sistem. Kolaborasi ini memastikan setiap tahapan pembangunan berjalan lebih efektif, terkoordinasi, dan menghasilkan kualitas pekerjaan yang konsisten.',
           },
           {
-            title: 'Dokumentasi Lengkap',
-            text: 'Dokumen teknis dan foto perkembangan di lapangan kami simpan rapi, jadi mudah dipantau sekarang dan bisa dirujuk lagi nanti.',
+            title: 'Jangkauan Proyek yang Luas',
+            text: 'Mayoritas proyek kami berada di Jawa Timur, namun Bangun Asa juga dipercaya mengerjakan berbagai proyek di Jawa Tengah, Jawa Barat, dan wilayah lain di Pulau Jawa. Dengan sistem kerja yang terstruktur dan koordinasi yang baik, kami siap menghadirkan layanan konstruksi profesional di berbagai lokasi.',
+          },
+          {
+            title: 'Dipercaya oleh 200+ Klien',
+            text: 'Sejak berdiri pada tahun 2024, Bangun Asa telah dipercaya oleh lebih dari 200 klien dari berbagai jenis proyek, mulai dari rumah tinggal, renovasi, hingga bangunan komersial. Kepercayaan tersebut menjadi motivasi bagi kami untuk terus menjaga kualitas pekerjaan, memberikan pelayanan terbaik, dan membangun hubungan jangka panjang dengan setiap klien.',
           },
         ],
       },
-      coverage: {
-        label: 'Wilayah kerja',
-        cities: ['Tuban', 'Lamongan', 'Gresik', 'Bojonegoro', 'Surabaya', 'Kediri', 'Malang'],
-        note: 'Berbasis di Jawa Timur. Kami juga dipercaya mengerjakan proyek di Jawa Tengah, Jawa Barat, dan wilayah lain di Pulau Jawa.',
-      },
     },
     stats: [
-      { text: 'Rumah yang sudah dibangun, bekal pengalaman tim kami.' },
+      { text: 'Proyek dan klien yang sudah mempercayakan pembangunannya kepada kami.' },
       { text: 'Wilayah utama: Jawa Timur, Jawa Tengah, dan Jawa Barat.' },
       { text: 'Tahun pengalaman tim kami di industri konstruksi.' },
     ],
@@ -584,12 +641,6 @@ export const id = {
       title: 'Proses Kerja Kami, Langsung dari Lapangan',
       followers: 'pengikut TikTok',
       play: 'Putar video',
-    },
-    band: {
-      title: 'Suka dengan Hasilnya? Mari Rencanakan Proyek Anda',
-      text: 'Konsultasi dan estimasi anggaran gratis. Anda baru melangkah kalau sudah yakin.',
-      primary: 'Ajukan penawaran gratis',
-      secondary: 'Chat via WhatsApp',
     },
     audience: {
       aria: 'Untuk siapa kami bekerja',
@@ -617,19 +668,11 @@ export const id = {
       items: [
         {
           title: 'Pembangunan Unit Baru',
-          text: 'Rumah tinggal, ruko, kantor, gudang, kafe, sampai restoran. Dikerjakan dengan perencanaan matang, biaya terbuka, dan kualitas yang dijaga.',
+          text: 'Membangun rumah tinggal, ruko, kantor, gudang, kafe, restoran, hingga bangunan komersial lainnya. Prosesnya terencana dan transparan, hasilnya kokoh dan sesuai kebutuhan serta anggaran Anda.',
         },
         {
           title: 'Jasa Renovasi',
-          text: 'Renovasi sebagian atau total untuk rumah dan bangunan komersial, supaya lebih nyaman, lebih fungsional, dan lebih bernilai.',
-        },
-        {
-          title: 'Renovasi Total',
-          text: 'Dibongkar dan dibenahi dari awal: denah dan struktur direncanakan ulang, material dipilih bersama, lalu dikerjakan sampai tuntas.',
-        },
-        {
-          title: 'Bangunan Komersial',
-          text: 'Ruko, kantor, gudang, kafe, dan restoran dikerjakan satu tim yang terdiri dari arsitek, estimator, dan pengawas lapangan.',
+          text: 'Renovasi sebagian maupun total untuk rumah tinggal dan bangunan komersial. Fungsi, kenyamanan, dan nilai bangunan meningkat lewat perencanaan matang dan hasil akhir yang rapi.',
         },
       ],
     },

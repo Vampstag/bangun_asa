@@ -1,4 +1,4 @@
-# Bangun Asa — website
+# Bangun Asa: website
 
 Astro 7 (static). Tanpa CMS dan tanpa backend, hasil build berupa HTML/CSS/JS statis yang bisa di-host di mana saja.
 
@@ -32,10 +32,10 @@ Butuh Node 22.23.4 atau lebih baru.
 - Bahasa baru: tambah kamus, tambahkan di `astro.config.mjs` (`i18n.locales`), buat folder halaman di `src/pages/<kode>/`.
 
 ## Dashboard konten (CMS) dan deploy otomatis
-- Dashboard: `/admin/` (Sveltia CMS, gratis). Editor non-IT bisa mengubah **proyek**, **testimoni**, dan **kontak/sosial media** tanpa menyentuh kode. Datanya: `src/data/content/*.json`; form dashboard: `public/admin/config.yml`; foto unggahan: `src/assets/uploads/`.
+- Dashboard: `/admin/` (buatan sendiri, gratis, login username dan password). Editor non-IT mengubah **teks halaman** (Beranda, Layanan, Tentang, dan lainnya), **proyek**, **testimoni**, **kontak/sosial**, **kalkulator**, dan **pelacakan iklan**, melihat **statistik pengunjung**, pratinjau, dan memulihkan versi lama, tanpa menyentuh kode. Datanya: `src/data/content/*.json`; kolom yang bisa diedit: `src/admin/model.ts`; API PHP: `public/admin/api/`; foto unggahan: `src/assets/uploads/`.
 - Simpan di dashboard = commit ke GitHub, lalu GitHub Actions (`.github/workflows/deploy.yml`) menjalankan `npm run verify` dan mengunggah ke cPanel lewat FTP.
-- Setup lengkap (repo, FTP, login GitHub lewat Cloudflare Worker, serah terima dari situs PHP lama): `docs/SETUP-CMS-DAN-DEPLOY.md`. Panduan untuk editor: `docs/PANDUAN-EDITOR.md`.
-- `public/admin/sveltia-cms.js` dan `chunks/` adalah salinan dari node_modules (dibuat otomatis saat dev/build, tidak di-commit).
+- Setup lengkap (repo, FTP, serah terima dari situs PHP lama): `docs/SETUP-CMS-DAN-DEPLOY.md`. Memasang dan menguji admin: `docs/PANDUAN-ADMIN-DEPLOY.md`. Panduan untuk editor: `docs/PANDUAN-EDITOR.md`.
+- Uji admin di komputer sendiri: `npm run admin:dev` (API PHP, butuh PHP 7.4+) bersama `npm run dev`.
 - `public/.htaccess`: aturan Apache untuk cPanel, termasuk pengalihan alamat PHP lama.
 
 ## Halaman baru
@@ -121,7 +121,5 @@ Audit penuh dengan axe-core menemukan dan memperbaiki: ARIA tab yang salah, `ari
 
 ## Yang masih perlu diganti atau dilengkapi
 - **Hero:** video latar sekarang klip stok Mixkit (lihat `public/video/BACA-SAYA.txt`). Ganti dengan footage proyek asli.
-- **Foto stok:** layanan "Bangunan Komersial" memakai foto stok karena belum ada foto proyek komersial.
 - **Karya:** judul proyek bersifat deskriptif. Isi nama, lokasi, dan tahun proyek di `WORK` (`src/data/home.ts`).
-- **Logo klien:** marquee sekarang menampilkan jenis bangunan. Untuk logo klien asli, isi field `logo` pada `TRUST.items`.
 - **Testimoni:** isinya di `src/data/content/testimonials.json` (diedit lewat dashboard `/admin/`, atau langsung di file). Tiap testimoni: nama, teks Indonesia (wajib), teks Inggris (opsional; kosong = versi Inggris menampilkan teks asli dengan catatan), foto (opsional; tanpa foto dipakai avatar inisial). Yang tampil hanya foto/inisial, nama, dan isi. Tampilannya "adegan" sticky (kartu naik melewati judul, `motion.ts` + `.quote__*` di CSS); maksimal `FEATURED_MAX` (8, di `src/data/testimonials.ts`) testimoni teratas dipakai. Tanpa JS atau dengan reduced-motion jadi daftar kartu biasa. Sekarang 6 testimoni (5 dari ulasan Google Maps yang disalin pemilik, 1 dari situs lama; ejaan dirapikan, terjemahan Inggris dibuat dari teks Indonesia). Entri lain di situs lama ("apartement 20 lantai", founder, foto orang) tampak seperti data uji dan belum dipakai.

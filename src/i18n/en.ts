@@ -8,10 +8,10 @@ export const en: Dict = {
   lang: 'en',
   ogLocale: 'en_US',
   meta: {
-    tagline: 'Construction Services in Tuban, East Java',
-    slogan: 'Turning Hope Into Reality',
+    tagline: 'Construction Services in Tuban and Malang, East Java',
+    slogan: 'Building Hope Into Reality',
     description:
-      'Bangun Asa Konstruksi builds and renovates homes and commercial buildings in Tuban, East Java, and across Java. Founded in 2024, with a team of 10+ years of experience and 200+ homes built. Transparent process.',
+      'Construction services for new builds and renovations, from homes to commercial buildings, based in Tuban and Malang, East Java. Trusted by 200+ clients, with a transparent and accountable process.',
     areaServed: ['East Java', 'Central Java', 'West Java'],
   },
   nav: [
@@ -32,6 +32,7 @@ export const en: Dict = {
     swipePrev: 'Previous',
     swipeNext: 'Next',
     menuText: 'Menu',
+    scrollDown: 'Scroll down',
     menuCloseText: 'Close',
     menuContact: 'Contact',
     language: 'Language',
@@ -107,7 +108,30 @@ export const en: Dict = {
   },
   whatsappText:
     'Hello Bangun Asa Konstruksi, I would like to consult about a project. Please send me more information. Thank you.',
-  footer: { location: 'Our location', navigation: 'Navigation', contact: 'Contact us', follow: 'Follow' },
+  footer: {
+    location: 'Our location',
+    navigation: 'Navigation',
+    contact: 'Contact us',
+    follow: 'Follow',
+    headOffice: 'Head Office · Tuban',
+    office: 'Office · Malang',
+    privacy: 'Privacy policy',
+    cookies: 'Cookie settings',
+  },
+  notFound: {
+    meta: 'Page not found',
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has been moved. Let’s take you back in the right direction.',
+    cta: 'Back to home',
+    alt: 'A house built by Bangun Asa Konstruksi',
+  },
+  consent: {
+    label: 'Cookie consent',
+    text: 'We use cookies from Google, TikTok and Meta to measure our ads. This site’s basic statistics use no cookies.',
+    accept: 'Accept',
+    decline: 'Decline',
+    policy: 'Privacy policy',
+  },
   menu: {
     nav: 'Menu',
     chatWith: 'Chat on WhatsApp with',
@@ -162,12 +186,12 @@ export const en: Dict = {
   },
   pages: {
     projects: {
+      label: 'Project archive',
       meta: {
         title: 'Projects',
         description:
           'Archive of homes built and renovated by Bangun Asa Konstruksi in Tuban and other cities across East Java.',
       },
-      label: 'Project archive',
       title: 'Homes We|Have Built',
       lead: 'Homes we have built and renovated, from Tuban to other cities across East Java. Click a photo to enlarge it.',
       filters: {
@@ -197,76 +221,59 @@ export const en: Dict = {
       },
     },
     services: {
+      label: 'Services',
       meta: {
         title: 'Services',
         description:
-          'New construction, renovation, full renovation, and commercial buildings by Bangun Asa Konstruksi, with a transparent process and a retention period.',
+          'New builds and renovation services (partial or total) for homes through commercial buildings by Bangun Asa Konstruksi, with a transparent process and an integrated team.',
       },
-      label: 'Services',
       title: 'From Homes to|Workplaces,|Built Right',
-      lead: 'Whatever the project, the path is the same: free consultation and survey, an open cost estimate (RAB), supervision on site, then a warranty (retention) period.',
-      includedLabel: 'Included in every service',
-      included: [
-        'Free consultation and site survey',
-        'A transparent cost estimate (RAB)',
-        'Site supervision and progress updates',
-        'Quality control and a retention period',
-      ],
-      head: { label: 'Scope of services', title: 'Four Services, One Standard' },
+      lead: 'Two services, one standard of work: a planned and transparent process, an integrated team, and quality you can stand behind, from planning until the building is ready to use.',
+      head: { label: 'Scope of services', title: 'Two Services, One Standard' },
       scopeToggle: 'See what is included',
       scopeLabel: 'Scope',
-      tags: [
-        'Homes · Shophouses · Offices',
-        'Homes · Commercial buildings',
-        'Homes · Commercial buildings',
-        'Shophouses · Offices · Warehouses · Cafés',
-      ],
       scopes: [
         [
-          'Preparation and planning: consultation, survey, design, and cost estimate',
+          'Homes, shophouses, offices, warehouses, cafés, restaurants, and other commercial buildings',
+          'Preparation and planning: consultation, survey, design, and cost breakdown (RAB)',
           'Construction from an empty plot',
-          'Finishing and quality control',
-          'Handover, ready to use',
+          'Final finishing and quality checks',
+          'Handover: the building is ready to use',
         ],
         [
-          'Renovating an older home',
-          'Adding rooms',
-          'Changing the layout',
-          'Improving the look of the building',
-          'Repairing damaged parts of the building',
-        ],
-        [
-          'Re-planning the floor plan and layout',
-          'Material selection',
-          'On-site execution from start to finish',
-          'Finishing and quality control',
-        ],
-        [
-          'Shophouses',
-          'Offices',
-          'Warehouses',
-          'Cafés and restaurants',
-          'Delivered by an integrated team: architects, estimators, and site supervisors',
+          'Partial renovation: added rooms, layout changes, and repair of damaged parts',
+          'Total renovation: re-planning of the floor plan and layout, and choice of materials',
+          'Better function, comfort, and appearance of the building',
+          'Site work from start to finish',
+          'Finishing and quality checks',
         ],
       ],
     },
     about: {
+      label: 'Profile',
       meta: {
         title: 'About Us',
         description:
-          'Bangun Asa Konstruksi is a construction company serving homes to commercial buildings in Tuban, East Java, with a transparent, accountable process.',
+          'Bangun Asa Konstruksi is a construction company for homes through commercial buildings, with offices in Tuban and Malang and a transparent, accountable process.',
       },
-      label: 'Profile',
       title: 'Every Building|Has a Story',
-      lead: 'We build homes, offices, and places of business on the belief that behind every building is the hope of the people who will use it.',
-      storyLabel: 'Our story',
+      lead: 'Bangun Asa Konstruksi is a construction company founded on the belief that every building has a story behind it.',
       story: [
-        'A home is where a family grows. An office is where ideas are born. A commercial building is where a business begins to grow.',
-        'That is why, to us, building means creating living spaces that give people a place to build hope and a better future.',
+        'That is why we build to create *living spaces*, places where everyone can build *hope and a better future*. The structure is the means.',
+        'With more than 10 years of experience, Bangun Asa Konstruksi has been trusted with more than 200 projects and clients across many construction needs, from homes and renovations to commercial buildings. That experience keeps strengthening our commitment to professional, transparent, and responsible construction services.',
+        'Through a measured way of working, open communication, and consistent quality standards, we aim to be a *trusted partner* at every step of construction, from the planning stage until the building is ready to use.',
       ],
-      statsLabel: 'In numbers',
+      trio: [
+        { k: 'Home', t: 'Where a family grows.' },
+        { k: 'Office', t: 'Where ideas are born.' },
+        { k: 'Commercial building', t: 'Where a business begins to grow.' },
+      ],
+      facts: [
+        { n: '10', s: '+', t: 'Years of experience' },
+        { n: '200', s: '+', t: 'Projects and clients' },
+      ],
       vmLabel: 'Vision and mission',
-      whyTitle: 'Five Reasons to Choose Bangun Asa',
+      whyTitle: 'Six Reasons to Choose Bangun Asa',
       vision: {
         label: 'Vision',
         text: 'To be part of creating more living spaces that let everyone build hope and a better future.',
@@ -275,19 +282,83 @@ export const en: Dict = {
         label: 'Mission',
         items: [
           'To deliver a building process that is honest, transparent, and trustworthy, as the foundation of long-term relationships.',
-          'To create living spaces that are not only liveable, but improve the quality of life of the people who use them.',
+          'To create living spaces that are liveable and also improve the quality of life of the people who use them.',
           'To promote building approaches that are more effective, efficient, and relevant to future needs.',
           'To make a positive contribution to raising the quality of practice in the construction industry.',
         ],
       },
     },
+    privacy: {
+      meta: {
+        title: 'Privacy Policy',
+        description:
+          'What data the Bangun Asa Konstruksi website receives, why, and your choices. Basic statistics use no cookies; ad trackers load only if you agree.',
+      },
+      label: 'Privacy policy',
+      title: 'Your Data,|Briefly Explained',
+      lead: 'In short: this site’s basic statistics use no cookies and store no IP addresses. Ad trackers (Google, TikTok, Meta) load only if you press Accept.',
+      updatedLabel: 'Last updated',
+      updated: '29 November 2026',
+      contactTitle: 'Contact us about your data',
+      sections: [
+        {
+          title: 'Who we are',
+          body: [
+            'PT Bangun Asa Konstruksi (“Bangun Asa”, “we”) runs the bangunasa.com website. This page explains what data we receive when you use the site, why, and the choices you have.',
+          ],
+        },
+        {
+          title: 'Data we receive',
+          body: [
+            'Visit statistics. We count visits with our own system: pages opened, where you came from (e.g. Instagram or Google), screen size, device and browser type, reading time, and buttons tapped (WhatsApp, phone, form). This system uses no cookies, stores no IP addresses, and does not identify you personally.',
+            'When you contact us. The quote form and the calculator do not send what you type to our server. They open WhatsApp with a pre-filled message, which is only sent if you press send in WhatsApp. What you tell us through WhatsApp, phone, or in person is used to reply and prepare a quote.',
+            'Storage on your device. The site briefly remembers the customer service number assigned to you (30 days, so you are not passed between agents) and, if set, your cookie choice. Neither contains personal data.',
+          ],
+        },
+        {
+          title: 'Cookies and ad trackers',
+          body: [
+            'When we enable ad measurement, the site may load Google Analytics, TikTok Pixel and Meta Pixel (Facebook and Instagram). These tools set cookies and send usage data (pages viewed, buttons tapped, device, approximate location) to their providers so we can measure our ads. Personal entries such as your name and project location are not sent.',
+            'These tools load only after you press Accept on the cookie bar. If you decline, nothing is loaded and the site works as usual. You can change your choice at any time with the Cookie settings link at the bottom of the site.',
+          ],
+        },
+        {
+          title: 'What the data is used for',
+          body: [
+            'Knowing which pages and ads work, improving the site, answering your requests, and preparing quotes. We do not sell your data.',
+          ],
+        },
+        {
+          title: 'Who we share data with',
+          body: [
+            'Only the service providers we use to run the site: hosting, GitHub (storing and publishing the site), WhatsApp (conversations), and Google, TikTok and Meta if you agree to ad trackers. They process data under their own policies, and some of their servers are outside Indonesia.',
+          ],
+        },
+        {
+          title: 'How long we keep it',
+          body: [
+            'Visit statistics are kept for about two years at most. Conversations and quote request data are kept as long as needed to serve you and meet our obligations.',
+          ],
+        },
+        {
+          title: 'Your rights',
+          body: [
+            'Under Indonesia’s Personal Data Protection Law (Law No. 27 of 2022), you may ask for access to, correction of, or deletion of your personal data, withdraw consent, and object to processing. Contact us below and we will respond as soon as we can.',
+          ],
+        },
+        {
+          title: 'Changes to this policy',
+          body: ['If this policy changes, this page is updated and the date above changes.'],
+        },
+      ],
+    },
     calculator: {
+      label: 'Calculator',
       meta: {
         title: 'Cost Estimate Calculator',
         description:
           'Estimate the cost of building or renovating a house in and around Tuban. The method is open: market prices, official floor coefficients, and the BPS construction cost index for each area.',
       },
-      label: 'Calculator',
       title: 'What Will Your|Dream Home Cost?',
       lead: 'Estimate the cost in one minute. Free, no sign-up, and you can see how it is calculated. The result is a first picture for planning a budget, not a quotation.',
       draft:
@@ -485,29 +556,16 @@ export const en: Dict = {
   },
   home: {
     hero: {
-      tag: 'Construction · Tuban, East Java',
-      title: 'Turning Hope|Into Reality',
-      lead: 'We build and renovate homes, shophouses, offices, and commercial buildings. The process is clear, the budget is open, and the result is something you can trust.',
+      tag: 'Construction · Tuban and Malang',
+      title: 'Building Hope|Into Reality',
+      lead: 'New builds and renovations, from homes to commercial buildings. Delivered professionally, transparently, and responsibly, from planning until the building is ready to use.',
       cta: 'Request a free quote',
       waCta: 'Chat on WhatsApp Now',
       workLink: 'See our work',
       alt: 'Modern two-storey house built by Bangun Asa Konstruksi',
     },
     trust: {
-      aria: 'Building types and track record',
-      clientsLabel: 'What we build',
-      clientsLead:
-        'From family homes to places of business: every type of building delivered through a planned, transparent process.',
-      items: [
-        'Houses',
-        'Shophouses',
-        'Offices',
-        'Warehouses',
-        'Cafés & Restaurants',
-        'Partial Renovation',
-        'Full Renovation',
-        'Commercial Buildings',
-      ],
+      aria: 'Track record in numbers',
       legalLabel: 'Legal',
       legal: [
         { name: 'Company', text: 'PT BANGUN ASA KONSTRUKSI' },
@@ -536,41 +594,40 @@ export const en: Dict = {
     },
     intro: {
       label: 'About us',
-      text: 'We stay with you from the first idea to the day we hand over the keys. Homes, shophouses, and commercial buildings, from small renovations to large projects, built with care, honesty, and consistency.',
+      text: 'Bangun Asa Konstruksi exists on the belief that every building has a story behind it. We are a trusted partner at every step of construction, from planning until the building is ready to use, with a measured way of working, open communication, and consistent quality standards.',
       imageAlt: 'Modern minimalist house built by Bangun Asa Konstruksi',
       why: {
         label: 'Why Bangun Asa',
         items: [
           {
-            title: 'Clear Costs from the Start',
-            text: 'We lay out the budget in detail from the start, so you know what the project will need before it begins. The aim is to keep surprise costs down along the way.',
+            title: 'Transparent at Every Step',
+            text: 'Trust is built through openness. From budgeting, material specifications, and the work schedule to progress reports, we run the whole process clearly and accountably, so clients can follow the project with calm and confidence.',
           },
           {
-            title: 'Real Experience, 200+ Homes',
-            text: 'Our team has more than 10 years of experience in construction and a hand in building over 200 homes. We know the challenges on site, both technical and non-technical.',
+            title: 'Flexible With Your Budget',
+            text: 'Every project has different needs and investment capacity, so we do not take a rigid approach. The Bangun Asa team helps shape a construction solution that fits your budget, from design and choice of materials to the method of work, without compromising safety, function, and quality.',
           },
           {
-            title: 'Fast, Clear Communication',
-            text: 'We explain every stage in plain language, so you can follow progress without feeling lost.',
+            title: 'Quality You Can Stand Behind',
+            text: 'We believe a good building is one that serves for the long term. Every project is built to a high standard, with materials that meet specification and thorough supervision, producing a building that is sturdy, neat, functional, and lasting in value.',
           },
           {
-            title: 'Quality You Can Hold Us To',
-            text: 'Quality checks at every stage and a warranty (retention) period after handover, so you can see we stand behind our work.',
+            title: 'An Integrated Professional Team',
+            text: 'Every project is handled by a team of architects, estimators, site supervisors, and construction workers operating as one system. This collaboration keeps every stage effective and coordinated, and the quality of work consistent.',
           },
           {
-            title: 'Complete Documentation',
-            text: 'Technical documents and progress photos are kept in order, so they are easy to follow now and easy to refer back to later.',
+            title: 'A Wide Project Reach',
+            text: 'Most of our projects are in East Java, but Bangun Asa is also trusted with projects in Central Java, West Java, and elsewhere on Java. With a structured way of working and good coordination, we are ready to deliver professional construction services across many locations.',
+          },
+          {
+            title: 'Trusted by 200+ Clients',
+            text: 'Since being founded in 2024, Bangun Asa has been trusted by more than 200 clients across many kinds of projects, from homes and renovations to commercial buildings. That trust motivates us to keep our work at a high standard, give the best service, and build long-term relationships with every client.',
           },
         ],
       },
-      coverage: {
-        label: 'Where we work',
-        cities: ['Tuban', 'Lamongan', 'Gresik', 'Bojonegoro', 'Surabaya', 'Kediri', 'Malang'],
-        note: 'Based in East Java. We also take on projects in Central Java, West Java, and elsewhere in Java.',
-      },
     },
     stats: [
-      { text: 'Homes already built, drawing on our team’s experience.' },
+      { text: 'Projects and clients who have trusted us with their building.' },
       { text: 'Main regions: East Java, Central Java, and West Java.' },
       { text: 'Years of construction experience in our team.' },
     ],
@@ -591,12 +648,6 @@ export const en: Dict = {
       title: 'Our Work in Progress, Straight from the Field',
       followers: 'TikTok followers',
       play: 'Play video',
-    },
-    band: {
-      title: 'Like What You See? Let’s Plan Yours',
-      text: 'Free consultation with a transparent budget estimate. No risk until you are completely sure.',
-      primary: 'Request a free quote',
-      secondary: 'Chat on WhatsApp',
     },
     audience: {
       aria: 'Who we work for',
@@ -623,20 +674,12 @@ export const en: Dict = {
       cta: 'Discuss this service',
       items: [
         {
-          title: 'New Construction',
-          text: 'Houses, shophouses, offices, warehouses, cafés, and restaurants. Built with careful planning, open costs, and quality we look after.',
+          title: 'New Building Construction',
+          text: 'We build homes, shophouses, offices, warehouses, cafés, restaurants, and other commercial buildings. The process is planned and transparent, and the result is sturdy and suited to your needs and budget.',
         },
         {
-          title: 'Renovation',
-          text: 'Partial or full renovation for homes and commercial buildings, so they are more comfortable, more functional, and worth more.',
-        },
-        {
-          title: 'Full Renovation',
-          text: 'Opened up and rebuilt from the start: plans and structure rethought, materials chosen together, then carried through to the end.',
-        },
-        {
-          title: 'Commercial Buildings',
-          text: 'Shophouses, offices, warehouses, cafés, and restaurants delivered by one team of architects, estimators, and site supervisors.',
+          title: 'Renovation Services',
+          text: 'Partial or total renovation for homes and commercial buildings. Function, comfort, and value improve through careful planning and a neat finish.',
         },
       ],
     },

@@ -1,0 +1,45 @@
+---
+/**
+ * Admin Bangun Asa (/admin): ubah teks dan data situs, lihat statistik pengunjung, terbitkan, dan pulihkan versi lama.
+ * Aplikasi satu halaman: tampilan di src/scripts/admin/, gaya di src/styles/admin.css, kolom yang bisa diedit di
+ * src/admin/model.ts, penyimpanan lewat API PHP di public/admin/api/. Panduan: docs/PANDUAN-ADMIN-DEPLOY.md.
+ */
+import '@fontsource-variable/inter-tight';
+import '../../styles/admin.css';
+import { SECTIONS, collectCopyPaths, getPath } from '../../admin/model';
+import { id } from '../../i18n/id';
+import { en } from '../../i18n/en';
+import logo from '../../assets/brand/logo-light.png';
+import mark from '../../assets/brand/mark.png';
+
+// teks bawaan (sebelum diubah lewat admin) untuk semua kolom teks
+const defaults = { id: {} as Record<string, unknown>, en: {} as Record<string, unknown> };
+for (const path of collectCopyPaths()) {
+  defaults.id[path] = getPath(id, path);
+  defaults.en[path] = getPath(en, path);
+}
+const model = { sections: SECTIONS, defaults, logo: logo.src, mark: mark.src };
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1b1918" />
+    <title>Admin · Bangun Asa Konstruksi</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline type="application/json" id="ba-model" set:html={JSON.stringify(model)} />
+  </head>
+  <body>
+    <div id="app" class="app" aria-live="polite"></div>
+    <noscript>
+      <p class="nojs">Admin membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p>
+    </noscript>
+    <script>
+      import '../../scripts/admin/main';
+    </script>
+  </body>
+</html>

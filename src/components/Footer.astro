@@ -4,6 +4,7 @@ import { SITE, href, langOf, visibleNav } from '../data/site';
 import { t } from '../i18n';
 import logoLight from '../assets/brand/logo-light.png';
 import MapEmbed from './MapEmbed.astro';
+import { HAS_PIXELS } from '../data/tracking';
 
 const here = Astro.url.pathname;
 const d = t(langOf(here));
@@ -35,7 +36,16 @@ const c = SITE.contact;
             {p.display} <small>({p.name})</small>
           </a>
         ))}
-        <span>{c.address}</span>
+        <span>
+          <b class="ftr__lbl">{d.footer.headOffice}</b>
+          {c.address}
+        </span>
+        {c.office && (
+          <span>
+            <b class="ftr__lbl">{d.footer.office}</b>
+            {c.office}
+          </span>
+        )}
       </div>
       <div>
         <span class="ftr__h">{d.footer.follow}</span>
@@ -60,6 +70,14 @@ const c = SITE.contact;
         <a href={SITE.credit.href} target="_blank" rel="noopener">
           {SITE.credit.name}
         </a>
+      </span>
+      <span class="ftr__policy">
+        <a href={href('/privacy', here)}>{d.footer.privacy}</a>
+        {HAS_PIXELS && (
+          <button type="button" data-consent-open>
+            {d.footer.cookies}
+          </button>
+        )}
       </span>
       <a href="#top">{d.ui.backToTop}</a>
     </div>

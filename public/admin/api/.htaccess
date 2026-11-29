@@ -1,0 +1,10 @@
+# Berkas pustaka dan konfigurasi tidak boleh dibuka dari browser.
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^lib/ - [F,L]
+  RewriteRule ^data/ - [F,L]
+</IfModule>
+Options -Indexes

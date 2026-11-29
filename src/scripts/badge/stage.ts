@@ -46,6 +46,8 @@ export interface Motion {
   push: number;
   /** posisi kursor di atas ikon, -1..1 dari tengah, sudah dihaluskan (0 bila tidak disorot) */
   look: { x: number; y: number };
+  /** lebar dibagi tinggi kanvas, untuk model yang menyesuaikan susunannya */
+  aspect: number;
 }
 
 export interface Pose {
@@ -59,7 +61,9 @@ export interface Model {
   object: Group;
   pose(m: Motion): Pose;
   /** pose diam untuk pengguna yang memilih "kurangi animasi" */
-  rest(): Pose;
+  rest(aspect: number): Pose;
+  /** untuk model yang memuat gambar: `draw` dipanggil setelah gambarnya siap */
+  onAsset?(draw: () => void): void;
 }
 
 export interface Kit {
@@ -202,7 +206,7 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
     look.x = approach(look.x, lookRaw.x, 5, dt);
     look.y = approach(look.y, lookRaw.y, 5, dt);
 
-    const p = model.pose({ dt, clock, since, spin, sway, nudge, push, look });
+    const p = model.pose({ dt, clock, since, spin, sway, nudge, push, look, aspect: camera.aspect });
     nudge = false;
     const grow = 1 - Math.pow(1 - clamp01(since / 1.1), 3);
     render(p, 0.45 + 0.55 * grow);
@@ -249,7 +253,7 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
     'pointermove',
     (e) => {
       if (px !== null && e.timeStamp > pt) pushRaw = ((e.clientX - px) / (e.timeStamp - pt)) * 1000;
-      if (e.pointerType !== 'touch') {
+      if (e.pointerType !== 'touch' || host.hasAttribute('data-touch-look')) {
         const r = host.getBoundingClientRect();
         lookRaw.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
         lookRaw.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
@@ -268,6 +272,12 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
     },
     on,
   );
+  // geser jari selesai: kembali ke tengah
+  const release = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') lookRaw.x = lookRaw.y = 0;
+  };
+  host.addEventListener('pointerup', release, on);
+  host.addEventListener('pointercancel', release, on);
   // di HP: diketuk berarti berputar satu dorongan
   host.addEventListener(
     'pointerdown',
@@ -279,7 +289,10 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
     on,
   );
 
-  const still = () => render(model.rest(), 1);
+  const still = () => render(model.rest(camera.aspect), 1);
+  model.onAsset?.(() => {
+    if (opts.still && since >= 0) still();
+  });
 
   host.append(canvas);
   const ro = new ResizeObserver(() => {

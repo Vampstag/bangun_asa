@@ -1,0 +1,103 @@
+---
+/**
+ * Bilah izin cookie. Hanya dirender bila ada pixel iklan yang terisi (src/data/tracking.ts); tanpa pixel tidak ada
+ * yang perlu dimintakan izin, jadi tidak ada bilah sama sekali. Perilakunya ada di src/scripts/consent.ts:
+ * tag Google/TikTok/Meta baru dimuat setelah Terima. Kedua tombol sengaja sama besar dan sama gayanya.
+ */
+import { HAS_PIXELS } from '../data/tracking';
+import { href, langOf } from '../data/site';
+import { t } from '../i18n';
+
+const here = Astro.url.pathname;
+const d = t(langOf(here)).consent;
+---
+
+{HAS_PIXELS && (
+  <div class="consent" id="ba-consent" role="dialog" aria-label={d.label} hidden>
+    <p class="consent__t">
+      {d.text} <a href={href('/privacy', here)}>{d.policy}</a>
+    </p>
+    <div class="consent__a">
+      <button type="button" data-consent="no">
+        {d.decline}
+      </button>
+      <button type="button" data-consent="yes">
+        {d.accept}
+      </button>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  /* strip tipis di tepi bawah: tidak menimpa judul atau tombol di layar pertama */
+  .consent {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent__t {
+    margin: 0;
+    max-width: 80ch;
+  }
+  .consent__t a {
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .consent__a {
+    display: flex;
+    flex: none;
+    gap: 10px;
+  }
+  .consent__a button {
+    min-width: 112px;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-card);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .consent__a button:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  /* di HP: kartu padat di atas bilah aksi bawah (WhatsApp/Telepon) bila bilah itu sedang tampil */
+  @media (max-width: 900px) {
+    .consent {
+      inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      font-size: 0.8125rem;
+    }
+    .consent__a button {
+      flex: 1;
+      height: 38px;
+    }
+    body:has(.mbar.is-on) .consent {
+      bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+  }
+</style>

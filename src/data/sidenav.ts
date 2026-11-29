@@ -10,5 +10,5 @@ export const SIDE_NAV: Record<SidePage, string[]> = {
   projects: ['top', 'proyek', 'kontak'],
   services: ['top', 'cakupan', 'proses', 'faq', 'kontak'],
   calculator: ['top', 'kalkulator', 'dasar', 'catatan', 'kontak'],
-  about: ['top', 'cerita', 'visi', 'alasan', 'sosial', 'tim', 'legalitas', 'kontak'],
+  about: ['top', 'cerita', 'visi', 'alasan', 'tim', 'legalitas', 'kontak'],
 };

@@ -15,13 +15,12 @@ const total = String(WORK.items.length).padStart(2, '0');
 ---
 
 <section class="work" id="karya">
-  <div class="wrap">
-    <SectionHead label={WORK.label} title={WORK.title} />
-  </div>
-
   <!-- Desktop: slider menempel, scroll vertikal menggeser kartu ke samping. Mobile: swipe biasa. -->
   <div class="slider" data-slider>
     <div class="slider__stage">
+      <div class="wrap">
+        <SectionHead label={WORK.label} title={WORK.title} />
+      </div>
       <div class="slider__track" id="geser-karya" data-slider-track>
         {WORK.items.map((p) => (
           <a class="card" href={href(p.href, here)}>

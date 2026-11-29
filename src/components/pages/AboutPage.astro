@@ -1,7 +1,8 @@
 ---
 /**
- * Halaman Tentang (/about dan /en/about), pola Heritage: hero foto, pernyataan + daftar, kartu angka, panel visi dan
- * misi berwarna, bagian gelap "mengapa Bangun Asa", wilayah kerja, tim, legalitas, ajakan, form.
+ * Halaman Tentang (/about dan /en/about): hero logo 3D, cerita (judul menempel yang terisi saat gulir, pernyataan,
+ * tiga jenis bangunan, kutipan, angka), panel visi dan misi berwarna,
+ * bagian gelap "mengapa Bangun Asa", tim, legalitas, form.
  */
 import Layout from '../../layouts/Layout.astro';
 import Header from '../Header.astro';
@@ -11,76 +12,87 @@ import Cta from '../Cta.astro';
 import QuoteForm from '../QuoteForm.astro';
 import Team from '../home/Team.astro';
 import Legal from '../home/Legal.astro';
-import Social from '../home/Social.astro';
-import PageHeroH from './PageHeroH.astro';
-import CtaPhoto from './CtaPhoto.astro';
+import AboutHero from './AboutHero.astro';
 import HBtn from './HBtn.astro';
 import Icon from './Icon.astro';
+import Hl from '../Hl.astro';
 import { langOf } from '../../data/site';
 import { getHome } from '../../data/home';
 import { getPages } from '../../data/pages';
 import { t } from '../../i18n';
 import type { IconName } from '../../data/icons';
-import heroImage from '../../assets/real/proyek-3.webp';
-import bandImage from '../../assets/uploads/proyek-5.webp';
 
 const lang = langOf(Astro.url.pathname);
-const { about: A, services: S } = getPages(lang);
-const { INTRO, STATS } = getHome(lang);
+const { about: A } = getPages(lang);
+const { INTRO } = getHome(lang);
 const cta = t(lang).navCta.label;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
-const statIcons: IconName[] = ['team', 'map', 'award'];
-const whyIcons: IconName[] = ['plan', 'award', 'consult', 'quality', 'contract'];
+// urutan sama dengan enam alasan di brief: transparan, fleksibel anggaran, kualitas, tim terintegrasi, jangkauan, dipercaya
+const whyIcons: IconName[] = ['eye', 'plan', 'quality', 'team', 'map', 'award'];
 ---
 
 <Layout title={A.meta.title} description={A.meta.description}>
-  <Header contactHere />
+  <Header theme="dark" contactHere />
   <main id="top">
-    <PageHeroH title={A.title} lead={A.lead} image={heroImage} action={{ label: cta, href: '#kontak' }} />
+    <!-- Hero: logo resmi versi 3D -->
+    <AboutHero />
 
-    <!-- Pernyataan: judul besar, cerita di kiri, apa yang didapat di kanan -->
-    <section class="sec stmt" id="cerita">
-      <div class="wrap">
-        <p class="stmt__title" data-reveal>
-          {INTRO.text}
-        </p>
-        <div class="stmt__grid">
-          <div class="stmt__story">
-            {A.story.map((p) => (
-              <p data-reveal>{p}</p>
+    <!-- Cerita: judul menempel dan "terisi" seiring gulir; di kanan bab-bab bergantian ukuran dan bentuknya
+         (pernyataan besar, tiga jenis bangunan, kutipan, angka, penutup) supaya tidak monoton. -->
+    <section class="sec story" id="cerita" data-fill-scope>
+      <div class="wrap story__grid">
+        <aside class="story__side">
+          <p class="eyebrow" data-reveal>
+            {A.label}
+          </p>
+          <h1 class="story__title" data-manifesto="scope">
+            {A.title.split('|').map((l, i) => (
+              <>
+                {i > 0 && <br />}
+                {l}
+              </>
             ))}
-            <div data-reveal>
-              <HBtn href="#kontak" label={cta} />
-            </div>
+          </h1>
+          <div data-reveal>
+            <HBtn href="#kontak" label={cta} />
           </div>
-          <ul class="stmt__list">
-            {S.included.map((x) => (
-              <li data-reveal>{x}</li>
+        </aside>
+        <div class="story__flow">
+          <p class="story__lead" data-manifesto>
+            {A.lead}
+          </p>
+          <ul class="story__trio">
+            {A.trio.map((x, i) => (
+              <li data-reveal>
+                <span class="story__i">{pad(i)}</span>
+                <span class="story__k">{x.k}</span>
+                <span class="story__d">{x.t}</span>
+              </li>
             ))}
           </ul>
+          <blockquote class="story__quote" data-manifesto>
+            <Hl text={A.story[0]} />
+          </blockquote>
+          <div class="story__exp">
+            <dl class="story__facts">
+              {A.facts.map((f) => (
+                <div data-reveal>
+                  <dt>
+                    <span data-count={f.n}>{f.n}</span>
+                    <sup>{f.s}</sup>
+                  </dt>
+                  <dd>{f.t}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="story__p" data-reveal>
+              {A.story[1]}
+            </p>
+          </div>
+          <p class="story__method" data-manifesto>
+            <Hl text={A.story[2]} />
+          </p>
         </div>
-      </div>
-    </section>
-
-    <!-- Kartu angka -->
-    <section class="tone tone--top" aria-label={A.statsLabel}>
-      <div class="wrap">
-        <ul class="sx-grid" style={`--n:${STATS.length}`}>
-          {STATS.map((s, i) => (
-            <li class="sx" data-reveal>
-              <div>
-                <p class="sx__n">
-                  {s.plain ? <span>{s.value}</span> : <span data-count={s.value}>{s.value}</span>}
-                  <sup>{s.suffix}</sup>
-                </p>
-                <p class="sx__t">{s.text}</p>
-              </div>
-              <span class="sx__ico">
-                <Icon name={statIcons[i]} />
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
@@ -108,13 +120,13 @@ const whyIcons: IconName[] = ['plan', 'award', 'consult', 'quality', 'contract']
     </section>
 
     <!-- Mengapa Bangun Asa (gelap bertekstur grid) -->
-    <section class="sec dk wy" id="alasan" data-theme="dark">
+    <section class="sec dk wy" id="alasan" data-theme="dark" data-fill-scope>
       <div class="wrap wy__grid">
         <div class="wy__side">
           <span class="tagpill" data-reveal>
             {INTRO.why.label}
           </span>
-          <h2 class="wy__title" data-reveal>
+          <h2 class="wy__title" data-manifesto="scope">
             {A.whyTitle}
           </h2>
           <div data-reveal>
@@ -135,27 +147,8 @@ const whyIcons: IconName[] = ['plan', 'award', 'consult', 'quality', 'contract']
       </div>
     </section>
 
-    <!-- Wilayah kerja -->
-    <section class="sec cover-sec">
-      <div class="wrap split cover">
-        <p class="label" data-reveal>
-          {INTRO.coverage.label}
-        </p>
-        <div data-reveal>
-          <ul class="chips">
-            {INTRO.coverage.cities.map((c) => (
-              <li>{c}</li>
-            ))}
-          </ul>
-          <p class="cover__note">{INTRO.coverage.note}</p>
-        </div>
-      </div>
-    </section>
-
-    <Social />
     <Team />
     <Legal />
-    <CtaPhoto image={bandImage} />
     <Cta>
       <QuoteForm />
     </Cta>
@@ -163,3 +156,151 @@ const whyIcons: IconName[] = ['plan', 'award', 'consult', 'quality', 'contract']
   <Footer />
   <SideNav page="about" />
 </Layout>
+
+<style is:global>
+  .story {
+    padding-block: var(--pad);
+  }
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  /* judul menempel selama bab-bab di kanan bergulir */
+  .story__side {
+    position: sticky;
+    top: calc(76px + 32px);
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+  }
+  .story__side .eyebrow {
+    margin: 0;
+  }
+  .story__title {
+    margin: 0;
+    font-size: var(--fs-h2);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .story__flow {
+    display: grid;
+    gap: clamp(56px, 7vw, 112px);
+    min-width: 0;
+  }
+  /* bab 1: pernyataan */
+  .story__lead,
+  .story__method {
+    margin: 0;
+    max-width: 34ch;
+    font-size: var(--fs-h3);
+    line-height: 1.38;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  /* bab 2: tiga jenis bangunan, kata besar */
+  .story__trio {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .story__trio li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-block: clamp(20px, 2.4vw, 32px);
+    border-bottom: 1px solid var(--line);
+  }
+  .story__i {
+    grid-row: 1 / span 2;
+    padding-top: 0.5em;
+    font-size: var(--fs-small);
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+  }
+  .story__k {
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    transition: translate 0.4s var(--ease);
+  }
+  .story__d {
+    grid-column: 2;
+    margin-top: 8px;
+    font-size: var(--fs-body);
+    color: var(--mute);
+  }
+  .story__trio li:hover .story__i {
+    color: var(--red);
+  }
+  .story__trio li:hover .story__k {
+    translate: 8px 0;
+  }
+  /* bab 3: kutipan besar dengan kata yang disorot */
+  .story__quote {
+    margin: 0;
+    max-width: 24ch;
+    font-size: var(--fs-h2);
+    line-height: 1.14;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .story strong {
+    color: var(--red);
+    font-weight: 700;
+  }
+  /* bab 4: angka besar dan pengalaman */
+  .story__exp {
+    display: grid;
+    gap: 32px;
+  }
+  .story__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-card);
+    margin: 0;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .story__facts dt {
+    font-size: clamp(4.5rem, 9vw, 8.5rem);
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .story__facts sup {
+    position: relative;
+    top: 0.15em;
+    margin-left: 0.05em;
+    font-size: 0.45em;
+    letter-spacing: 0;
+    vertical-align: top;
+    color: var(--red);
+  }
+  .story__facts dd {
+    margin: 12px 0 0;
+    font-size: var(--fs-small);
+    color: var(--mute);
+  }
+  .story__p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: var(--fs-body);
+    line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .story__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .story__side {
+      position: static;
+    }
+  }
+</style>

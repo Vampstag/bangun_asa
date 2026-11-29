@@ -1,0 +1,12 @@
+---
+/**
+ * Teks dengan sorotan: kata di antara tanda * dicetak tebal dan merah, mis. "membangun *harapan* bersama".
+ * Dipakai di halaman Tentang; sorotan ikut menyala saat teks "terisi" oleh gulir (data-manifesto di motion.ts).
+ */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('*');
+---
+
+{parts.map((p, i) => (i % 2 ? <strong>{p}</strong> : p))}

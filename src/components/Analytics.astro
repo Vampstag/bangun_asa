@@ -1,22 +1,26 @@
 ---
 /**
- * Pemasang tag statistik/iklan. Hanya di situs live (bukan saat npm run dev) dan hanya bila ID diisi di dashboard
- * (src/data/content/tracking.json). ID yang formatnya salah diabaikan. Pengiriman kejadian ada di src/scripts/leads.ts.
+ * Pemasang tag statistik/iklan. Hanya di situs live (bukan saat npm run dev) dan hanya bila ID diisi di admin
+ * (src/data/content/tracking.json). ID yang formatnya salah diabaikan.
+ *
+ * PENTING: semua tag di sini ditulis sebagai type="text/plain" dan BARU DIJALANKAN setelah pengunjung menekan Terima
+ * di bilah izin cookie (src/scripts/consent.ts). Sebelum itu tidak ada cookie dan tidak ada permintaan ke Google, TikTok,
+ * atau Meta. Pengiriman kejadian ada di src/scripts/leads.ts (aman bila tag belum dimuat).
  */
-import tracking from '../data/content/tracking.json';
+import { TRACKING } from '../data/tracking';
 
-const clean = (v: string | undefined, re: RegExp) => {
-  const s = (v ?? '').trim();
-  return re.test(s) ? s : '';
-};
-const live = import.meta.env.PROD;
-const ga4 = live ? clean(tracking.ga4_id, /^G-[A-Z0-9]{6,14}$/) : '';
-const tiktok = live ? clean(tracking.tiktok_pixel_id, /^[A-Z0-9]{15,30}$/) : '';
-const meta = live ? clean(tracking.meta_pixel_id, /^[0-9]{8,20}$/) : '';
+const { ga4, tiktok, meta } = TRACKING;
 ---
 
-{ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />}
-{ga4 && <script is:inline define:vars={{ ga4 }}>
+{ga4 && (
+  <script
+    is:inline
+    type="text/plain"
+    data-consent="ga4"
+    data-src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}
+  />
+)}
+{ga4 && <script is:inline type="text/plain" data-consent="ga4" define:vars={{ ga4 }}>
   /* eslint-disable -- potongan kode resmi penyedia */
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || [];
@@ -28,7 +32,7 @@ const meta = live ? clean(tracking.meta_pixel_id, /^[0-9]{8,20}$/) : '';
     window.gtag('config', ga4, { send_page_view: false });
   }
 </script>}
-{tiktok && <script is:inline define:vars={{ tiktok }}>
+{tiktok && <script is:inline type="text/plain" data-consent="tiktok" define:vars={{ tiktok }}>
   /* eslint-disable -- potongan kode resmi penyedia */
   if (!window.ttq) {
     (function (w, d, t) {
@@ -83,7 +87,7 @@ const meta = live ? clean(tracking.meta_pixel_id, /^[0-9]{8,20}$/) : '';
     })(window, document, 'ttq');
   }
 </script>}
-{meta && <script is:inline define:vars={{ meta }}>
+{meta && <script is:inline type="text/plain" data-consent="meta" define:vars={{ meta }}>
   /* eslint-disable -- potongan kode resmi penyedia */
   if (!window.fbq) {
     var n = (window.fbq = function () {

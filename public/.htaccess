@@ -3,6 +3,13 @@
 DirectoryIndex index.html
 Options -Indexes
 
+# Alamat yang tidak ada menampilkan halaman 404 bermerek (src/pages/404.astro), bukan halaman error polos server.
+# Alamat di bawah /en/ memakai versi Inggris.
+ErrorDocument 404 /404.html
+<If "%{REQUEST_URI} =~ m#^/en(/|$)#">
+  ErrorDocument 404 /en/404/
+</If>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -14,7 +21,8 @@ Options -Indexes
   # tautan lama dan hasil Google tidak jadi halaman kosong.
   RewriteRule ^index\.php$ / [R=301,L]
   RewriteRule ^(tentang-kami|about)\.php$ /about [R=301,L]
-  RewriteRule ^(terms|privacy)\.php$ / [R=301,L]
+  RewriteRule ^privacy\.php$ /privacy [R=301,L]
+  RewriteRule ^terms\.php$ / [R=301,L]
   RewriteRule ^(portfolio|gallery)\.php$ /#karya [R=301,NE,L]
   RewriteRule ^services\.php$ /#layanan [R=301,NE,L]
   RewriteRule ^testimonial\.php$ /#testimoni [R=301,NE,L]

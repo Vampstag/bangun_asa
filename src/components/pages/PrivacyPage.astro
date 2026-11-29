@@ -1,0 +1,133 @@
+---
+/**
+ * Kebijakan Privasi (/privacy dan /en/privacy). Teksnya ada di kamus bahasa (pages.privacy di src/i18n) dan bisa
+ * diedit di admin (menu Kebijakan privasi). Blok kontak di bawah diambil dari data situs, jadi ikut berubah bila
+ * alamat atau nomor di admin berubah.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import Lines from '../Lines.astro';
+import { SITE, langOf } from '../../data/site';
+import { t } from '../../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const P = t(lang).pages.privacy;
+const c = SITE.contact;
+---
+
+<Layout title={P.meta.title} description={P.meta.description}>
+  <Header />
+  <main id="top">
+    <section class="pdoc">
+      <div class="wrap pdoc__in">
+        <header class="pdoc__head">
+          <p class="eyebrow" data-reveal>
+            {P.label}
+          </p>
+          <h1 class="h2" data-reveal>
+            <Lines text={P.title} />
+          </h1>
+          <p class="pdoc__lead" data-reveal>
+            {P.lead}
+          </p>
+          <p class="pdoc__upd">
+            {P.updatedLabel}: {P.updated}
+          </p>
+        </header>
+        <div class="pdoc__body">
+          {P.sections.map((s) => (
+            <section>
+              <h2 class="pdoc__h">{s.title}</h2>
+              {s.body.map((p) => (
+                <p>{p}</p>
+              ))}
+            </section>
+          ))}
+          <section data-wa-fixed>
+            <h2 class="pdoc__h">{P.contactTitle}</h2>
+            <p>{SITE.legalName}</p>
+            <p>{c.address}</p>
+            {c.office && <p>{c.office}</p>}
+            <p>
+              {c.phones.map((p, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a href={`https://wa.me/${p.tel.replace('+', '')}`}>
+                    {p.display} ({p.name})
+                  </a>
+                </>
+              ))}
+            </p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .pdoc {
+    padding: calc(76px + var(--pad)) 0 var(--pad);
+  }
+  .pdoc__in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .pdoc__head {
+    position: sticky;
+    top: calc(76px + 32px);
+  }
+  .pdoc__lead {
+    margin-top: var(--space-title);
+    max-width: 44ch;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+  .pdoc__upd {
+    margin-top: 24px;
+    font-size: var(--fs-small);
+    color: var(--mute);
+  }
+  .pdoc__body {
+    display: grid;
+    gap: clamp(32px, 3.6vw, 48px);
+    max-width: 70ch;
+  }
+  .pdoc__body section {
+    display: grid;
+    gap: 14px;
+    padding-top: clamp(20px, 2.4vw, 32px);
+    border-top: 1px solid var(--line);
+  }
+  .pdoc__h {
+    margin: 0;
+    font-size: var(--fs-h4);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .pdoc__body p {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 1.65;
+  }
+  .pdoc__body a {
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.3s;
+  }
+  .pdoc__body a:hover {
+    border-color: var(--red);
+  }
+  @media (max-width: 900px) {
+    .pdoc__in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pdoc__head {
+      position: static;
+    }
+  }
+</style>

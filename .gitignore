@@ -23,11 +23,15 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# CMS runtime: disalin dari node_modules oleh tools/sync-cms.cjs
-public/admin/sveltia-cms.js
-public/admin/chunks/
+# admin lokal untuk uji (tools/dev-admin.cjs): konfigurasi, password uji, dan data
+.dev-admin/
+# konfigurasi admin di server tidak pernah masuk repo
+public/admin/api/config.php
 
 # Dokumen sumber dari klien (compro, katalog, referensi, video asli): besar, berisi nama dan nomor klien. Jangan ikut ke GitHub.
 # Hanya README-nya yang ikut, supaya orang tahu isi folder ini.
 docs/sumber-klien/*
 !docs/sumber-klien/README.md
+
+# Brief isi dari klien (berisi nomor dan tautan Drive); ringkasannya ada di docs/ACUAN-BRAND-DAN-COPY.md
+Brief Isi Website*.pdf

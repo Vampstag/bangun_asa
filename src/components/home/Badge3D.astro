@@ -1,26 +1,36 @@
 ---
 /**
- * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), atau kalkulator ("calc"). Versi 3D-nya digambar Three.js (src/scripts/badge/),
+ * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), kalkulator ("calc"), atau logo Bangun Asa di halaman Tentang ("logo"). Versi 3D-nya digambar Three.js (src/scripts/badge/),
  * diunduh saat ikon mendekati layar. Gambar SVG diam di bawah ini hanya cadangan: tanpa JavaScript, tanpa WebGL, atau
  * bila unduhan gagal. Hiasan saja.
  */
+import { Image } from 'astro:assets';
+import logoLight from '../../assets/brand/logo-light.png';
+
 interface Props {
-  kind: 'shield' | 'key' | 'calc';
+  kind: 'shield' | 'key' | 'calc' | 'logo';
+  /** nama untuk pembaca layar; tanpa ini ikon dianggap hiasan */
+  label?: string;
   class?: string;
   /** teks layar kalkulator */
   screen?: { area: string; floors: string; cost: string };
 }
-const { kind, class: extra, screen } = Astro.props;
+const { kind, class: extra, screen, label } = Astro.props;
 ---
 
 <span
   class:list={['b3d', `b3d--${kind}`, extra]}
   data-badge={kind}
   data-screen={screen && JSON.stringify(screen)}
-  aria-hidden="true"
+  data-touch-look={kind === 'logo' ? '' : undefined}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
 >
-  {kind !== 'key' && <i class="b3d__shadow" />}
-  {kind === 'calc' ? (
+  {kind !== 'key' && kind !== 'logo' && <i class="b3d__shadow" />}
+  {kind === 'logo' ? (
+    <Image class="b3d__flat" src={logoLight} alt="" width={900} loading="eager" />
+  ) : kind === 'calc' ? (
     <svg class="b3d__flat" viewBox="0 0 100 130">
       <rect x="16" y="5" width="68" height="102" rx="12" fill="#262322" stroke="#d80d22" stroke-width="3" />
       <rect x="23" y="13" width="54" height="24" rx="4" fill="#f7f6f3" />
@@ -131,6 +141,12 @@ const { kind, class: extra, screen } = Astro.props;
     );
     near.observe(host);
     view.observe(host);
+    // logo adalah isi utama layar pertama: kalau 3D belum siap setelah beberapa detik, tampilkan logo datar dulu
+    if (host.dataset.badge === 'logo') {
+      window.setTimeout(() => {
+        if (mine === page && !host.classList.contains('is-3d')) host.classList.add('is-flat');
+      }, 7000);
+    }
     observers.push(near, view);
   };
 
@@ -170,6 +186,22 @@ const { kind, class: extra, screen } = Astro.props;
     bottom: 3%;
     height: 22px;
   }
+  /* logo di halaman Tentang: panggung lebar; geser jari mendatar memutarnya, geser tegak tetap menggulir */
+  .b3d--logo {
+    --bleed: 0px;
+    width: 100%;
+    height: clamp(340px, 56svh, 600px);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .b3d--logo .b3d__flat {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: min(82%, 900px);
+    height: auto;
+    translate: -50% -50%;
+  }
   .b3d__flat {
     position: absolute;
     inset: 0;
@@ -205,6 +237,10 @@ const { kind, class: extra, screen } = Astro.props;
   .js .b3d:not(.is-flat) .b3d__flat {
     opacity: 0;
   }
+  /* begitu 3D tampil, cadangan datar selalu disembunyikan (juga bila sempat muncul karena unduhan lambat) */
+  .b3d.is-3d .b3d__flat {
+    opacity: 0;
+  }
   .js .b3d:not(.is-flat, .is-3d) .b3d__shadow {
     opacity: 0;
   }
@@ -214,6 +250,10 @@ const { kind, class: extra, screen } = Astro.props;
     }
     .b3d--key {
       --w: 104px;
+    }
+    .b3d--logo {
+      width: 100%;
+      height: clamp(180px, 52vw, 300px);
     }
     .b3d--calc {
       width: 100%;

@@ -15,10 +15,7 @@ import proyek1 from '../assets/real/proyek-1.webp';
 import proyek2 from '../assets/real/proyek-2.webp';
 import proyek3 from '../assets/real/proyek-3.webp';
 import proyek5 from '../assets/uploads/proyek-5.webp';
-import denah2Lantai from '../assets/real/denah-2-lantai.webp';
-import denahMemanjang from '../assets/real/denah-memanjang.webp';
 import tim from '../assets/real/tim.webp';
-import type { IconName } from './icons';
 import sertifikat1 from '../assets/real/sertifikat-1.webp';
 import sertifikat2 from '../assets/real/sertifikat-2.webp';
 import sertifikat3 from '../assets/real/sertifikat-3.webp';
@@ -37,9 +34,6 @@ interface RawProject {
 }
 
 export type ProcessIcon = 'consult' | 'survey' | 'plan' | 'contract' | 'build' | 'quality' | 'handover';
-
-/** Ikon marquee jenis bangunan, urutannya sama dengan trust.items di kamus bahasa. */
-const TRUST_ICONS: IconName[] = ['home', 'shop', 'office', 'warehouse', 'cafe', 'repair', 'tools', 'commercial'];
 
 export function getHome(lang?: string) {
   const h = t(lang).home;
@@ -62,16 +56,9 @@ export function getHome(lang?: string) {
     cta: { label: h.hero.cta, href: CONTACT },
   };
 
-  /** Marquee: jenis bangunan yang dikerjakan. Untuk logo klien, isi field `logo`. */
+  /** Bukti perusahaan: legalitas dan sertifikat (ditampilkan di halaman Tentang dan strip legalitas). */
   const TRUST = {
     aria: h.trust.aria,
-    clientsLabel: h.trust.clientsLabel,
-    clientsLead: h.trust.clientsLead,
-    items: h.trust.items.map((name, i) => ({ name, icon: TRUST_ICONS[i] })) as {
-      name: string;
-      icon?: IconName;
-      logo?: ImageMetadata;
-    }[],
     legalLabel: h.trust.legalLabel,
     legal: h.trust.legal,
     certsLabel: h.trust.certsLabel,
@@ -91,7 +78,6 @@ export function getHome(lang?: string) {
     imageAlt: h.intro.imageAlt,
     /** Lima keunggulan (dari compro) dan wilayah kerja (dari katalog). */
     why: h.intro.why,
-    coverage: h.intro.coverage,
   };
 
   // `plain`: tampil apa adanya tanpa animasi hitung (angka tahun tidak cocok dihitung dari 0).
@@ -113,13 +99,6 @@ export function getHome(lang?: string) {
     })),
   };
 
-  const BAND = {
-    title: h.band.title,
-    text: h.band.text,
-    primary: { label: h.band.primary, href: CONTACT },
-    secondary: h.band.secondary,
-  };
-
   const SERVICES = {
     label: h.services.label,
     title: h.services.title,
@@ -127,10 +106,9 @@ export function getHome(lang?: string) {
     href: CONTACT,
     items: h.services.items.map((s, i) => ({
       ...s,
-      // Foto proyek asli untuk bangun baru dan renovasi; denah (gambar kerja dari katalog) untuk renovasi total dan
-      // bangunan komersial, karena belum ada foto proyek komersial asli. Denah ditampilkan utuh (fit: 'plan').
-      image: [proyek5, proyek2, denah2Lantai, denahMemanjang][i],
-      fit: ['photo', 'photo', 'plan', 'plan'][i],
+      // Dua layanan sesuai brief klien: Pembangunan Unit Baru dan Jasa Renovasi, keduanya dengan foto proyek asli.
+      image: [proyek5, proyek2][i],
+      fit: ['photo', 'photo'][i],
     })),
   };
 
@@ -184,5 +162,5 @@ export function getHome(lang?: string) {
 
   const FAQ = h.faq;
 
-  return { HERO, TRUST, INTRO, STATS, AUDIENCE, BAND, SERVICES, WORK, PROCESS, TEAM, QUOTE, FAQ };
+  return { HERO, TRUST, INTRO, STATS, AUDIENCE, SERVICES, WORK, PROCESS, TEAM, QUOTE, FAQ };
 }

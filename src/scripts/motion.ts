@@ -19,7 +19,7 @@ const fmt = (n: number) => n.toLocaleString('id-ID');
 
 /**
  * Services as a one-open-at-a-time accordion (tablet, mobile, and reduced motion).
- * CSS keys off [data-acc]; without this running, every service simply stays open.
+ * CSS keys off [data-acc]; without this running, every service stays open.
  * Returns a function that restores the plain list.
  */
 function mountAccordion(root: HTMLElement): () => void {
@@ -172,6 +172,8 @@ function initMotion(): () => void {
   const hdr = $('[data-hdr]');
   const darks = $$('[data-theme="dark"]');
   const curtain = $('[data-curtain]');
+  let lastY = scrollY;
+  hdr?.addEventListener('focusin', () => hdr.classList.remove('is-hidden'), listen);
   const syncHeader = () => {
     if (!hdr) return;
     const probe = 38;
@@ -184,6 +186,14 @@ function initMotion(): () => void {
     });
     hdr.classList.toggle('on-dark', onDark);
     hdr.classList.toggle('is-solid', scrollY > 40);
+    // dinamis: turun menyembunyikan navbar, naik sedikit saja memunculkannya lagi; selalu tampil di puncak halaman dan saat menu terbuka
+    const dy = scrollY - lastY;
+    if (Math.abs(dy) > 6) {
+      const menuOpen = document.body.classList.contains('menu-open');
+      hdr.classList.toggle('is-hidden', dy > 0 && scrollY > 160 && !menuOpen && !hdr.matches(':focus-within'));
+      lastY = scrollY;
+    }
+    if (scrollY <= 40) hdr.classList.remove('is-hidden');
     const max = root.scrollHeight - innerHeight;
     hdr.style.setProperty('--progress', max > 0 ? String(Math.min(1, Math.max(0, scrollY / max))) : '0');
   };
@@ -480,72 +490,6 @@ function initMotion(): () => void {
     });
   }
 
-  /* ---------- marquee: scroll-reactive, reverses on scroll up, slows on hover ---------- */
-  const marqueeRows = $$('[data-cmq]').map((row) => ({
-    row,
-    track: $('.cmq__track', row) as HTMLElement,
-    per: Number(row.dataset.per),
-    dir: row.dataset.dir === 'right' ? 1 : -1,
-    speed: Number(row.dataset.speed) || 40,
-    x: 0,
-    setW: 0,
-    hover: 1,
-    hoverTarget: 1,
-    visible: false,
-  }));
-  if (marqueeRows.length) {
-    const io = new IntersectionObserver((entries) =>
-      entries.forEach((en) => {
-        const m = marqueeRows.find((r) => r.row === en.target);
-        if (m) m.visible = en.isIntersecting;
-      }),
-    );
-    cleanups.push(() => io.disconnect());
-    const measure = () =>
-      marqueeRows.forEach((m) => {
-        const kids = m.track.children;
-        // One set = distance between the first item and the first item of the next copy.
-        m.setW = (kids[m.per] as HTMLElement).offsetLeft - (kids[0] as HTMLElement).offsetLeft;
-        if (m.dir > 0 && m.x === 0) m.x = -m.setW;
-      });
-    marqueeRows.forEach((m) => {
-      m.row.style.overflowX = 'hidden';
-      io.observe(m.row);
-      m.row.addEventListener('pointerenter', () => {
-        m.hoverTarget = 0.12;
-      });
-      m.row.addEventListener('pointerleave', () => {
-        m.hoverTarget = 1;
-      });
-    });
-    measure();
-    addEventListener('resize', measure, listen);
-    addEventListener('load', measure, listen);
-
-    let lastY = scrollY,
-      boost = 0,
-      dirMix = 1,
-      flip = 1;
-    const tick = (_t: number, deltaMs: number) => {
-      const dt = Math.min(deltaMs, 64) / 1000;
-      const dy = scrollY - lastY;
-      lastY = scrollY;
-      if (dy !== 0) flip = Math.sign(dy);
-      boost += (Math.min(Math.abs(dy) * 0.22, 9) - boost) * 0.08;
-      dirMix += (flip - dirMix) * 0.07;
-      for (const m of marqueeRows) {
-        if (!m.visible || !m.setW) continue;
-        m.hover += (m.hoverTarget - m.hover) * 0.08;
-        m.x += m.dir * m.speed * (1 + boost) * dirMix * m.hover * dt;
-        if (m.x <= -m.setW) m.x += m.setW;
-        else if (m.x > 0) m.x -= m.setW;
-        m.track.style.transform = `translate3d(${m.x.toFixed(2)}px,0,0)`;
-      }
-    };
-    gsap.ticker.add(tick);
-    cleanups.push(() => gsap.ticker.remove(tick));
-  }
-
   /* ---------- soft reveal (text and small elements) ---------- */
   const onScreen = (el: Element) => {
     const r = el.getBoundingClientRect();
@@ -595,22 +539,49 @@ function initMotion(): () => void {
     );
   });
 
-  /* ---------- manifesto: words light up with scroll ---------- */
-  const mani = $('[data-manifesto]');
-  if (mani) {
-    const words = (mani.textContent ?? '').trim().split(/\s+/);
-    // Words stay real text (no aria-label on a <p>, no aria-hidden) so screen readers read the sentence naturally.
-    mani.innerHTML = words.map((w) => `<span class="w">${w} </span>`).join('');
-    gsap.fromTo(
-      $$('.w', mani),
-      { opacity: 0.18 },
-      {
-        opacity: 1,
-        ease: 'none',
-        stagger: 0.12,
-        scrollTrigger: { trigger: mani, start: 'top 82%', end: 'bottom 50%', scrub: true },
-      },
-    );
+  /* ---------- manifesto: words light up with scroll ----------
+     Any element with [data-manifesto] fills word by word as it scrolls past. Inline tags inside it (e.g. <strong> highlights,
+     <br>) are kept. data-manifesto="scope" ties the fill to the whole nearest [data-fill-scope] section instead, which suits a
+     sticky heading that should keep filling while the chapters next to it scroll. Skipped for reduced motion. */
+  const wrapWords = (node: Node) => {
+    for (const n of Array.from(node.childNodes)) {
+      if (n.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        for (const tok of (n.textContent ?? '').split(/(\s+)/)) {
+          if (!tok) continue;
+          if (/^\s+$/.test(tok)) frag.appendChild(document.createTextNode(tok));
+          else {
+            const w = document.createElement('span');
+            w.className = 'w';
+            w.textContent = tok;
+            frag.appendChild(w);
+          }
+        }
+        n.replaceWith(frag);
+      } else if (n.nodeType === Node.ELEMENT_NODE && (n as Element).tagName !== 'BR') wrapWords(n);
+    }
+  };
+  if (!reduce) {
+    $$<HTMLElement>('[data-manifesto]').forEach((mani) => {
+      // Words stay real text (no aria-label, no aria-hidden) so screen readers read the sentence naturally.
+      if (!mani.dataset.wrapped) {
+        wrapWords(mani);
+        mani.dataset.wrapped = '1';
+      }
+      const scope = mani.dataset.manifesto === 'scope' ? mani.closest<HTMLElement>('[data-fill-scope]') : null;
+      gsap.fromTo(
+        $$('.w', mani),
+        { opacity: 0.18 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.12,
+          scrollTrigger: scope
+            ? { trigger: scope, start: 'top 55%', end: 'bottom 80%', scrub: true }
+            : { trigger: mani, start: 'top 82%', end: 'bottom 50%', scrub: true },
+        },
+      );
+    });
   }
 
   /* ---------- count up ---------- */

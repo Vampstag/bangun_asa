@@ -136,6 +136,8 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   measure(model.group);
   const cy = (box.min.y + box.max.y) / 2;
   const corners: T.Vector3[] = [];
+  // titik bangunan saja (tanpa lingkaran lantai), untuk meratakan sisi kiri model dengan teks di sebelahnya
+  const body: T.Vector3[] = [];
   for (const x of [box.min.x, box.max.x])
     for (const y of [box.min.y, box.max.y])
       for (const z of [box.min.z, box.max.z]) corners.push(new T.Vector3(x, y, z));
@@ -165,13 +167,18 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
       } else for (const c of o.children) measure(c, lift);
     };
     for (const part of model.kit.parts) measure(part.obj, part.kind === 'drop' ? part.h : 0);
-    if (full) {
-      // grid lantai dibuat memudar habis di dalam bingkai (bukan terpotong tepi kanvas)
+    // grid lantai dibuat memudar habis di dalam bingkai (bukan terpotong tepi kanvas), untuk semua jenis model, jadi
+    // visual menyatu dengan latar halaman tanpa terlihat berbingkai kotak
+    if (pts.length) {
       const reach = Math.max(...pts.map((p) => Math.hypot(p.x, p.z)));
       ground.scale.setScalar((reach * 2.05) / 44);
-      for (let i = 0; i < 24; i++) {
-        const ang = (i / 24) * Math.PI * 2;
-        pts.push(new T.Vector3(Math.cos(ang) * reach * 0.88, 0, Math.sin(ang) * reach * 0.88));
+      if (full) {
+        body.push(...pts);
+        // model proses: bingkai juga harus memuat seluruh lingkaran lantai
+        for (let i = 0; i < 24; i++) {
+          const ang = (i / 24) * Math.PI * 2;
+          pts.push(new T.Vector3(Math.cos(ang) * reach * 0.88, 0, Math.sin(ang) * reach * 0.88));
+        }
       }
     }
     corners.length = 0;
@@ -199,6 +206,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
     const h = Math.max(1, el.clientHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    camera.clearViewOffset();
     camera.updateProjectionMatrix();
     // Cari jarak kamera paling dekat di mana kotak bangunan, pada setiap sudut putar yang mungkin, masih di dalam zona aman layar.
     const yawLo = full ? model.yaw - 0.35 : model.yaw - 0.95;
@@ -248,10 +256,29 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
         dist = closest();
       }
     }
-    return { pos: camera.position.clone(), look: target.clone() };
+    // ruang kosong di kiri bangunan saat diam (gap) dan ruang paling sempit di kiri selama diputar (room), satuan NDC 0..2
+    let gap = 0;
+    let room = 0;
+    if (body.length) {
+      let rest = Infinity;
+      let least = Infinity;
+      for (let i = 0; i <= 8; i++) {
+        const yaw = i === 0 ? model.yaw : yawLo + ((yawHi - yawLo) * (i - 1)) / 7;
+        const c = Math.cos(yaw);
+        const sn = Math.sin(yaw);
+        for (const p of body) {
+          v.set(p.x * c + p.z * sn, p.y, -p.x * sn + p.z * c).project(camera);
+          if (i === 0) rest = Math.min(rest, v.x);
+          least = Math.min(least, v.x);
+        }
+      }
+      gap = rest + 1;
+      room = Math.min(least + 1, rest + 1);
+    }
+    return { pos: camera.position.clone(), look: target.clone(), gap, room };
   };
 
-  let shotNormal = { pos: new T.Vector3(), look: new T.Vector3() };
+  let shotNormal = { pos: new T.Vector3(), look: new T.Vector3(), gap: 0, room: 0 };
   let shotPlan = shotNormal;
   let tilt = 0;
   const place = () => {
@@ -261,6 +288,14 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   const fit = () => {
     shotNormal = fitAt(EL);
     shotPlan = full ? fitAt(0.98) : shotNormal;
+    if (full && wide.matches && shotNormal.gap > 0) {
+      // layar lebar: teks ada di kiri, jadi model digeser ke kiri sampai sisinya sejajar dengan teks (bukan melayang di tengah
+      // kolom). Lingkaran lantai di tepi sudah nyaris transparan, jadi terpotong di sini tidak terlihat.
+      const d = Math.max(0, Math.min(shotNormal.gap - 0.04, shotNormal.room - 0.03, shotPlan.room - 0.03));
+      const w = Math.max(1, el.clientWidth);
+      const h = Math.max(1, el.clientHeight);
+      camera.setViewOffset(w, h, (d * w) / 2, 0, w, h);
+    }
     place();
   };
 

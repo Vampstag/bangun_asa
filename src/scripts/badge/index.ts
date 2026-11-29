@@ -3,8 +3,9 @@ import { createStage, type Badge } from './stage';
 import { shieldModel } from './shield';
 import { houseKeyModel } from './house-key';
 import { calculatorModel } from './calculator';
+import { logoModel } from './logo';
 
-const MODELS = { shield: shieldModel, key: houseKeyModel, calc: calculatorModel };
+const MODELS = { shield: shieldModel, key: houseKeyModel, calc: calculatorModel, logo: logoModel };
 
 export type { Badge };
 

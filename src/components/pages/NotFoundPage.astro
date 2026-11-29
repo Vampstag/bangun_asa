@@ -1,0 +1,203 @@
+---
+/**
+ * Halaman 404 (/404 dan /en/404), berdiri sendiri tanpa header dan footer. Tata letak: pengantar dan tombol di kiri atas, video hero besar di kanan, judul dan
+ * angka 404 besar di kiri bawah. Video yang sama dengan hero beranda (public/video/), tapi hanya versi SD supaya
+ * halaman error tetap ringan. Foto proyek jadi cadangan: tampil sampai video siap, dan tetap tampil bila pengunjung memilih
+ * mengurangi gerak atau menghemat data. Di server, alamat yang tidak ada diarahkan ke sini oleh `ErrorDocument` di
+ * public/.htaccess. Teks ada di kamus (notFound di src/i18n) dan bisa diedit di admin (Umum dan Google).
+ */
+import fs from 'node:fs';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import HBtn from './HBtn.astro';
+import { getHome } from '../../data/home';
+import { href, langOf } from '../../data/site';
+import { t } from '../../i18n';
+import photo from '../../assets/real/proyek-4.webp';
+
+const here = Astro.url.pathname;
+const lang = langOf(here);
+const N = t(lang).notFound;
+
+// Video hanya dirender bila filenya ada di public/. SD diutamakan; HD hanya bila SD tidak ada.
+const base = import.meta.env.BASE_URL;
+const { HERO } = getHome(lang);
+const exists = (p: string) => fs.existsSync(new URL(`../../../public/${p}`, import.meta.url));
+const src = exists(HERO.video.sd)
+  ? `${base}${HERO.video.sd}`
+  : exists(HERO.video.hd)
+    ? `${base}${HERO.video.hd}`
+    : undefined;
+---
+
+<Layout title={N.meta} noindex>
+  <main id="top">
+    <section class="nf">
+      <div class="nf__text">
+        <div class="nf__top">
+          <p class="nf__lead" data-reveal>
+            {N.text}
+          </p>
+          <div data-reveal>
+            <HBtn href={href('/', here)} label={N.cta} />
+          </div>
+        </div>
+        <div class="nf__big">
+          <h1 class="nf__title" data-reveal>
+            {N.title}
+          </h1>
+          <p class="nf__code" aria-hidden="true">
+            404
+          </p>
+        </div>
+      </div>
+      <figure class="nf__media" aria-hidden="true">
+        <Image
+          src={photo}
+          alt=""
+          widths={[700, 1100, 1500]}
+          sizes="(max-width: 900px) 100vw, 46vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        {src && (
+          <video
+            class="nf__video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            tabindex="-1"
+            disablepictureinpicture
+            disableRemotePlayback
+            data-src={src}
+          />
+        )}
+      </figure>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  /* halaman 404 berdiri sendiri: satu-satunya jalan keluar adalah tombol kembali, jadi tombol WhatsApp melayang dan bilah bawah HP disembunyikan */
+  body:has(.nf) .wa,
+  body:has(.nf) .mbar {
+    display: none;
+  }
+  .nf {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--gut);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: var(--gut);
+  }
+  .nf__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-width: 0;
+  }
+  .nf__top {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    max-width: 440px;
+  }
+  .nf__lead {
+    margin: 0;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+  .nf__big {
+    display: grid;
+    gap: clamp(8px, 1.4vw, 20px);
+  }
+  .nf__title {
+    margin: 0;
+    font-size: var(--fs-h2);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  /* angka 404 sebagai momen merek: merah, sangat besar, rapat */
+  .nf__code {
+    margin: 0;
+    color: var(--red);
+    font-size: clamp(7rem, 21vw, 19rem);
+    line-height: 0.8;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    margin-left: -0.04em;
+  }
+  .nf__media {
+    position: relative;
+    margin: 0;
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    background: var(--bg-2);
+  }
+  .nf__media img,
+  .nf__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 50%; /* tengah bangunan, bukan tengah foto */
+  }
+  /* video menutupi foto cadangan setelah benar-benar diputar */
+  .nf__video {
+    object-position: 50% 50%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .nf__video.is-playing {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .nf {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      gap: 32px;
+    }
+    .nf__media {
+      order: -1;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .nf__text {
+      gap: 32px;
+    }
+    .nf__code {
+      font-size: clamp(6rem, 34vw, 11rem);
+    }
+  }
+</style>
+
+<script>
+  // Dipasang ulang setiap halaman dimuat (termasuk setelah transisi halaman Astro).
+  document.addEventListener('astro:page-load', () => {
+    const video = document.querySelector<HTMLVideoElement>('.nf__video');
+    if (!video) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slow = /(^|-)(2g|3g)$/.test(conn?.effectiveType ?? '');
+    // kurangi gerak, hemat data, atau koneksi lambat: tetap foto, dan video tidak diunduh sama sekali
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData || slow || !video.dataset.src) {
+      video.remove();
+      return;
+    }
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    video.play().catch(() => {});
+    // hemat baterai: jeda saat di luar layar
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    io.observe(video);
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  });
+</script>

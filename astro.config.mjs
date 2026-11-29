@@ -22,14 +22,20 @@ export default defineConfig({
   // Pil gelap di bawah layar saat `npm run dev` adalah Astro Dev Toolbar (hanya mode pengembangan).
   devToolbar: { enabled: true },
   // Three.js (model 3D) dimuat terpisah dan malas, jadi ukuran chunk-nya sengaja besar.
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  vite: {
+    build: { chunkSizeWarningLimit: 900 },
+    // Saat `npm run dev`, API admin (PHP) dijalankan terpisah oleh `npm run admin:dev` dan diteruskan lewat sini.
+    server: {
+      proxy: { '/admin/api': { target: `http://127.0.0.1:${process.env.ADMIN_PORT || 8787}`, changeOrigin: false } },
+    },
+  },
   integrations: [
     // Aplikasi toolbar buatan sendiri: Grid dan Responsive (lihat src/dev-toolbar/).
     devToolbarApps(),
     // Sitemap menyertakan alternatif bahasa (hreflang) untuk tiap halaman.
     sitemap({
       // Halaman kalkulator ber-noindex selama tarifnya belum dikonfirmasi, jadi tidak boleh ada di sitemap.
-      filter: (page) => calcConfirmed || !page.includes('/calculator'),
+      filter: (page) => !page.includes('/admin') && (calcConfirmed || !page.includes('/calculator')),
       i18n: { defaultLocale: 'id', locales: { id: 'id-ID', en: 'en-US' } },
     }),
   ],

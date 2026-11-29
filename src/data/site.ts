@@ -49,6 +49,8 @@ export const SITE = {
   contact: {
     // Diedit lewat CMS: src/data/content/settings.json
     address: settings.address.trim(),
+    /** Kantor kedua (Malang). Kosong bila tidak diisi di admin. */
+    office: ((settings as { office_address?: string }).office_address ?? '').trim(),
     /** Nomor customer service. Nomor pertama jadi nomor WhatsApp utama (tombol, form, tautan). */
     phones,
     waMode,

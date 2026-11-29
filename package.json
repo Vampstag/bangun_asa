@@ -7,10 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "predev": "node tools/sync-cms.cjs",
     "sync:tiktok": "node tools/sync-tiktok.cjs",
     "build": "astro build",
-    "prebuild": "node tools/sync-cms.cjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
@@ -18,7 +16,8 @@
     "format": "prettier --write \"src/**/*.{astro,ts,mjs}\" astro.config.mjs eslint.config.js",
     "format:check": "prettier --check \"src/**/*.{astro,ts,mjs}\" astro.config.mjs eslint.config.js",
     "verify": "npm run check && npm run lint && npm run format:check && npm run build",
-    "cms:sync": "node tools/sync-cms.cjs"
+    "admin:dev": "node tools/dev-admin.cjs",
+    "admin:password": "node tools/admin-password.cjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -31,7 +30,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^9.39.5",
-    "@sveltia/cms": "^0.271.3",
     "@types/node": "^26.6.6",
     "@types/three": "^0.170.0",
     "eslint": "^9.39.5",

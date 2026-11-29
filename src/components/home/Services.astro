@@ -8,7 +8,7 @@ const { SERVICES } = getHome(langOf(Astro.url.pathname));
 const here = Astro.url.pathname;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 // urutan sama dengan daftar layanan (dan dengan halaman Layanan)
-const models = ['new', 'renovation', 'total', 'commercial'];
+const models = ['new', 'renovation'];
 ---
 
 <section class="svcs" id="layanan" data-svc3d>
@@ -16,7 +16,7 @@ const models = ['new', 'renovation', 'total', 'commercial'];
   <div class="tabs" data-tabs style={`--n:${SERVICES.items.length}`}>
     <div class="tabs__stage">
       <div class="wrap tabs__grid">
-        <!-- Judul ada di dalam panggung sticky, satu kolom dengan keempat layanannya. -->
+        <!-- Judul ada di dalam panggung sticky, satu kolom dengan kedua layanannya. -->
         <header class="tabs__head">
           <p class="label" data-reveal>
             {SERVICES.label}
@@ -57,7 +57,7 @@ const models = ['new', 'renovation', 'total', 'commercial'];
           ))}
         </ul>
 
-        {/* Model 3D layanan yang aktif: satu kanvas untuk keempatnya. Di HP dan tablet kanvas ini dipindahkan ke dalam
+        {/* Model 3D layanan yang aktif: satu kanvas untuk keduanya. Di HP dan tablet kanvas ini dipindahkan ke dalam
             akordeon yang sedang terbuka (src/scripts/models/switcher.ts). Foto di bawahnya hanya cadangan tanpa WebGL. */}
         <div class="tabs__visual" aria-hidden="true">
           <div class="svc3d m3d" data-svc3d-host data-kinds={models.join(',')}>
