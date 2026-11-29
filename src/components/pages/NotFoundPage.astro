@@ -79,9 +79,8 @@ const src = exists(HERO.video.sd)
 </Layout>
 
 <style is:global>
-  /* halaman 404 berdiri sendiri: satu-satunya jalan keluar adalah tombol kembali, jadi tombol WhatsApp melayang dan bilah bawah HP disembunyikan */
-  body:has(.nf) .wa,
-  body:has(.nf) .mbar {
+  /* halaman 404 berdiri sendiri: satu-satunya jalan keluar adalah tombol kembali, jadi tombol WhatsApp melayang disembunyikan */
+  body:has(.nf) .wa {
     display: none;
   }
   .nf {

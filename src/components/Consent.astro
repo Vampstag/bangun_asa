@@ -80,7 +80,7 @@ const d = t(langOf(here)).consent;
     background: var(--ink);
     color: var(--bg);
   }
-  /* di HP: kartu padat di atas bilah aksi bawah (WhatsApp/Telepon) bila bilah itu sedang tampil */
+  /* di HP: kartu padat di bawah layar */
   @media (max-width: 900px) {
     .consent {
       inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;
@@ -95,9 +95,6 @@ const d = t(langOf(here)).consent;
     .consent__a button {
       flex: 1;
       height: 38px;
-    }
-    body:has(.mbar.is-on) .consent {
-      bottom: calc(80px + env(safe-area-inset-bottom));
     }
   }
 </style>

@@ -10,7 +10,7 @@ const rotate = SITE.contact.waMode === 'giliran';
 ---
 
 <aside aria-label={ui.quickContact}>
-  <!-- Desktop: tombol melayang. HP: bilah aksi di bawah layar, mudah dijangkau jempol. -->
+  <!-- Tombol melayang. Di HP tidak ada tombol permanen (hero, menu, dan bagian kontak sudah punya tombol WhatsApp); hanya mode "pilih CS" yang tetap memakainya. -->
   {rotate ? (
     <a class="wa" href={whatsappUrl(lang)} target="_blank" rel="noopener" aria-label={ui.chatWhatsAppAria} data-wa-pill>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -46,42 +46,6 @@ const rotate = SITE.contact.waMode === 'giliran';
       <span>{ui.chatWhatsApp}</span>
     </button>
   )}
-
-  <div class="mbar" data-mbar>
-    {rotate ? (
-      <a class="mbar__wa" href={whatsappUrl(lang)} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          ></path>
-        </svg>
-        {ui.chatWhatsApp}
-      </a>
-    ) : (
-      <button class="mbar__wa" type="button" aria-expanded="false" aria-controls="wa-pop" data-wa-toggle>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          ></path>
-        </svg>
-        {ui.chatWhatsApp}
-      </button>
-    )}
-    <a class="mbar__call" href={`tel:${SITE.contact.phones[0].tel}`}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6.6 3.5h2.5l1.3 3.4-1.7 1.2a11 11 0 0 0 5.2 5.2l1.2-1.7 3.4 1.3v2.5a1.8 1.8 0 0 1-2 1.8A14.5 14.5 0 0 1 4.8 5.5a1.8 1.8 0 0 1 1.8-2z" />
-      </svg>
-      {d.menu.callTo}
-    </a>
-  </div>
 
   {!rotate && (
     <div class="wa-pop" id="wa-pop" data-wa-fixed role="group" aria-label={ui.chatWhatsApp} inert data-wa-pop>
@@ -122,40 +86,25 @@ const rotate = SITE.contact.waMode === 'giliran';
   // Dipasang ulang setiap halaman dimuat (termasuk setelah transisi halaman Astro).
   document.addEventListener('astro:page-load', () => {
     const pill = document.querySelector<HTMLElement>('[data-wa-pill]');
-    const bar = document.querySelector<HTMLElement>('[data-mbar]');
     const triggers = [...document.querySelectorAll<HTMLElement>('[data-wa-toggle]')];
     const pop = document.querySelector<HTMLElement>('[data-wa-pop]');
-    if (!pill || !bar) return;
+    if (!pill) return;
     const ac = new AbortController();
     const opt = { signal: ac.signal };
-    const phone = matchMedia('(max-width: 900px)');
-    // bilah HP disembunyikan saat form atau kalkulator sedang dipakai, supaya tidak menutupi isian
     const busy = new Set<Element>();
-    let typing = false;
-    // bilah HP menepi saat menggulir turun (membaca) dan kembali begitu menggulir naik, jadi tidak terus menutupi isi
-    let lastY = scrollY;
-    let tucked = false;
 
     const set = (open: boolean, refocus = false) => {
       pop?.classList.toggle('is-open', open);
       pop?.toggleAttribute('inert', !open);
       for (const t of triggers) t.setAttribute('aria-expanded', String(open));
-      if (!open && refocus) (phone.matches ? bar.querySelector('button') : pill)?.focus();
+      if (!open && refocus) pill.focus();
     };
     const sync = () => {
       // tombol melayang tidak perlu saat bagian kontak/kalkulator (yang sudah punya tombol WhatsApp sendiri) sedang terlihat
       pill.classList.toggle('is-on', scrollY > 500 && !busy.size);
       // setelah layar awal, tombol mengecil jadi ikon supaya tidak menutupi teks; label muncul lagi saat disorot
       pill.classList.toggle('is-compact', scrollY > innerHeight * 1.4);
-      // di HP, bilah muncul setelah tombol utama di layar pertama terlewati
-      const dy = scrollY - lastY;
-      if (Math.abs(dy) > 8) {
-        tucked = dy > 0;
-        lastY = scrollY;
-      }
-      const barOn = scrollY > innerHeight * 0.45 && !busy.size && !typing && !tucked;
-      bar.classList.toggle('is-on', barOn);
-      if (phone.matches ? !barOn : scrollY <= 500) set(false);
+      if (scrollY <= 500 || busy.size) set(false);
     };
 
     const io = new IntersectionObserver(
@@ -170,22 +119,6 @@ const rotate = SITE.contact.waMode === 'giliran';
     );
     for (const el of document.querySelectorAll('#kontak, #kalkulator')) io.observe(el);
 
-    document.addEventListener(
-      'focusin',
-      (e) => {
-        typing = !!(e.target as Element).closest('input, textarea, select');
-        sync();
-      },
-      opt,
-    );
-    document.addEventListener(
-      'focusout',
-      () => {
-        typing = false;
-        sync();
-      },
-      opt,
-    );
     addEventListener('scroll', sync, { passive: true, ...opt });
     for (const t of triggers) t.addEventListener('click', () => set(!pop?.classList.contains('is-open')), opt);
     // Klik di luar (termasuk tombol hamburger) atau memilih salah satu CS menutup pilihan.

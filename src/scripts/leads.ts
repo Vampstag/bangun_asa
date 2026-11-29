@@ -75,7 +75,6 @@ function route(a: HTMLAnchorElement) {
 /** Dari bagian mana klik terjadi (dipakai untuk melihat tombol mana yang menghasilkan chat). */
 function placement(el: Element): string {
   const places: [string, string][] = [
-    ['.mbar', 'bilah_bawah_hp'],
     ['.wa-pop', 'pilih_cs'],
     ['[data-wa-pill]', 'tombol_melayang'],
     ['.menu', 'menu'],
