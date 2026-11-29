@@ -1,6 +1,6 @@
 /** Editor satu bagian: formulir, draf otomatis, pratinjau, dan tombol terbitkan. */
 import type { Field, Section } from '../../admin/model';
-import { ApiError } from './api';
+import { ApiError, siteBase } from './api';
 import { ago, confirmBox, h, mount, toast } from './dom';
 import { renderField, type Binding } from './fields';
 import { diffTexts, Preview, type Edit } from './preview';
@@ -18,7 +18,7 @@ const NAMES: Record<string, string> = {
 export function previewUrl(s: Section, lang: Lang): string {
   const [p, hash] = (s.preview ?? '/').split('#');
   const path = lang === 'en' ? `/en${p === '/' ? '/' : p}` : p;
-  return path + (hash ? `#${hash}` : '');
+  return siteBase + path + (hash ? `#${hash}` : '');
 }
 
 export function renderEditor(root: HTMLElement, section: Section): () => void {

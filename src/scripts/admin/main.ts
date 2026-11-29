@@ -1,5 +1,5 @@
 /** Pintu masuk admin: masuk/keluar, kerangka dengan menu samping, dan perpindahan halaman lewat alamat #/… */
-import { api, setCsrf, type Me, type User } from './api';
+import { api, demoMode, setCsrf, siteBase, type Me, type User } from './api';
 import { renderAnalytics } from './analytics';
 import { renderDashboard } from './dashboard';
 import { h, mount, toast } from './dom';
@@ -154,13 +154,24 @@ function shell(user: User, mode: string, relogin: () => void): void {
       h('p', null, 'Masuk sebagai ', h('b', null, user.name)),
       h(
         'a',
-        { class: 'btn btn--quiet btn--sm', href: '/', target: '_blank', rel: 'noopener', style: 'margin-right:8px' },
+        {
+          class: 'btn btn--quiet btn--sm',
+          href: `${siteBase}/`,
+          target: '_blank',
+          rel: 'noopener',
+          style: 'margin-right:8px',
+        },
         'Lihat situs',
       ),
       h('button', { class: 'btn btn--quiet btn--sm', type: 'button', onClick: () => void logout() }, 'Keluar'),
     ),
   );
-  mount(app, h('div', { class: 'shell' }, top, side, content), scrim);
+  mount(
+    app,
+    h('div', { class: 'shell' }, top, side, content),
+    scrim,
+    demoMode ? h('p', { class: 'demo-pill' }, 'Mode demo: data contoh, perubahan tidak disimpan di situs') : null,
+  );
 
   let dispose: (() => void) | null = null;
   const route = () => {

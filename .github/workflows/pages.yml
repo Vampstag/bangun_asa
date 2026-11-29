@@ -1,6 +1,6 @@
 # Pratinjau situs di GitHub Pages: https://vampstag.github.io/bangun_asa/
 # Dibangun dari cabang redesign-lanjutan (atau jalankan manual dari tab Actions) lalu diterbitkan ke cabang gh-pages.
-# Ini hanya pratinjau statis: admin dan statistik butuh PHP, jadi tidak berfungsi di sini. Deploy ke bangunasa.com tetap lewat deploy.yml.
+# Ini pratinjau statis: admin tampil dalam mode demo (data contoh, tanpa PHP); statistik sungguhan hanya ada di hosting PHP. Deploy ke bangunasa.com tetap lewat deploy.yml.
 # Aktifkan sekali: Settings → Pages → Source: "Deploy from a branch" → gh-pages / (root).
 
 name: Pratinjau GitHub Pages
@@ -31,10 +31,14 @@ jobs:
 
       - run: npm ci
 
+      # PUBLIC_DEMO=1: admin berjalan dengan data contoh di browser (tanpa PHP). Berkas PHP tidak perlu ada di pratinjau.
       - run: npx astro build
         env:
           SITE_URL: https://vampstag.github.io
           SITE_BASE: /bangun_asa/
+          PUBLIC_DEMO: '1'
+
+      - run: rm -rf dist/admin/api
 
       - uses: peaceiris/actions-gh-pages@v4
         with:

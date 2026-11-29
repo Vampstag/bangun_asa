@@ -2,6 +2,15 @@
 
 const BASE = '/admin/api/api.php';
 
+/** Mode demo (pratinjau statis tanpa PHP): hanya pada build PUBLIC_DEMO=1; bila tidak, berkas demo tidak ikut dibangun. */
+let demo: typeof import('./demo') | null = null;
+export const demoMode = import.meta.env.PUBLIC_DEMO === '1';
+export const ready: Promise<void> = demoMode
+  ? import('./demo').then((m) => {
+      demo = m;
+    })
+  : Promise.resolve();
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -18,6 +27,8 @@ async function call<T>(
   route: string,
   opts: { method?: string; body?: unknown; query?: Record<string, string> } = {},
 ): Promise<T> {
+  await ready;
+  if (demo) return demo.demoCall<T>(route, opts);
   const q = new URLSearchParams({ r: route, ...(opts.query ?? {}) });
   let res: Response;
   try {
@@ -169,4 +180,8 @@ export const api = {
 };
 
 /** Alamat gambar repo untuk ditampilkan di admin (lewat API, karena gambar ada di dalam repo). */
-export const mediaUrl = (path: string) => `${BASE}?r=media&path=${encodeURIComponent(path)}`;
+export const mediaUrl = (path: string) =>
+  demo ? demo.mediaUrl(path) : `${BASE}?r=media&path=${encodeURIComponent(path)}`;
+
+/** Awalan alamat situs (kosong di domain utama, "/bangun_asa" di pratinjau GitHub Pages). */
+export const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');

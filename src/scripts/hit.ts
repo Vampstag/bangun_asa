@@ -42,7 +42,7 @@ function origin(): Source {
 }
 
 function send(data: Record<string, unknown>) {
-  if (import.meta.env.DEV || location.pathname.startsWith('/admin')) return;
+  if (import.meta.env.DEV || import.meta.env.PUBLIC_DEMO === '1' || location.pathname.includes('/admin')) return;
   try {
     const body = JSON.stringify({ ...origin(), ...data });
     if (navigator.sendBeacon) navigator.sendBeacon(URL, new Blob([body], { type: 'text/plain' }));
