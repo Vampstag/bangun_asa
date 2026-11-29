@@ -140,7 +140,10 @@ const rotate = SITE.contact.waMode === 'giliran';
       if (!open && refocus) (phone.matches ? bar.querySelector('button') : pill)?.focus();
     };
     const sync = () => {
-      pill.classList.toggle('is-on', scrollY > 500);
+      // tombol melayang tidak perlu saat bagian kontak/kalkulator (yang sudah punya tombol WhatsApp sendiri) sedang terlihat
+      pill.classList.toggle('is-on', scrollY > 500 && !busy.size);
+      // setelah layar awal, tombol mengecil jadi ikon supaya tidak menutupi teks; label muncul lagi saat disorot
+      pill.classList.toggle('is-compact', scrollY > innerHeight * 1.4);
       // di HP, bilah muncul setelah tombol utama di layar pertama terlewati
       const barOn = scrollY > innerHeight * 0.45 && !busy.size && !typing;
       bar.classList.toggle('is-on', barOn);

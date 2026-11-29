@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Bangun Asa Konstruksi: sistem desain minimal
    Brand colours follow the printed materials (compro, katalog): near-black + red, on warm white. Warm white, hairlines, one typeface.
    ========================================================================== */
@@ -873,12 +873,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: var(--dark); color: #fff; font-size: 1rem; font-weight: 500;
   box-shadow: 0 0 0 1px rgba(247, 246, 243, .22), 0 10px 30px rgba(0, 0, 0, .2);
   opacity: 0; transform: translateY(14px); pointer-events: none;
-  transition: opacity .5s var(--ease), transform .5s var(--ease), background .3s;
+  transition: opacity .5s var(--ease), transform .5s var(--ease), background .3s, padding .4s var(--ease), gap .4s var(--ease);
 }
 .wa.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .wa:hover { background: var(--dark-deep); }
 .menu-open .wa.is-on { opacity: 0; transform: translateY(14px); pointer-events: none; }
-.wa svg { width: 20px; height: 20px; }
+.wa svg { width: 20px; height: 20px; flex: none; }
+.wa span { max-width: 12em; overflow: hidden; white-space: nowrap; transition: max-width .4s var(--ease), opacity .3s; }
+.wa.is-compact:not(:hover):not(:focus-visible) { gap: 0; padding: 14px 17px; }
+.wa.is-compact:not(:hover):not(:focus-visible) span { max-width: 0; opacity: 0; }
 
 /* CS picker opened by the floating WhatsApp button */
 .wa-pop {
@@ -1255,7 +1258,7 @@ html.lb-open { background: #070606; }
 .soc__av img { width: 24px; height: 24px; }
 .soc__name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
 .soc__handle { display: flex; flex-wrap: wrap; column-gap: 8px; font-size: .9375rem; line-height: 1.45; color: var(--mute); font-variant-numeric: tabular-nums; }
-.soc__handle span + span::before { content: "·"; margin-right: 8px; }
+.soc__handle span + span::before { content: "Â·"; margin-right: 8px; }
 /* kedua jejaring setara: ukuran, bentuk, dan bobot sama */
 .soc__links { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 10px; }
 .soc__btn {
