@@ -132,6 +132,9 @@ const rotate = SITE.contact.waMode === 'giliran';
     // bilah HP disembunyikan saat form atau kalkulator sedang dipakai, supaya tidak menutupi isian
     const busy = new Set<Element>();
     let typing = false;
+    // bilah HP menepi saat menggulir turun (membaca) dan kembali begitu menggulir naik, jadi tidak terus menutupi isi
+    let lastY = scrollY;
+    let tucked = false;
 
     const set = (open: boolean, refocus = false) => {
       pop?.classList.toggle('is-open', open);
@@ -145,7 +148,12 @@ const rotate = SITE.contact.waMode === 'giliran';
       // setelah layar awal, tombol mengecil jadi ikon supaya tidak menutupi teks; label muncul lagi saat disorot
       pill.classList.toggle('is-compact', scrollY > innerHeight * 1.4);
       // di HP, bilah muncul setelah tombol utama di layar pertama terlewati
-      const barOn = scrollY > innerHeight * 0.45 && !busy.size && !typing;
+      const dy = scrollY - lastY;
+      if (Math.abs(dy) > 8) {
+        tucked = dy > 0;
+        lastY = scrollY;
+      }
+      const barOn = scrollY > innerHeight * 0.45 && !busy.size && !typing && !tucked;
       bar.classList.toggle('is-on', barOn);
       if (phone.matches ? !barOn : scrollY <= 500) set(false);
     };
