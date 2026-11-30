@@ -3,10 +3,11 @@
  * jadi halaman tetap ringan untuk pengunjung yang tidak menggulir sampai sana.
  *
  * Membangun model itu berat, jadi dikerjakan satu per satu dan hanya saat gulir sedang tenang (perf.ts). Di HP lemah (mode
- * ringan) tidak ada yang dimuat otomatis: yang tampil poster, dan model 3D baru dimuat bila pengunjung menekan tombolnya.
+ * ringan) tidak ada WebGL: model 3D diganti video hasil rekaman model yang sama (video.ts).
  */
 import type { Mounted } from './viewer';
 import { heavy, isLite, onLite } from '../perf';
+import { watchVideo } from './video';
 
 let active: Mounted[] = [];
 let io: IntersectionObserver | null = null;
@@ -45,22 +46,16 @@ const init = () => {
   ac = new AbortController();
   const { signal } = ac;
 
-  // tombol "Putar model 3D" (dipakai di mode ringan)
-  document.addEventListener(
-    'click',
-    (e) => {
-      const btn = (e.target as Element).closest<HTMLButtonElement>('[data-m3d-go]');
-      const el = btn?.closest('[data-m3d-wrap]')?.querySelector<HTMLElement>('[data-model]');
-      if (!btn || !el || btn.disabled) return;
-      btn.disabled = true;
-      btn.textContent = btn.dataset.loading ?? '…';
-      load(el, mine);
-    },
-    { signal },
-  );
-  // HP ternyata lemah (terukur setelah halaman berjalan): lepas model yang sudah jalan, poster kembali tampil
-  onLite(release, signal);
-  if (isLite()) return;
+  // HP lemah: video pengganti. HP yang baru ketahuan lemah setelah halaman berjalan: lepas model yang sudah jalan, lalu video.
+  const videos = () => {
+    for (const v of document.querySelectorAll<HTMLVideoElement>('.m3d__vid'))
+      watchVideo(v, signal, v.closest('section')?.querySelector('.proc__steps'));
+  };
+  onLite(() => {
+    release();
+    videos();
+  }, signal);
+  if (isLite()) return videos();
 
   const started = new Set<Element>();
   const near = matchMedia('(pointer: coarse)').matches || innerWidth < 700 ? '500px' : '1400px';

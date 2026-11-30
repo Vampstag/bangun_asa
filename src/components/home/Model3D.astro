@@ -3,6 +3,7 @@
  * Model 3D (Three.js) dengan keterangan tahap di bawahnya. `kind`: process (mengikuti scroll), new, renovation, total, commercial.
  * Three.js baru diunduh saat model hampir terlihat (src/scripts/models/index.ts). Tanpa WebGL, bagian ini disembunyikan.
  */
+import fs from 'node:fs';
 import { Image } from 'astro:assets';
 import { langOf } from '../../data/site';
 import { t } from '../../i18n';
@@ -12,16 +13,23 @@ interface Props {
   class?: string;
   /** keterangan tahap di bawah model */
   caption?: boolean;
+  /** warna latar tempat model berada; video sudah "dipanggang" di atas latar ini, jadi harus cocok */
+  bg?: 'page' | 'white';
 }
-const { kind, class: extra, caption = true } = Astro.props;
+const { kind, class: extra, caption = true, bg = 'page' } = Astro.props;
 const ui = t(langOf(Astro.url.pathname)).ui;
 const caps = ui.model[kind];
 const V = ui.modelViews;
 const views = ['follow', 'structure', 'mep', 'plan'] as const;
-// Poster (render bingkai diam model, src/assets/models/<kind>.webp): tampil di HP selagi model 3D belum siap, dan menggantikannya
-// di HP lemah (mode ringan, lihat src/scripts/perf.ts) yang baru memuat 3D setelah tombol ditekan.
+// Poster (render bingkai diam model, src/assets/models/<kind>.webp): tampil di HP selagi model 3D belum siap.
+// Video (public/video/models/, direkam dari model yang sama): pengganti model 3D di HP lemah (mode ringan, perf.ts).
+// Proses: satu video 22,5 dtk, tiap langkah 3 dtk. Layanan: satu putaran penuh, dengan varian latar putih untuk kartu.
 const posters = import.meta.glob<{ default: ImageMetadata }>('../../assets/models/*.webp', { eager: true });
 const poster = Object.entries(posters).find(([k]) => k.endsWith(`/${kind}.webp`))?.[1].default;
+const file = `video/models/${kind}${bg === 'white' && kind !== 'process' ? '-white' : ''}.mp4`;
+const video = fs.existsSync(new URL(`../../../public/${file}`, import.meta.url))
+  ? `${import.meta.env.BASE_URL}${file}`
+  : undefined;
 ---
 
 <figure class:list={['m3d-wrap', extra]} data-m3d-wrap>
@@ -38,12 +46,22 @@ const poster = Object.entries(posters).find(([k]) => k.endsWith(`/${kind}.webp`)
       />
     )}
     <canvas></canvas>
+    {video && (
+      <video
+        class="m3d__vid"
+        muted
+        playsinline
+        preload="none"
+        loop={kind !== 'process'}
+        poster={poster?.src}
+        tabindex="-1"
+        disablepictureinpicture
+        disableRemotePlayback
+        data-src={video}
+        data-seg={kind === 'process' ? '3' : undefined}
+      />
+    )}
   </div>
-  {poster && (
-    <button type="button" class="m3d__go" data-m3d-go data-loading={ui.model3dLoading}>
-      {ui.model3dGo}
-    </button>
-  )}
   {caption && (
     <figcaption class="m3d__cap" data-m3d-cap>
       {caps[0]}

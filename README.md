@@ -126,8 +126,14 @@ hemat data, jaringan 2G/3G, RAM 2 GB atau kurang, HP dengan 4 inti atau kurang, 
 Hasil ukur tersimpan selama tab terbuka. Uji manual: tambahkan `?lite` (paksa mode ringan) atau `?full` (paksa normal) pada alamat.
 
 Di mode ringan: tanpa layar pembuka, tanpa video hero, scroll bawaan browser dan tanpa animasi gulir (jalur yang sama dengan "kurangi animasi"), tanpa blur latar,
-dan tanpa WebGL otomatis: ikon 3D jadi gambar datar, layanan memakai foto proyek, model proses diganti poster dengan tombol "Putar model 3D".
-Poster dibuat dari render sungguhan model (`src/assets/models/<jenis>.webp`: `process`, `new`, `renovation`); buat ulang bila model diubah.
+dan tanpa WebGL otomatis. Ikon 3D kecil jadi gambar datar; model 3D besar diganti **video hasil rekaman model yang sama** (`public/video/models/`, 0,3 sampai 0,7 MB per video,
+H.264 tanpa audio): Layanan berputar berulang, Proses satu video 22,5 detik yang melompat ke awal tiap langkah (3 detik per langkah) lalu berhenti di akhir langkah.
+Hemat data atau "kurangi animasi": video tidak diunduh, yang tampil hanya poster. Video sudah "dipanggang" di atas warna latar (halaman `#f7f6f3`, kartu Layanan putih), jadi tidak memakai transparansi.
+
+Bila model 3D diubah, video dan poster dibuat ulang dari render sungguhan (`src/assets/models/<jenis>.webp` untuk poster). Cara merekam: jalankan situs, buka dengan `?full` di
+jendela 700x1000, ganti `performance.now` dan `requestAnimationFrame` dengan jam virtual (25 fps, tiap frame tepat 40 ms) supaya hasilnya tidak bergantung kecepatan komputer, simpan
+`canvas.toDataURL()` tiap frame, lalu susun dengan ffmpeg (`libx264 -crf 28 -g 25`, latar digabung saat encode, tag warna bt709). Proses: scroll digerakkan sesuai langkah (3 detik per langkah);
+Layanan: satu siklus penuh (17,1 detik dan 18,1 detik, lihat `cycle()` di `scenes.ts`).
 Di HP yang tidak ringan, poster tampil selagi model 3D dibangun; pembangunan model satu per satu dan hanya saat gulir tenang. Di HP, WebGL tanpa antialias, resolusi dibatasi 1,25x.
 
 ## Yang masih perlu diganti atau dilengkapi

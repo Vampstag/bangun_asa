@@ -60,7 +60,14 @@ const models = ['new', 'renovation'];
         {/* Model 3D layanan yang aktif: satu kanvas untuk keduanya. Di HP dan tablet kanvas ini dipindahkan ke dalam
             akordeon yang sedang terbuka (src/scripts/models/switcher.ts). Foto di bawahnya hanya cadangan tanpa WebGL. */}
         <div class="tabs__visual" aria-hidden="true">
-          <div class="svc3d m3d" data-svc3d-host data-kinds={models.join(',')}>
+          <div
+            class="svc3d m3d"
+            data-svc3d-host
+            data-kinds={models.join(',')}
+            data-vid={JSON.stringify(
+              Object.fromEntries(models.map((k) => [k, `${import.meta.env.BASE_URL}video/models/${k}.mp4`])),
+            )}
+          >
             <canvas />
           </div>
           <figure class="media">

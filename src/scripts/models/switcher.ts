@@ -4,9 +4,11 @@
  * - HP dan tablet (akordeon): kanvas dipindahkan ke dalam layanan yang sedang terbuka.
  * Layanan aktif dibaca dari kelas "is-active" yang sudah diatur motion.ts, jadi tidak ada logika gulir kedua.
  * Three.js baru diunduh saat bagian ini mendekati layar. Tanpa WebGL, foto cadangan tampil kembali.
+ * HP lemah (mode ringan, perf.ts): tanpa WebGL; kanvas diganti satu video hasil rekaman model yang sama, berganti sesuai layanan aktif.
  */
 import type { Mounted } from './viewer';
 import { heavy, isLite, onLite } from '../perf';
+import { stillOnly } from './video';
 
 let teardown: (() => void) | null = null;
 
@@ -17,8 +19,9 @@ function init(section: HTMLElement) {
   const tabs = Array.from(section.querySelectorAll<HTMLElement>('[data-tab]'));
   if (!host || !canvas || !visual || !tabs.length) return () => {};
   const kinds = (host.dataset.kinds ?? '').split(',');
-  // HP lemah: tetap foto proyek (cadangan yang sudah ada), tanpa WebGL
-  if (isLite()) {
+  const lite = isLite();
+  // HP lemah yang juga hemat data atau "kurangi animasi": tetap foto proyek (cadangan yang sudah ada), tanpa video
+  if (lite && stillOnly()) {
     section.classList.add('is-flat');
     return () => {};
   }
@@ -89,6 +92,45 @@ function init(section: HTMLElement) {
       if (!shown) apply();
     });
 
+  // HP lemah: satu video menggantikan kanvas; sumbernya berganti mengikuti layanan yang sedang aktif
+  const loadVideo = () => {
+    canvas.remove();
+    const urls = JSON.parse(host.dataset.vid ?? '{}') as Record<string, string>;
+    const v = document.createElement('video');
+    v.className = 'svc3d__vid';
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = 'none';
+    v.disablePictureInPicture = true;
+    v.tabIndex = -1;
+    host.append(v);
+    const stop = new AbortController();
+    release = () => {
+      stop.abort();
+      v.removeAttribute('src');
+      v.load();
+      v.remove();
+    };
+    apply = () => {
+      const kind = kinds[activeIndex()];
+      if (!kind || kind === shown || !urls[kind]) return;
+      shown = kind;
+      v.dataset.src = urls[kind];
+      v.src = urls[kind];
+      if (!v.paused || visibleNow) void v.play().catch(() => undefined);
+    };
+    let visibleNow = false;
+    const io = new IntersectionObserver(([e]) => {
+      visibleNow = e.isIntersecting;
+      if (visibleNow) void v.play().catch(() => undefined);
+      else v.pause();
+    });
+    io.observe(v);
+    stop.signal.addEventListener('abort', () => io.disconnect());
+    apply();
+  };
+
   const refresh = () => {
     place();
     apply?.();
@@ -104,16 +146,17 @@ function init(section: HTMLElement) {
       if (!e.isIntersecting) return;
       near.disconnect();
       refresh();
-      heavy(() => load().catch(fail));
+      if (lite) loadVideo();
+      else heavy(() => load().catch(fail));
     },
     { rootMargin: matchMedia('(pointer: coarse)').matches ? '500px 0px' : '900px 0px' },
   );
   near.observe(section);
-  // HP ternyata lemah (terukur setelah halaman berjalan): lepas model, kembali ke foto
+  // HP ternyata lemah (terukur setelah halaman berjalan): lepas model 3D, lanjut dengan video
   onLite(() => {
     teardown?.();
-    teardown = null;
-    section.classList.add('is-flat');
+    const again = document.querySelector<HTMLElement>('[data-svc3d]');
+    teardown = again ? init(again) : null;
   }, ac.signal);
 
   return () => {
