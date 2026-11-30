@@ -590,6 +590,9 @@ function initMotion(): () => void {
         mani.dataset.wrapped = '1';
       }
       const scope = mani.dataset.manifesto === 'scope' ? mani.closest<HTMLElement>('[data-fill-scope]') : null;
+      // HP: judul tidak menempel (sticky) dan section di bawahnya panjang, jadi pengisian mengikuti judulnya sendiri dan
+      // sudah penuh begitu judul naik ke sekitar sepertiga atas layar, sebelum pengunjung membaca isi di bawahnya
+      const phone = matchMedia('(max-width: 900px)').matches;
       gsap.fromTo(
         $$('.w', mani),
         { opacity: 0.18 },
@@ -597,9 +600,11 @@ function initMotion(): () => void {
           opacity: 1,
           ease: 'none',
           stagger: 0.12,
-          scrollTrigger: scope
-            ? { trigger: scope, start: 'top 55%', end: 'bottom 80%', scrub: true }
-            : { trigger: mani, start: 'top 82%', end: 'bottom 50%', scrub: true },
+          scrollTrigger: phone
+            ? { trigger: mani, start: 'top 92%', end: 'bottom 70%', scrub: true }
+            : scope
+              ? { trigger: scope, start: 'top 55%', end: 'bottom 80%', scrub: true }
+              : { trigger: mani, start: 'top 82%', end: 'bottom 50%', scrub: true },
         },
       );
     });
