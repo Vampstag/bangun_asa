@@ -6,6 +6,7 @@
  * Three.js baru diunduh saat bagian ini mendekati layar. Tanpa WebGL, foto cadangan tampil kembali.
  */
 import type { Mounted } from './viewer';
+import { heavy, isLite, onLite } from '../perf';
 
 let teardown: (() => void) | null = null;
 
@@ -16,6 +17,11 @@ function init(section: HTMLElement) {
   const tabs = Array.from(section.querySelectorAll<HTMLElement>('[data-tab]'));
   if (!host || !canvas || !visual || !tabs.length) return () => {};
   const kinds = (host.dataset.kinds ?? '').split(',');
+  // HP lemah: tetap foto proyek (cadangan yang sudah ada), tanpa WebGL
+  if (isLite()) {
+    section.classList.add('is-flat');
+    return () => {};
+  }
 
   const ac = new AbortController();
   const built = new Map<string, Mounted>();
@@ -98,11 +104,17 @@ function init(section: HTMLElement) {
       if (!e.isIntersecting) return;
       near.disconnect();
       refresh();
-      load().catch(fail);
+      heavy(() => load().catch(fail));
     },
-    { rootMargin: '900px 0px' },
+    { rootMargin: matchMedia('(pointer: coarse)').matches ? '500px 0px' : '900px 0px' },
   );
   near.observe(section);
+  // HP ternyata lemah (terukur setelah halaman berjalan): lepas model, kembali ke foto
+  onLite(() => {
+    teardown?.();
+    teardown = null;
+    section.classList.add('is-flat');
+  }, ac.signal);
 
   return () => {
     dead = true;

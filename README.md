@@ -119,6 +119,17 @@ Audit penuh dengan axe-core menemukan dan memperbaiki: ARIA tab yang salah, `ari
 - Layanan: di layar ≤900px (atau mode kurangi gerak) tampil sebagai accordion pendek, satu item terbuka dalam satu waktu (`[data-acc]` di `motion.ts` dan `global.css`). Di desktop tetap tab sticky.
 - Karya: 4 kartu selalu tampil sebagai grid (2 kolom di tablet/mobile, 4 kolom di desktop).
 
+## Mode ringan untuk HP lemah
+
+Banyak pengunjung memakai HP berspesifikasi rendah, jadi situs menilai perangkatnya sendiri (`src/scripts/perf.ts`, penentuan di `<head>` pada `Layout.astro`):
+hemat data, jaringan 2G/3G, RAM 2 GB atau kurang, HP dengan 4 inti atau kurang, atau terukur patah-patah (median frame lebih dari 45 ms pada 3 detik pertama).
+Hasil ukur tersimpan selama tab terbuka. Uji manual: tambahkan `?lite` (paksa mode ringan) atau `?full` (paksa normal) pada alamat.
+
+Di mode ringan: tanpa layar pembuka, tanpa video hero, scroll bawaan browser dan tanpa animasi gulir (jalur yang sama dengan "kurangi animasi"), tanpa blur latar,
+dan tanpa WebGL otomatis: ikon 3D jadi gambar datar, layanan memakai foto proyek, model proses diganti poster dengan tombol "Putar model 3D".
+Poster dibuat dari render sungguhan model (`src/assets/models/<jenis>.webp`: `process`, `new`, `renovation`); buat ulang bila model diubah.
+Di HP yang tidak ringan, poster tampil selagi model 3D dibangun; pembangunan model satu per satu dan hanya saat gulir tenang. Di HP, WebGL tanpa antialias, resolusi dibatasi 1,25x.
+
 ## Yang masih perlu diganti atau dilengkapi
 - **Hero:** video latar sekarang klip stok Mixkit (lihat `public/video/BACA-SAYA.txt`). Ganti dengan footage proyek asli.
 - **Karya:** judul proyek bersifat deskriptif. Isi nama, lokasi, dan tahun proyek di `WORK` (`src/data/home.ts`).

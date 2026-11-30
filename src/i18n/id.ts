@@ -44,6 +44,8 @@ export const id = {
     step: 'Langkah',
     viewAllProjects: 'Lihat semua proyek',
     moreAbout: 'Selengkapnya tentang kami',
+    model3dGo: 'Putar model 3D',
+    model3dLoading: 'Memuat…',
     model: {
       process: [
         'Lahan dan batas tapak',

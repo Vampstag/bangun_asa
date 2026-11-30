@@ -3,6 +3,7 @@
  * Model 3D (Three.js) dengan keterangan tahap di bawahnya. `kind`: process (mengikuti scroll), new, renovation, total, commercial.
  * Three.js baru diunduh saat model hampir terlihat (src/scripts/models/index.ts). Tanpa WebGL, bagian ini disembunyikan.
  */
+import { Image } from 'astro:assets';
 import { langOf } from '../../data/site';
 import { t } from '../../i18n';
 
@@ -17,12 +18,32 @@ const ui = t(langOf(Astro.url.pathname)).ui;
 const caps = ui.model[kind];
 const V = ui.modelViews;
 const views = ['follow', 'structure', 'mep', 'plan'] as const;
+// Poster (render bingkai diam model, src/assets/models/<kind>.webp): tampil di HP selagi model 3D belum siap, dan menggantikannya
+// di HP lemah (mode ringan, lihat src/scripts/perf.ts) yang baru memuat 3D setelah tombol ditekan.
+const posters = import.meta.glob<{ default: ImageMetadata }>('../../assets/models/*.webp', { eager: true });
+const poster = Object.entries(posters).find(([k]) => k.endsWith(`/${kind}.webp`))?.[1].default;
 ---
 
 <figure class:list={['m3d-wrap', extra]} data-m3d-wrap>
   <div class="m3d" data-model={kind} data-captions={JSON.stringify(caps)} aria-hidden="true">
+    {poster && (
+      <Image
+        class="m3d__poster"
+        src={poster}
+        alt=""
+        widths={[480, 900]}
+        sizes="(min-width: 901px) 520px, 92vw"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
     <canvas></canvas>
   </div>
+  {poster && (
+    <button type="button" class="m3d__go" data-m3d-go data-loading={ui.model3dLoading}>
+      {ui.model3dGo}
+    </button>
+  )}
   {caption && (
     <figcaption class="m3d__cap" data-m3d-cap>
       {caps[0]}

@@ -77,16 +77,24 @@ const hasVideo = Boolean(hd || sd);
 </section>
 
 <script>
+  import { isLite, onLite } from '../../scripts/perf';
   // Dipasang ulang setiap halaman dimuat (termasuk setelah transisi halaman Astro).
   document.addEventListener('astro:page-load', () => {
     const video = document.querySelector<HTMLVideoElement>('.hero__video');
     if (!video) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const skip = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData;
+    const skip = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData || isLite();
     if (skip) {
       video.remove(); // tetap foto
       return;
     }
+    // HP ternyata lemah (terukur setelah halaman berjalan): hentikan video dan buang unduhannya, tetap foto
+    onLite(() => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+    });
     // Pilih versi: HD hanya untuk layar lebar dengan koneksi yang cukup; selain itu SD (lebih kecil, cukup tajam di layar kecil).
     const slow = /(^|-)(2g|3g)$/.test(conn?.effectiveType ?? '');
     const wide = matchMedia('(min-width: 1000px)').matches;

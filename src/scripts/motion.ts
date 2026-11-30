@@ -11,6 +11,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { mountMagnet } from './magnet';
+import { isLite } from './perf';
 
 const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) =>
@@ -67,6 +68,8 @@ function initMotion(): () => void {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // HP lemah memakai jalur yang sama dengan "kurangi animasi": scroll bawaan browser, tanpa animasi gulir (lihat perf.ts)
+  const calm = reduce || isLite();
 
   // Everything registered below is released by the function returned at the end.
   const ac = new AbortController();
@@ -86,13 +89,23 @@ function initMotion(): () => void {
   };
 
   /* ---------- smooth scroll ---------- */
-  if (!reduce) {
+  if (!calm) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (t: number) => lenis?.raf(t * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
     cleanups.push(() => gsap.ticker.remove(raf));
+    // HP ternyata lemah (terukur setelah halaman berjalan): lepas smooth scroll dan semua animasi gulir
+    document.addEventListener(
+      'ba:lite',
+      () => {
+        lenis?.destroy();
+        lenis = null;
+        ScrollTrigger.getAll().forEach((t) => t.kill());
+      },
+      { ...listen, once: true },
+    );
   }
 
   /* ---------- mobile menu ---------- */
@@ -214,7 +227,7 @@ function initMotion(): () => void {
   cleanups.push(() => resync.forEach((t) => window.clearTimeout(t)));
   syncHeader();
 
-  if (reduce) {
+  if (calm) {
     $$('[data-count]').forEach((n) => {
       n.textContent = fmt(Number(n.dataset.count));
     });

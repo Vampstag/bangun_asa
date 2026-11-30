@@ -55,11 +55,17 @@ export function createRenderer(canvas: HTMLCanvasElement): T.WebGLRenderer | nul
   const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
   let renderer: T.WebGLRenderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // HP: tanpa antialias dan resolusi dibatasi (layar rapat piksel sudah cukup halus), supaya ringan bagi GPU kecil
+    renderer = new T.WebGLRenderer({
+      canvas,
+      antialias: !coarse,
+      alpha: true,
+      powerPreference: coarse ? 'default' : 'high-performance',
+    });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 2));
   renderer.setClearColor(0x000000, 0);
   renderer.localClippingEnabled = true;
   renderer.shadowMap.enabled = !coarse;
@@ -191,6 +197,11 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   const warm = () => {
     model.update(model.still);
     renderer.compile(scene, camera);
+    // HP: satu kali render pada keadaan lengkap sudah mengompilasi semua bahan; render berulang di bawah hanya membuang waktu
+    if (coarse) {
+      renderer.render(scene, camera);
+      return;
+    }
     const ctxs =
       kind === 'process'
         ? [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7].map((u) => ({ u, time: 0 }))
@@ -300,6 +311,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   };
 
   const section = el.closest('section');
+  const wrap = el.closest('[data-m3d-wrap]');
   const steps = section?.querySelector<HTMLElement>('.proc__steps') ?? null;
   const capEl =
     (el.closest('[data-m3d-wrap]') ?? el.parentElement)?.querySelector<HTMLElement>('[data-m3d-cap]') ?? null;
@@ -323,6 +335,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   let raf = 0;
   let visible = false;
   let lastCap = -1;
+  let live = false;
   let t0 = performance.now();
   let active = true;
 
@@ -375,6 +388,11 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
     );
     root.rotation.x = full ? 0 : my * 0.04;
     renderer.render(scene, camera);
+    if (!live) {
+      // gambar pertama sudah tampil: poster pengganti memudar (CSS)
+      live = true;
+      wrap?.classList.add('is-live');
+    }
     if (capEl && captions.length && idx !== lastCap) {
       lastCap = idx;
       capEl.textContent = captions[Math.min(idx, captions.length - 1)] ?? '';
@@ -430,7 +448,6 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   el.addEventListener('pointerup', onUp);
   el.addEventListener('pointercancel', onUp);
 
-  const wrap = el.closest('[data-m3d-wrap]');
   const onView = (e: Event) => {
     const btn = (e.target as Element).closest<HTMLButtonElement>('[data-view]');
     if (!btn || !wrap) return;
@@ -485,6 +502,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
       wrap?.removeEventListener('click', onView);
       el.removeEventListener('pointerleave', onLeave);
       if (raf) cancelAnimationFrame(raf);
+      wrap?.classList.remove('is-live');
       model.kit.dispose();
       if (own) renderer.dispose();
     },

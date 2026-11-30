@@ -112,6 +112,66 @@ const jsonLd = {
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
     </script>
 
+    <!-- Mode ringan untuk HP lemah (aturannya dijelaskan di src/scripts/perf.ts). Diputuskan sebelum halaman digambar;
+         sesudahnya diukur sekali: bila frame terlalu lambat, beralih ke mode ringan dan memberi kabar lewat "ba:lite". -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const nav = navigator;
+        const conn = nav.connection || {};
+        let lite;
+        let forced = false;
+        try {
+          const q = location.search;
+          if (/[?&]lite(=|&|$)/.test(q)) sessionStorage.setItem('ba-perf', 'lite');
+          else if (/[?&]full(=|&|$)/.test(q)) sessionStorage.setItem('ba-perf', 'full');
+          const saved = sessionStorage.getItem('ba-perf');
+          if (saved) {
+            lite = saved === 'lite';
+            forced = true;
+          }
+        } catch {
+          /* penyimpanan diblokir: pakai penilaian di bawah */
+        }
+        if (lite === undefined) {
+          const phone = matchMedia('(pointer: coarse)').matches;
+          lite = !!(
+            conn.saveData ||
+            /(^|-)(2g|3g)$/.test(conn.effectiveType || '') ||
+            (nav.deviceMemory && nav.deviceMemory <= 2) ||
+            (phone && nav.hardwareConcurrency && nav.hardwareConcurrency <= 4)
+          );
+        }
+        window.__baLite = lite;
+        const apply = () => (root.dataset.perf = window.__baLite ? 'lite' : 'full');
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+        if (lite || forced || window.__baProbe) return;
+        // ukur kelancaran: median selisih frame antara 0,8 dan 3,2 detik pertama (halaman sedang sibuk memuat)
+        window.__baProbe = true;
+        const gaps = [];
+        const t0 = performance.now();
+        let last = 0;
+        const tick = (t) => {
+          if (last && t - t0 > 800) gaps.push(t - last);
+          last = t;
+          if (t - t0 < 3200) return requestAnimationFrame(tick);
+          gaps.sort((a, b) => a - b);
+          if (gaps.length >= 8 && gaps[gaps.length >> 1] > 45) {
+            window.__baLite = true;
+            apply();
+            try {
+              sessionStorage.setItem('ba-perf', 'lite');
+            } catch {
+              /* diabaikan */
+            }
+            document.dispatchEvent(new Event('ba:lite'));
+          }
+        };
+        requestAnimationFrame(tick);
+      })();
+    </script>
+
     <!-- Layar pembuka (Preloader.astro): diputuskan sebelum halaman digambar. Penuh di kunjungan pertama, singkat
          sesudahnya. Ada pengaman 6 detik. -->
     <script is:inline>
@@ -123,7 +183,10 @@ const jsonLd = {
           const force = /[?&]intro(=|&|$)/.test(location.search);
           const first = force || !sessionStorage.getItem('ba-intro');
           const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            document.documentElement.dataset.perf !== 'lite'
+          ) {
             if (first) mode = 'full';
             else if (!location.hash && !back) mode = 'short';
           }

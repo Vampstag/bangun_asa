@@ -44,6 +44,8 @@ export const en: Dict = {
     step: 'Step',
     viewAllProjects: 'View all projects',
     moreAbout: 'More about us',
+    model3dGo: 'Play 3D model',
+    model3dLoading: 'Loading…',
     model: {
       process: [
         'Land and site boundary',

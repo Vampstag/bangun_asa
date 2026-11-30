@@ -1680,6 +1680,39 @@ html.lb-open { background: #070606; }
 }
 
 
+/* ---------- poster model 3D ---------- */
+/* Tampil di HP selagi model 3D belum siap (memudar begitu gambar pertama tergambar), dan menggantikannya di HP lemah. */
+.m3d__poster { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .25s var(--ease); }
+@media (max-width: 900px) { .m3d__poster { display: block; } }
+html[data-perf="lite"] .m3d__poster { display: block; }
+.m3d-wrap.is-live .m3d__poster { opacity: 0; }
+.m3d__go {
+  display: none; width: fit-content; min-height: 40px; margin: 6px auto 0; padding: 8px 18px;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); font-size: .9375rem; font-weight: 500;
+}
+.m3d__go:disabled { opacity: .6; }
+html[data-perf="lite"] .m3d-wrap:not(.is-live) .m3d__go { display: flex; align-items: center; }
+html[data-perf="lite"] .m3d-wrap:not(.is-live) .m3d__views { display: none; }
+html[data-perf="lite"] .m3d-wrap:not(:has(.m3d__poster)) { display: none; }
+/* tanpa WebGL: poster tetap tampil di HP, tombol dan pilihan lapisan disembunyikan */
+@media (max-width: 900px) { .m3d-wrap.is-off:has(.m3d__poster) { display: block; } }
+html[data-perf="lite"] .m3d-wrap.is-off:has(.m3d__poster) { display: block; }
+.m3d-wrap.is-off .m3d__go, .m3d-wrap.is-off .m3d__views { display: none !important; }
+
+/* ---------- mode ringan (HP lemah, lihat src/scripts/perf.ts) ---------- */
+/* Sama tenangnya dengan "kurangi animasi", ditambah tanpa blur latar (mahal di GPU kecil). */
+html[data-perf="lite"] *, html[data-perf="lite"] *::before, html[data-perf="lite"] *::after {
+  transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html[data-perf="lite"].js [data-reveal], html[data-perf="lite"].js [data-hero] { opacity: 1 !important; transform: none !important; }
+html[data-perf="lite"].js [data-mask] { clip-path: none !important; }
+html[data-perf="lite"].js .ln__in { transform: none !important; }
+html[data-perf="lite"] [data-manifesto] .w { opacity: 1 !important; }
+html[data-perf="lite"] .hero { position: relative; }
+html[data-perf="lite"] .hdr::before { background: rgba(247, 246, 243, .97); }
+html[data-perf="lite"] .hdr.on-dark::before { background: rgba(20, 17, 17, .96); }
+
 /* ---------- ritme judul yang konsisten ---------- */
 .hero__title, .hh__title, .phero__title { line-height: 1.05; }
 .h2, .cta__title, .quote__title, .wy__title, .lt__t { line-height: 1.12; letter-spacing: -.025em; }

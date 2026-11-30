@@ -135,6 +135,7 @@ import PreloaderScreen from './PreloaderScreen.astro';
     root().classList.remove('was-intro');
     if (
       matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.dataset.perf === 'lite' ||
       e.navigationType === 'traverse' ||
       e.to.hash ||
       page(e.from.pathname) === page(e.to.pathname)
