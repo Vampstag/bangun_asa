@@ -194,7 +194,14 @@ function initMotion(): () => void {
   const darks = $$('[data-theme="dark"]');
   const curtain = $('[data-curtain]');
   let lastY = scrollY;
-  hdr?.addEventListener('focusin', () => hdr.classList.remove('is-hidden'), listen);
+  // is-hidden pada header; atribut di <html> memberi tahu elemen menempel (mis. visual proses di HP) bahwa ruang di bawah
+  // header kosong, supaya mereka naik ke tepi atas dan tidak menyisakan celah tempat isi halaman terlihat lewat
+  const setHidden = (hide: boolean) => {
+    hdr?.classList.toggle('is-hidden', hide);
+    root.toggleAttribute('data-hdr-hidden', hide);
+  };
+  cleanups.push(() => root.removeAttribute('data-hdr-hidden'));
+  hdr?.addEventListener('focusin', () => setHidden(false), listen);
   const syncHeader = () => {
     if (!hdr) return;
     const probe = 38;
@@ -211,10 +218,10 @@ function initMotion(): () => void {
     const dy = scrollY - lastY;
     if (Math.abs(dy) > 6) {
       const menuOpen = document.body.classList.contains('menu-open');
-      hdr.classList.toggle('is-hidden', dy > 0 && scrollY > 160 && !menuOpen && !hdr.matches(':focus-within'));
+      setHidden(dy > 0 && scrollY > 160 && !menuOpen && !hdr.matches(':focus-within'));
       lastY = scrollY;
     }
-    if (scrollY <= 40) hdr.classList.remove('is-hidden');
+    if (scrollY <= 40) setHidden(false);
     const max = root.scrollHeight - innerHeight;
     hdr.style.setProperty('--progress', max > 0 ? String(Math.min(1, Math.max(0, scrollY / max))) : '0');
   };

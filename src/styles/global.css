@@ -1567,6 +1567,9 @@ html.lb-open { background: #070606; }
   /* proses: model 3D menempel di bawah header dan ikut tahap yang sedang dibaca */
   .proc__side { display: contents; }
   .proc__model { position: sticky; top: 74px; z-index: 5; margin: 20px calc(var(--gut) * -1) 0; padding: 4px var(--gut) 12px; background: var(--bg); box-shadow: 0 14px 18px -16px rgba(18, 18, 18, .35); }
+  /* header sedang menepi: visual yang menempel naik ke tepi atas, tanpa celah di atasnya */
+  .proc__model { transition: top .5s var(--ease); }
+  html[data-hdr-hidden] .proc__model { top: 0; }
   .proc__model .m3d { height: clamp(190px, 28svh, 280px); }
   .proc__model .m3d__cap { margin-top: 6px; font-size: .9rem; }
   .proc__lead { margin-top: 16px; }
