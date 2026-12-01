@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "astro dev",
     "sync:tiktok": "node tools/sync-tiktok.cjs",
-    "sync:reviews": "node tools/sync-google-reviews.cjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

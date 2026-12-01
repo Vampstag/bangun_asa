@@ -79,10 +79,6 @@ function ba_validate(string $name, $data): ?string
         if ($coords !== '' && !preg_match('/^-?\d{1,3}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?$/', $coords)) {
             return 'Titik peta harus berupa dua angka dipisah koma, contoh -6.8835457,112.0428209.';
         }
-        $widgetId = trim((string)($data['featurable_widget_id'] ?? ''));
-        if ($widgetId !== '' && !preg_match('/^[A-Za-z0-9-]{8,64}$/', $widgetId)) {
-            return 'ID widget Featurable hanya huruf, angka, dan tanda hubung.';
-        }
         $mapUrl = trim((string)($data['map_url'] ?? ''));
         if ($mapUrl !== '' && strpos($mapUrl, 'https://') !== 0) {
             return 'Tautan peta harus diawali https://';

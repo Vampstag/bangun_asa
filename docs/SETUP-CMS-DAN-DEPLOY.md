@@ -122,33 +122,6 @@ Langkah menayangkan: tim Bangun Asa mengikuti bagian kalibrasi di DASAR-KALKULAT
 **Tarif sudah dikonfirmasi tim**. Setelah deploy, kalkulator otomatis muncul di menu dan beranda, dan penjelasan "harga dasar" di
 halaman berganti menjadi tarif yang ditetapkan tim. Teks spesifikasi tiap finishing ada di `src/i18n` (`calculator.basis.spec`).
 
-## 8. Ulasan Google di beranda (otomatis, gratis)
-
-Slider "Kata mereka" mengambil ulasan **dari Google Maps** lewat **Featurable** (layanan gratis, tanpa akun Google Cloud dan tanpa kartu kredit): peringkat rata-rata, jumlah ulasan,
-serta nama, foto profil, isi, bintang, dan bulan terbit tiap ulasan. Setiap hari workflow `.github/workflows/sync-google-reviews.yml` mengambil datanya dari Featurable; bila ada yang berubah,
-datanya disimpan ke repo dan situs di-deploy ulang. Bila tidak ada yang berubah, tidak ada commit dan tidak ada deploy. **Selama belum tersambung, beranda memakai menu Testimoni (manual) sebagai cadangan.**
-
-**Yang bisa dan tidak bisa diambil.** Foto yang diunggah pengulas pada ulasannya **tidak tersedia** lewat jalur resmi mana pun (Featurable, Google Places API, maupun Google Business Profile API);
-yang ada hanya foto profil pengulas. Mengambilnya dengan membaca halaman Google Maps (scraping) melanggar ketentuan Google, rawan diblokir, dan tidak dipakai di sini.
-Ulasan di bawah 4 bintang tidak ditampilkan (ubah dengan variabel repo `GOOGLE_MIN_RATING`; peringkat rata-rata yang tampil tetap dari seluruh ulasan). Foto profil disalin ke repo
-(`src/assets/google/`), jadi pengunjung tidak menghubungi Google maupun Featurable saat membuka situs. Rencana gratis Featurable (saat ini: 1 widget, sampai 15 ulasan, 1 lokasi) cukup untuk slider ini;
-cek halaman harga Featurable bila ketentuannya berubah.
-
-### Memasang (sekali, sekitar 10 menit)
-
-1. Buka **featurable.com**, buat akun gratis, lalu **Create widget** dan cari **Bangun Asa Konstruksi** (Tuban) sebagai lokasinya. Pilih tata letak apa saja; yang dipakai situs hanya datanya.
-   Di Featurable, ulasan yang tidak ingin ditampilkan bisa disembunyikan (*hide*) dan yang ingin didahulukan bisa disematkan (*pin*); keduanya diikuti situs.
-2. Di widget, buka **Embed, API**, lalu salin **ID widget** (deretan huruf dan angka).
-3. Di admin: **Kontak dan sosial, Ulasan Google, ID widget Featurable**, tempel, **Terbitkan**. Begitu tersimpan, workflow berjalan sendiri dan ulasan muncul dalam beberapa menit
-   (atau jalankan manual: tab **Actions, Sinkron ulasan Google, Run workflow**).
-4. Cek `src/data/content/google-reviews.json` terisi. Manual di komputer sendiri: `FEATURABLE_WIDGET_ID=... npm run sync:reviews` (tambahkan `--dry` untuk melihat hasil tanpa menulis file).
-   ID `example` mengembalikan ulasan contoh milik Featurable; hanya untuk uji, jangan diterbitkan.
-
-Jadwal GitHub hanya berjalan dari cabang `main`. Mematikan: kosongkan ID widget; data lama tetap tampil sampai `google-reviews.json` dikosongkan, jadi untuk benar-benar kembali ke testimoni manual kosongkan juga daftar `reviews` di berkas itu.
-
-**Alternatif (butuh akun Google Cloud dengan penagihan):** Google Places API langsung, hanya 5 ulasan. Isi secret `GOOGLE_MAPS_API_KEY` dan `google_place_id` di `settings.json`
-(cari ID-nya dengan `node tools/sync-google-reviews.cjs --find`). Skrip memakai Featurable bila ID widget terisi, kalau tidak memakai Google.
-
 ## Keamanan
 
 - Jangan menaruh kredensial (FTP, cPanel, token GitHub, password) di repo atau di chat. Hanya di GitHub Secrets (FTP) dan berkas konfigurasi admin di luar `public_html` (token GitHub, hash password).

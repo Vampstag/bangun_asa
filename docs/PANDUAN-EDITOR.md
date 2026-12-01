@@ -41,7 +41,6 @@ Menu **Riwayat perubahan** → pilih jenis isi → **Pulihkan** pada versi yang 
 
 ## Menambah testimoni
 
-> Slider di beranda memakai **ulasan Google** secara otomatis begitu tersambung (lihat `SETUP-CMS-DAN-DEPLOY.md`, bagian 8). Menu Testimoni di bawah menjadi cadangan: hanya tampil selama ulasan Google belum ada.
 
 1. Menu **Testimoni** → **Tambah testimoni**.
 2. Isi **Nama** dan **Isi testimoni (Indonesia)**. Ejaan boleh dirapikan, tapi isi jangan diubah. Versi Inggris dan foto boleh dikosongkan.

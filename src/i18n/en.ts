@@ -779,11 +779,6 @@ export const en: Dict = {
         hint: 'Click a photo to enlarge it.',
         alt: 'Bangun Asa Konstruksi project documentation with the client',
       },
-      google: {
-        summary: 'reviews on Google Maps',
-        all: 'See all reviews on Google',
-        outOf: 'out of 5 stars',
-      },
     },
     faq: {
       label: 'FAQ',

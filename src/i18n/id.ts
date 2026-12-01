@@ -772,11 +772,6 @@ export const id = {
         hint: 'Klik foto untuk memperbesar.',
         alt: 'Dokumentasi proyek Bangun Asa Konstruksi bersama klien',
       },
-      google: {
-        summary: 'ulasan di Google Maps',
-        all: 'Lihat semua ulasan di Google',
-        outOf: 'dari 5 bintang',
-      },
     },
     faq: {
       label: 'FAQ',

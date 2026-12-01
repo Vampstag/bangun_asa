@@ -580,7 +580,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'testimonials.json',
     preview: '/#testimoni',
-    desc: 'Slider testimoni (maksimal 8; yang memiliki foto didahulukan) dan galeri foto dokumentasi di bawahnya. Hanya masukkan testimoni dan foto asli yang pengirimnya mengizinkan. Bila ulasan Google disambungkan (opsional, menu Kontak dan sosial), ulasan Google yang tampil di slider dan daftar testimoni ini menjadi cadangan; galeri foto tetap tampil.',
+    desc: 'Slider testimoni (maksimal 8; yang memiliki foto didahulukan) dan galeri foto dokumentasi di bawahnya. Hanya masukkan testimoni dan foto asli yang pengirimnya mengizinkan namanya atau wajahnya tampil.',
     groups: [
       {
         title: 'Daftar testimoni',
@@ -685,20 +685,6 @@ export const SECTIONS: Section[] = [
             k: 'map_url',
             label: 'Tautan profil Google Maps',
             hint: 'Tombol "Buka di Google Maps" memakai tautan ini. Contoh: https://maps.app.goo.gl/...',
-          },
-        ],
-      },
-      {
-        title: 'Ulasan Google',
-        desc: 'Ulasan di beranda diambil otomatis dari Google Maps lewat Featurable (gratis): peringkat, jumlah ulasan, serta nama, foto profil, isi, dan bulan terbit tiap ulasan. Selama belum tersambung, beranda memakai menu Testimoni.',
-        fields: [
-          {
-            t: 'text',
-            k: 'featurable_widget_id',
-            label: 'ID widget Featurable',
-            hint: 'Buat akun gratis di featurable.com, sambungkan profil Google Bisnis, lalu di widget buka Embed, API dan salin ID widget-nya. Setelah disimpan, ulasan muncul dalam beberapa menit. Kosongkan untuk mematikan.',
-            pattern: '^[A-Za-z0-9-]{0,64}$',
-            patternMsg: 'ID widget hanya huruf, angka, dan tanda hubung, tanpa spasi.',
           },
         ],
       },
