@@ -168,6 +168,18 @@ export const SECTIONS: Section[] = [
         ],
       },
       {
+        title: 'Enam alasan memilih (tepat di bawah hero)',
+        desc: 'Pembeda utama dari kontraktor lain. Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda.',
+        fields: [
+          title('home.whyHome.title', 'Judul'),
+          area('home.whyHome.lead', 'Kalimat pengantar'),
+          list('home.whyHome.short', 'Ringkasan tiap alasan', 'alasan', '{text}', [area('text', 'Ringkasan')], {
+            fixed: true,
+          }),
+          text('home.whyHome.more', 'Tautan ke halaman Tentang'),
+        ],
+      },
+      {
         title: 'Angka pengalaman',
         desc: 'Angkanya sendiri dihitung otomatis di situs; di sini hanya keterangannya.',
         fields: [
@@ -566,7 +578,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'testimonials.json',
     preview: '/#testimoni',
-    desc: 'Yang tampil di situs maksimal 8 teratas, jadi taruh yang terbaik di atas. Hanya masukkan testimoni asli yang pengirimnya mengizinkan namanya tampil.',
+    desc: 'Tampil sebagai slider, maksimal 8. Yang memiliki foto (dokumentasi nyata) otomatis didahulukan; sisanya mengikuti urutan di sini. Hanya masukkan testimoni asli yang pengirimnya mengizinkan namanya tampil.',
     groups: [
       {
         title: 'Daftar testimoni',
@@ -632,6 +644,25 @@ export const SECTIONS: Section[] = [
             ],
             { min: 1 },
           ),
+        ],
+      },
+      {
+        title: 'Peta lokasi',
+        fields: [
+          {
+            t: 'text',
+            k: 'map_coords',
+            label: 'Titik peta (lintang,bujur)',
+            hint: 'Di Google Maps, klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya. Contoh: -6.8835457,112.0428209',
+            pattern: '^ *-?[0-9]{1,3}([.][0-9]+)? *, *-?[0-9]{1,3}([.][0-9]+)? *$',
+            patternMsg: 'Tulis dua angka dipisah koma, contoh -6.8835457,112.0428209.',
+          },
+          {
+            t: 'url',
+            k: 'map_url',
+            label: 'Tautan profil Google Maps',
+            hint: 'Tombol "Buka di Google Maps" memakai tautan ini. Contoh: https://maps.app.goo.gl/...',
+          },
         ],
       },
       {

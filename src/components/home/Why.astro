@@ -1,0 +1,62 @@
+---
+/**
+ * "Mengapa memilih Bangun Asa": pembeda utama dari kontraktor lain, tepat di bawah hero. Enam alasan dari brief klien
+ * (judul dari kamus `intro.why.items`, ringkasannya di `whyHome.short`) dan angka rekam jejak. Penjelasan lengkap tiap
+ * alasan ada di halaman Tentang.
+ */
+import { getHome } from '../../data/home';
+import { href, langOf } from '../../data/site';
+import { t } from '../../i18n';
+import Icon from '../pages/Icon.astro';
+import SectionHead from '../SectionHead.astro';
+import type { IconName } from '../../data/icons';
+
+const lang = langOf(Astro.url.pathname);
+const here = Astro.url.pathname;
+const { INTRO, STATS, TRUST } = getHome(lang);
+const W = t(lang).home.whyHome;
+const icons: IconName[] = ['eye', 'plan', 'quality', 'team', 'map', 'award'];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="why" id="alasan" aria-label={INTRO.why.label}>
+  <div class="wrap">
+    <div class="why__top">
+      <SectionHead label={INTRO.why.label} title={W.title} />
+      <p class="why__lead" data-reveal>
+        {W.lead}
+      </p>
+    </div>
+
+    <ol class="why__list">
+      {INTRO.why.items.map((w, i) => (
+        <li class="why__card" data-reveal>
+          <span class="why__no" aria-hidden="true">
+            {pad(i + 1)}
+          </span>
+          <span class="why__ico" aria-hidden="true">
+            <Icon name={icons[i] ?? 'quality'} />
+          </span>
+          <h3>{w.title}</h3>
+          <p>{W.short[i]?.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <dl class="stats" style={`--n:${STATS.length}`} aria-label={TRUST.aria}>
+      {STATS.map((s) => (
+        <div data-reveal>
+          <dt>
+            {s.plain ? <span>{s.value}</span> : <span data-count={s.value}>{s.value}</span>}
+            <sup>{s.suffix}</sup>
+          </dt>
+          <dd>{s.text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <a class="arrow-link why__more" href={href('/about#alasan', here)}>
+      {W.more} <i aria-hidden="true"></i>
+    </a>
+  </div>
+</section>

@@ -43,6 +43,17 @@ const phones = (active.length ? active : complete.slice(0, 1)).map((p) => ({
 /** 'giliran' = sekali ketuk, pengunjung dibagi rata ke CS aktif. 'pilih' = pengunjung memilih sendiri. */
 const waMode: 'giliran' | 'pilih' = (settings as { wa_mode?: string }).wa_mode === 'pilih' ? 'pilih' : 'giliran';
 
+/** Titik peta: koordinat "lintang,bujur" (klik kanan di Google Maps lalu salin angkanya) dan tautan profil Google Maps. */
+const FALLBACK_POINT = '-6.8835457,112.0428209';
+const rawCoords = ((settings as { map_coords?: string }).map_coords ?? '').replace(/\s+/g, '');
+const coords = /^-?\d{1,3}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(rawCoords) ? rawCoords : FALLBACK_POINT;
+const rawUrl = ((settings as { map_url?: string }).map_url ?? '').trim();
+const mapPoint = {
+  embedUrl: `https://www.google.com/maps?q=${coords}&z=17&output=embed`,
+  openUrl: /^https:\/\//.test(rawUrl) ? rawUrl : `https://www.google.com/maps/search/?api=1&query=${coords}`,
+  destination: coords,
+};
+
 export const SITE = {
   brand: 'Bangun Asa Konstruksi',
   legalName: 'PT Bangun Asa Konstruksi',
@@ -56,15 +67,8 @@ export const SITE = {
     waMode,
     /** Nomor WhatsApp utama: tanpa "+" dan tanpa spasi (dari nomor CS pertama). */
     whatsapp: (phones[0]?.tel ?? '').replace('+', ''),
-    /**
-     * Peta di footer. Koordinat dan tautan diambil dari profil Google Maps resmi
-     * "Bangun Asa Konstruksi" (https://maps.app.goo.gl/RXHo1ise32PhTaek7).
-     */
-    map: {
-      embedUrl: 'https://www.google.com/maps?q=-6.8835457,112.0428209&z=17&output=embed',
-      openUrl: 'https://maps.app.goo.gl/RXHo1ise32PhTaek7',
-      destination: '-6.8835457,112.0428209',
-    },
+    /** Peta di footer dan menu. Titik dan tautannya diedit di admin (Kontak dan sosial, "Peta lokasi"). */
+    map: mapPoint,
   },
   social: [
     { label: 'Instagram', href: settings.instagram.trim() },

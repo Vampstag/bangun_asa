@@ -57,10 +57,14 @@ Aturan penting:
 3. Isi **judul** dan **jenis dan lokasi** (mis. "Pembangunan baru · Tuban").
 4. **Deskripsi foto** pendek (mis. "Rumah dua lantai dengan aksen oranye") membantu Google dan pengguna tunanetra.
 5. Pakai foto proyek sendiri, atau yang sudah diizinkan pemiliknya.
+6. Proyek baru (mis. rumah Bu Lintang) langsung muncul di halaman Proyek, dan yang teratas di daftar ikut tampil di slider beranda. Pindahkan ke atas bila ingin ditonjolkan.
 
-## Mengganti nomor CS, alamat, Instagram, TikTok
+## Mengganti nomor CS, alamat, peta, Instagram, TikTok
 
 Menu **Kontak dan sosial**. Berubah di seluruh situs sekaligus: header, menu, footer, tombol WhatsApp, dan formulir. Tulis nomor seperti biasa (mis. `0851 3851 6234`).
+
+- **Menambah nomor CS:** di daftar **Nomor customer service**, klik **Tambah nomor**, isi nama (mis. CS Assa) dan nomornya, lalu nyalakan **Aktif menerima chat**. Jumlahnya tidak dibatasi; pembagian giliran otomatis ikut menyesuaikan.
+- **Memperbarui titik peta:** di bagian **Peta lokasi**, isi **Titik peta** (di Google Maps klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya) dan **Tautan profil Google Maps**. Peta di footer, tombol petunjuk arah, dan data Google ikut berubah.
 
 ### Sistem giliran WhatsApp
 

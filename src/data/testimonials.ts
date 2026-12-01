@@ -3,8 +3,8 @@
  * tapi bisa juga diedit langsung di file JSON itu.
  *
  * Yang tampil hanya: foto (atau avatar inisial), nama, dan isi testimoni.
- * Tampilannya "adegan" sticky: kartu naik melewati judul sambil di-scroll. Maksimal `FEATURED_MAX` testimoni
- * (urutan paling atas) yang dipakai di adegan itu, supaya scroll-nya tidak terlalu panjang. Taruh yang terbaik di atas.
+ * Tampilannya slider horizontal (geser atau tombol panah). Maksimal `FEATURED_MAX` testimoni yang dipakai, supaya
+ * deretannya tidak terlalu panjang. Yang memiliki foto (dokumentasi nyata) selalu didahulukan, sisanya mengikuti urutan di file.
  *
  * Aturan praktis:
  * - Hanya masukkan testimoni asli dan yang pengirimnya mengizinkan namanya (dan fotonya, kalau ada) ditampilkan.
@@ -38,4 +38,6 @@ export const TESTIMONIALS: Testimonial[] = (data.items as RawTestimonial[])
     name: i.name!.trim(),
     text: { id: i.text_id!.trim(), en: i.text_en?.trim() || undefined },
     photo: resolveImage(i.photo),
-  }));
+  }))
+  // dokumentasi nyata (foto) didahulukan; sort bersifat stabil, jadi urutan di antara yang sama tidak berubah
+  .sort((a, b) => Number(!!b.photo) - Number(!!a.photo));

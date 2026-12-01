@@ -12,7 +12,7 @@ export const id = {
     slogan: 'Membangun Asa Menjadi Nyata',
     description:
       'Jasa pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial, di Tuban dan Malang, Jawa Timur. Dipercaya 200+ klien, proses transparan.',
-    areaServed: ['Jawa Timur', 'Jawa Tengah', 'Jawa Barat'],
+    areaServed: ['Jawa Timur', 'Jawa Tengah'],
   },
   nav: [
     { label: 'Beranda', href: '/' },
@@ -611,7 +611,7 @@ export const id = {
           },
           {
             title: 'Jangkauan Proyek yang Luas',
-            text: 'Mayoritas proyek kami berada di Jawa Timur, namun Bangun Asa juga dipercaya mengerjakan berbagai proyek di Jawa Tengah, Jawa Barat, dan wilayah lain di Pulau Jawa. Dengan sistem kerja yang terstruktur dan koordinasi yang baik, kami siap menghadirkan layanan konstruksi profesional di berbagai lokasi.',
+            text: 'Mayoritas proyek kami berada di Jawa Timur, namun Bangun Asa juga dipercaya mengerjakan berbagai proyek di Jawa Tengah. Dengan sistem kerja yang terstruktur dan koordinasi yang baik, kami siap menghadirkan layanan konstruksi profesional di berbagai lokasi.',
           },
           {
             title: 'Dipercaya oleh 200+ Klien',
@@ -622,9 +622,34 @@ export const id = {
     },
     stats: [
       { text: 'Proyek dan klien yang sudah mempercayakan pembangunannya kepada kami.' },
-      { text: 'Wilayah utama: Jawa Timur, Jawa Tengah, dan Jawa Barat.' },
+      { text: 'Wilayah layanan: Jawa Timur dan Jawa Tengah.' },
       { text: 'Tahun pengalaman tim kami di industri konstruksi.' },
     ],
+    whyHome: {
+      title: 'Enam Alasan|Memilih Bangun Asa',
+      lead: 'Pembeda kami dari kontraktor lain: proses yang terbuka, anggaran yang fleksibel, dan tim yang bekerja dalam satu sistem.',
+      short: [
+        {
+          text: 'Anggaran, spesifikasi material, jadwal, sampai laporan progres kami buka sejak awal, jadi Anda bisa memantau proyek dengan tenang.',
+        },
+        {
+          text: 'Desain, material, dan metode pelaksanaan kami susun mengikuti kemampuan investasi Anda, tanpa mengabaikan mutu.',
+        },
+        {
+          text: 'Material sesuai spesifikasi dan pengawasan menyeluruh, supaya bangunan kokoh, rapi, fungsional, dan bernilai jangka panjang.',
+        },
+        {
+          text: 'Arsitek, estimator, pengawas lapangan, dan tenaga konstruksi bekerja dalam satu sistem, jadi hasilnya konsisten di setiap tahap.',
+        },
+        {
+          text: 'Mayoritas proyek di Jawa Timur, dan kami juga dipercaya di Jawa Tengah, dengan koordinasi yang terstruktur di setiap lokasi.',
+        },
+        {
+          text: 'Sejak 2024, lebih dari 200 klien mempercayakan rumah tinggal, renovasi, dan bangunan komersial kepada kami.',
+        },
+      ],
+      more: 'Kenali Bangun Asa lebih dekat',
+    },
     calcTeaser: {
       label: 'Kalkulator',
       title: 'Berapa Biaya Rumah Impian Anda?',
@@ -634,7 +659,7 @@ export const id = {
     },
     legalStrip: {
       label: 'Legalitas',
-      title: 'Perusahaan Resmi dan Terdaftar, Bisa Anda Cek Sendiri',
+      title: 'Transparansi Dokumen Legalitas yang Dapat Anda Tinjau Kapan Saja',
       more: 'Lihat legalitas dan sertifikat',
     },
     social: {
@@ -679,7 +704,7 @@ export const id = {
     },
     work: {
       label: 'Karya terpilih',
-      title: 'Hasil Kerja yang Bisa Anda Lihat Sendiri',
+      title: 'Lihat Rekam Jejak Proyek yang Telah Kami Selesaikan',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Proyek berikutnya', title: 'Bisa Jadi Milik Anda' },
     },
@@ -763,7 +788,7 @@ export const id = {
         },
         {
           q: 'Wilayah mana saja yang dilayani Bangun Asa Konstruksi?',
-          a: 'Sebagian besar proyek kami di Jawa Timur, tapi kami juga mengerjakan proyek di Jawa Tengah, Jawa Barat, dan wilayah lain di Pulau Jawa.',
+          a: 'Sebagian besar proyek kami di Jawa Timur, dan kami juga mengerjakan proyek di Jawa Tengah.',
         },
         {
           q: 'Mengapa perencanaan sejak awal itu penting?',

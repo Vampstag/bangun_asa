@@ -12,7 +12,7 @@ export const en: Dict = {
     slogan: 'Building Hope Into Reality',
     description:
       'New builds and renovations, from homes to commercial buildings, in Tuban and Malang, East Java. Trusted by 200+ clients, with a transparent process.',
-    areaServed: ['East Java', 'Central Java', 'West Java'],
+    areaServed: ['East Java', 'Central Java'],
   },
   nav: [
     { label: 'Home', href: '/' },
@@ -618,7 +618,7 @@ export const en: Dict = {
           },
           {
             title: 'A Wide Project Reach',
-            text: 'Most of our projects are in East Java, but Bangun Asa is also trusted with projects in Central Java, West Java, and elsewhere on Java. With a structured way of working and good coordination, we are ready to deliver professional construction services across many locations.',
+            text: 'Most of our projects are in East Java, but Bangun Asa is also trusted with projects in Central Java. With a structured way of working and good coordination, we are ready to deliver professional construction services across many locations.',
           },
           {
             title: 'Trusted by 200+ Clients',
@@ -629,9 +629,34 @@ export const en: Dict = {
     },
     stats: [
       { text: 'Projects and clients who have trusted us with their building.' },
-      { text: 'Main regions: East Java, Central Java, and West Java.' },
+      { text: 'Service regions: East Java and Central Java.' },
       { text: 'Years of construction experience in our team.' },
     ],
+    whyHome: {
+      title: 'Six Reasons|to Choose Bangun Asa',
+      lead: 'What sets us apart from other contractors: an open process, a flexible budget, and a team that works as one system.',
+      short: [
+        {
+          text: 'We open up the budget, material specifications, schedule, and progress reports from the start, so you can follow your project with peace of mind.',
+        },
+        {
+          text: 'We shape design, materials, and construction methods around what you are able to invest, without giving up quality.',
+        },
+        {
+          text: 'Materials that meet specification and thorough supervision, so the building is sturdy, neat, functional, and valuable over the long term.',
+        },
+        {
+          text: 'Architects, estimators, site supervisors, and construction workers operate as one system, so results stay consistent at every stage.',
+        },
+        {
+          text: 'Most of our projects are in East Java, and we are also trusted in Central Java, with structured coordination at every site.',
+        },
+        {
+          text: 'Since 2024, more than 200 clients have entrusted us with homes, renovations, and commercial buildings.',
+        },
+      ],
+      more: 'Get to know Bangun Asa',
+    },
     calcTeaser: {
       label: 'Calculator',
       title: 'What Will Your Dream Home Cost?',
@@ -641,7 +666,7 @@ export const en: Dict = {
     },
     legalStrip: {
       label: 'Legal status',
-      title: 'A Registered, Official Company, and You Can Verify It Yourself',
+      title: 'Legal Documents You Can Review at Any Time',
       more: 'See legal documents and certificates',
     },
     social: {
@@ -686,7 +711,7 @@ export const en: Dict = {
     },
     work: {
       label: 'Selected work',
-      title: 'Results You Can See for Yourself',
+      title: 'See the Track Record of Projects We Have Completed',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Your next project', title: 'Could Be Yours' },
     },
@@ -770,7 +795,7 @@ export const en: Dict = {
         },
         {
           q: 'Which areas does Bangun Asa Konstruksi serve?',
-          a: 'Most of our projects are in East Java, but we also take on projects in Central Java, West Java, and elsewhere in Java.',
+          a: 'Most of our projects are in East Java, and we also take on projects in Central Java.',
         },
         {
           q: 'Why does early planning matter?',

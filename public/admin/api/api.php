@@ -75,6 +75,14 @@ function ba_validate(string $name, $data): ?string
         if (!is_array($phones) || count($phones) < 1) {
             return 'Minimal satu nomor customer service.';
         }
+        $coords = trim((string)($data['map_coords'] ?? ''));
+        if ($coords !== '' && !preg_match('/^-?\d{1,3}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?$/', $coords)) {
+            return 'Titik peta harus berupa dua angka dipisah koma, contoh -6.8835457,112.0428209.';
+        }
+        $mapUrl = trim((string)($data['map_url'] ?? ''));
+        if ($mapUrl !== '' && strpos($mapUrl, 'https://') !== 0) {
+            return 'Tautan peta harus diawali https://';
+        }
         $active = 0;
         foreach ($phones as $p) {
             if (!is_array($p) || !preg_match('/^[0-9+() -]{8,22}$/', (string)($p['display'] ?? ''))) {

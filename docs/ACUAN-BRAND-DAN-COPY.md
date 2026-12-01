@@ -4,6 +4,20 @@ Ringkasan brief dari klien (4 halaman) yang jadi **acuan utama** gaya copy, isi 
 akar proyek (tidak ikut ke GitHub, lihat `.gitignore`). Bila isi situs dan brief berbeda, brief yang menang kecuali klien memutuskan lain.
 Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data situs pada tanggal itu.
 
+## 0. Revisi klien (1 Desember 2026), menggantikan brief bila berbeda
+
+- **Wilayah layanan hanya Jawa Timur dan Jawa Tengah.** Jawa Barat dan "Pulau Jawa" dihapus dari seluruh teks, angka ("2 wilayah"), FAQ, dan data Google.
+- **Urutan beranda:** hero, lalu **Enam Alasan Memilih Bangun Asa** (pembeda utama, `home/Why.astro`), baru bagian lain. **Legalitas dipindah ke paling bawah**
+  (di atas footer) karena SK Kemenkum baru terbit 2026.
+- **Testimoni berbentuk slider horizontal**, bukan deret panjang ke bawah. Yang memiliki foto (dokumentasi nyata) didahulukan.
+- **Nada kalimat:** frasa "bisa Anda cek sendiri" dan "hasil kerja yang bisa Anda lihat sendiri" diganti menjadi "Transparansi dokumen legalitas yang dapat Anda
+  tinjau kapan saja" dan "Lihat rekam jejak proyek yang telah kami selesaikan". Hindari nada yang terkesan menantang.
+- **Visual:** tanpa foto atau video stok bermodel asing atau bernuansa kebarat-baratan. Video hero memakai hanya rekaman lapangan (klip tangan di meja gambar,
+  cetak biru berwatermark, dan tumpukan kayu sudah dibuang). Foto stok arsitektur `img/p2.webp` dihapus.
+- **Slot pembaruan data (menunggu suplai tim, Mbak Nana):** proyek terbaru termasuk rumah Bu Lintang (admin, Proyek), titik peta (admin, Kontak dan sosial, "Peta lokasi"),
+  dan nomor CS tambahan (admin, Kontak dan sosial). Lihat `PANDUAN-EDITOR.md`.
+- **Dipertahankan:** tautan media sosial, video TikTok, dan semua tombol rujukan penawaran (CTA).
+
 ## 1. Isi brief
 
 - **Tentang:** perusahaan jasa konstruksi dengan keyakinan "setiap bangunan memiliki cerita". Rumah = tempat keluarga bertumbuh, kantor = ruang
@@ -14,7 +28,7 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 - **Tagline:** **"Membangun Asa Menjadi Nyata"**, dengan tautan "Tagline Corporate Identity" di Google Drive.
 - **Enam alasan memilih:** (1) Transparan di Setiap Proses, (2) Fleksibel Menyesuaikan Anggaran, (3) Kualitas yang Dapat Dipertanggungjawabkan,
   (4) Tim Profesional yang Terintegrasi (arsitek, estimator, pengawas lapangan, tenaga konstruksi), (5) Jangkauan Proyek yang Luas (mayoritas Jawa Timur,
-  juga Jawa Tengah, Jawa Barat, Pulau Jawa), (6) Dipercaya oleh 200+ Klien (sejak berdiri 2024).
+  juga Jawa Tengah; **Jawa Barat dihapus sesuai revisi klien**), (6) Dipercaya oleh 200+ Klien (sejak berdiri 2024).
 - **Dua layanan:** (1) Pembangunan Unit Baru (rumah tinggal, ruko, kantor, gudang, kafe, restoran, komersial lainnya); (2) Jasa Renovasi (rumah
   tinggal dan komersial, **sebagian maupun total**).
 - **Legalitas:** PT BANGUN ASA KONSTRUKSI · NIB 1106260081441 · AHU-A095587.AH.01.30.Tahun 2026.
@@ -38,7 +52,7 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 ## 3. Yang sudah sesuai
 
 Visi dan misi (kata per kata) · dua paragraf pertama cerita · legalitas (nama PT, NIB, AHU) · nomor CS Nana dan Eka · alamat Head Office ·
-Instagram dan TikTok · wilayah kerja (Jatim mayoritas, Jateng, Jabar, Pulau Jawa) · "sejak 2024".
+Instagram dan TikTok · wilayah kerja (Jatim mayoritas, Jateng; Jabar dihapus sesuai revisi) · "sejak 2024".
 
 ## 4. Selisih antara brief dan situs
 

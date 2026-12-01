@@ -83,7 +83,7 @@ export function getHome(lang?: string) {
   // `plain`: tampil apa adanya tanpa animasi hitung (angka tahun tidak cocok dihitung dari 0).
   const STATS = [
     { value: 200, plain: false, suffix: '+', text: h.stats[0].text },
-    { value: 3, plain: false, suffix: '', text: h.stats[1].text },
+    { value: 2, plain: false, suffix: '', text: h.stats[1].text },
     { value: 10, plain: false, suffix: '+', text: h.stats[2].text },
   ];
 
