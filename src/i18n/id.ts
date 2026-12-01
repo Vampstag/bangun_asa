@@ -770,6 +770,7 @@ export const id = {
       gallery: {
         label: 'Dokumentasi bersama klien',
         hint: 'Klik foto untuk memperbesar.',
+        sample: 'Contoh tampilan untuk pratinjau. Diganti foto dokumentasi asli saat diunggah.',
         alt: 'Dokumentasi proyek Bangun Asa Konstruksi bersama klien',
       },
     },

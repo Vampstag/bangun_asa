@@ -42,6 +42,9 @@ export const TESTIMONIALS: Testimonial[] = (data.items as RawTestimonial[])
   // dokumentasi nyata (foto) didahulukan; sort bersifat stabil, jadi urutan di antara yang sama tidak berubah
   .sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
 
+/** Pratinjau (build PUBLIC_DEMO=1, mis. GitHub Pages) tanpa foto asli: galeri memakai foto proyek sebagai contoh tata letak. Tidak pernah ikut build produksi. */
+export const GALLERY_SAMPLE = import.meta.env.PUBLIC_DEMO === '1';
+
 /** Foto dokumentasi bersama klien (diunggah manual lewat admin, menu Testimoni): tampil sebagai galeri di bawah slider dan bisa diperbesar. */
 export const GALLERY_MAX = 12;
 
@@ -64,4 +67,13 @@ for (const p of ((data as { photos?: RawPhoto[] }).photos ?? []) as RawPhoto[]) 
       image,
       caption: { id: p.caption_id?.trim() ?? '', en: p.caption_en?.trim() || undefined },
     });
+}
+
+// Pratinjau tanpa foto asli: foto proyek klien dipakai sebagai contoh tata letak galeri (bukan dokumentasi klien, jadi diberi penanda di halaman).
+export const GALLERY_IS_SAMPLE = GALLERY_SAMPLE && TESTIMONIAL_PHOTOS.length === 0;
+if (GALLERY_IS_SAMPLE) {
+  for (const n of [1, 2, 3, 4, 5]) {
+    const image = resolveImage(`/src/assets/uploads/proyek-${n}.webp`);
+    if (image) TESTIMONIAL_PHOTOS.push({ image, caption: { id: '', en: undefined } });
+  }
 }

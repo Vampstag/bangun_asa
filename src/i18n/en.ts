@@ -777,6 +777,7 @@ export const en: Dict = {
       gallery: {
         label: 'Photos with our clients',
         hint: 'Click a photo to enlarge it.',
+        sample: 'Sample layout for the preview. Replaced by real documentation photos once uploaded.',
         alt: 'Bangun Asa Konstruksi project documentation with the client',
       },
     },

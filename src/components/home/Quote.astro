@@ -54,6 +54,7 @@ const photos = await Promise.all(
         <p class="qgal__t">
           <b>{QUOTE.gallery.label}</b>
           <span>{QUOTE.gallery.hint}</span>
+          {QUOTE.gallerySample && <span class="qgal__sample">{QUOTE.gallery.sample}</span>}
         </p>
         <ul class="qgal__list">
           {photos.map((p) => (
