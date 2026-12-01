@@ -776,6 +776,11 @@ export const en: Dict = {
       share: 'Used our services?',
       shareCta: 'Send a testimonial on WhatsApp',
       shareText: 'Hello Bangun Asa Konstruksi, I would like to send a testimonial about your service.',
+      gallery: {
+        label: 'Photos with our clients',
+        hint: 'Click a photo to enlarge it.',
+        alt: 'Bangun Asa Konstruksi project documentation with the client',
+      },
       google: {
         summary: 'reviews on Google Maps',
         all: 'See all reviews on Google',

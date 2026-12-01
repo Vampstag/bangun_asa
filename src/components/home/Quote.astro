@@ -1,13 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getHome } from '../../data/home';
 import { langOf, whatsappUrl } from '../../data/site';
 import SectionHead from '../SectionHead.astro';
+import Lightbox from '../Lightbox.astro';
 import SwipeNav from '../SwipeNav.astro';
 
 const lang = langOf(Astro.url.pathname);
 const { QUOTE } = getHome(lang);
 const mark = `${import.meta.env.BASE_URL}favicon.png`;
+// Versi ukuran penuh yang sudah dioptimasi untuk lightbox (zoom butuh resolusi asli).
+const photos = await Promise.all(
+  QUOTE.photos.map(async (p) => ({
+    ...p,
+    full: (await getImage({ src: p.image, width: Math.min(p.image.width, 2000) })).src,
+  })),
+);
 ---
 
 <!--
@@ -81,6 +89,35 @@ const mark = `${import.meta.env.BASE_URL}favicon.png`;
       ))}
     </div>
     <SwipeNav target="geser-testimoni" total={QUOTE.items.length} />
+    {photos.length > 0 && (
+      <div class="qgal" data-reveal>
+        <p class="qgal__t">
+          <b>{QUOTE.gallery.label}</b>
+          <span>{QUOTE.gallery.hint}</span>
+        </p>
+        <ul class="qgal__list">
+          {photos.map((p) => (
+            <li>
+              <a href={p.full} data-lightbox data-lb-alt={p.alt}>
+                <Image
+                  src={p.image}
+                  alt={p.alt}
+                  widths={[320, 480, 720]}
+                  sizes="(min-width: 901px) 22vw, 46vw"
+                  loading="lazy"
+                />
+                <span class="qgal__zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div class="quote__share">
       <p>{QUOTE.share}</p>
       <a class="arrow-link" href={whatsappUrl(lang, QUOTE.shareText)} target="_blank" rel="noopener">
@@ -88,4 +125,5 @@ const mark = `${import.meta.env.BASE_URL}favicon.png`;
       </a>
     </div>
   </div>
+  {photos.length > 0 && <Lightbox />}
 </section>

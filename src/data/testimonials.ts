@@ -41,3 +41,27 @@ export const TESTIMONIALS: Testimonial[] = (data.items as RawTestimonial[])
   }))
   // dokumentasi nyata (foto) didahulukan; sort bersifat stabil, jadi urutan di antara yang sama tidak berubah
   .sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
+
+/** Foto dokumentasi bersama klien (diunggah manual lewat admin, menu Testimoni): tampil sebagai galeri di bawah slider dan bisa diperbesar. */
+export const GALLERY_MAX = 12;
+
+export interface TestimonialPhoto {
+  image: ImageMetadata;
+  caption: { id: string; en?: string };
+}
+
+interface RawPhoto {
+  image?: string;
+  caption_id?: string;
+  caption_en?: string;
+}
+
+export const TESTIMONIAL_PHOTOS: TestimonialPhoto[] = [];
+for (const p of ((data as { photos?: RawPhoto[] }).photos ?? []) as RawPhoto[]) {
+  const image = resolveImage(p.image);
+  if (image)
+    TESTIMONIAL_PHOTOS.push({
+      image,
+      caption: { id: p.caption_id?.trim() ?? '', en: p.caption_en?.trim() || undefined },
+    });
+}

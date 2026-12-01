@@ -52,6 +52,12 @@ Aturan penting:
 - Hanya masukkan testimoni **asli**, dan pastikan pengirimnya setuju **namanya** (dan **fotonya**, kalau dipasang) ditampilkan. Boleh nama depan atau inisial.
 - Yang tampil di situs maksimal **8 testimoni teratas**. Taruh yang terbaik di paling atas.
 
+## Foto dokumentasi bersama klien
+
+Menu **Testimoni**, bagian **Foto dokumentasi bersama klien** → **Tambah foto**. Unggah foto serah terima, kunjungan lapangan, atau hasil akhir bersama klien, isi keterangan singkat (mis. "Serah terima rumah Bu Lintang"), lalu **Terbitkan**.
+Foto tampil sebagai galeri tepat di bawah slider testimoni di beranda; pengunjung bisa mengklik foto untuk memperbesar (zoom, geser, dan panah untuk foto berikutnya). Maksimal 12 foto, urutannya seperti di daftar. Pasang hanya foto yang orang di dalamnya sudah mengizinkan.
+Tanpa foto, bagian ini tidak tampil.
+
 ## Menambah atau mengubah proyek
 
 1. Menu **Proyek** → **Tambah proyek**.

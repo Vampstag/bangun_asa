@@ -8,7 +8,7 @@
  * Sumber isi: situs lama bangunasa.com. Hal yang belum ada datanya ditandai "PLACEHOLDER".
  */
 import { t } from '../i18n';
-import { TESTIMONIALS, FEATURED_MAX } from './testimonials';
+import { TESTIMONIALS, FEATURED_MAX, TESTIMONIAL_PHOTOS, GALLERY_MAX } from './testimonials';
 import { GOOGLE } from './google-reviews';
 import { resolveImage } from './media';
 import projectsData from './content/projects.json';
@@ -157,6 +157,12 @@ export function getHome(lang?: string) {
     share: h.quote.share,
     shareCta: h.quote.shareCta,
     shareText: h.quote.shareText,
+    gallery: h.quote.gallery,
+    /** Foto dokumentasi bersama klien (diunggah manual di admin). */
+    photos: TESTIMONIAL_PHOTOS.slice(0, GALLERY_MAX).map((p) => ({
+      image: p.image,
+      alt: (isEn ? p.caption.en : undefined) || p.caption.id || h.quote.gallery.alt,
+    })),
     /** Ringkasan peringkat Google; null bila memakai testimoni manual. */
     google: fromGoogle ? { rating: GOOGLE.rating, count: GOOGLE.count, url: GOOGLE.url, ...h.quote.google } : null,
     items: fromGoogle
