@@ -134,9 +134,6 @@ export const id = {
     directions: 'Petunjuk arah',
   },
   map: {
-    show: 'Tampilkan peta',
-    note: 'Dimuat dari Google Maps saat diklik',
-    loading: 'Memuat peta…',
     directions: 'Petunjuk arah',
     open: 'Buka di Google Maps',
     title: 'Peta Lokasi',
@@ -293,7 +290,7 @@ export const id = {
       title: 'Data Anda,|Dijelaskan Singkat',
       lead: 'Singkatnya: statistik dasar situs ini tidak memakai cookie dan tidak menyimpan alamat IP. Pelacak iklan (Google, TikTok, Meta) hanya dimuat bila Anda menekan Terima.',
       updatedLabel: 'Terakhir diperbarui',
-      updated: '29 November 2026',
+      updated: '2 Desember 2026',
       contactTitle: 'Hubungi kami soal data Anda',
       sections: [
         {
@@ -307,6 +304,7 @@ export const id = {
           body: [
             'Statistik kunjungan. Kami menghitung kunjungan dengan sistem sendiri: halaman yang dibuka, dari mana Anda datang (mis. Instagram atau Google), ukuran layar, jenis perangkat dan browser, lama membaca, dan tombol yang diketuk (WhatsApp, telepon, formulir). Sistem ini tidak memakai cookie, tidak menyimpan alamat IP, dan tidak mengenali Anda secara pribadi.',
             'Saat Anda menghubungi kami. Formulir penawaran dan kalkulator tidak mengirim isiannya ke server kami. Keduanya membuka WhatsApp dengan pesan yang sudah terisi, dan pesan baru terkirim bila Anda menekan kirim di WhatsApp. Data yang Anda sampaikan lewat WhatsApp, telepon, atau tatap muka kami pakai untuk menjawab dan menyusun penawaran.',
+            'Peta lokasi. Peta di bagian bawah halaman dimuat langsung dari Google Maps saat Anda menggulir ke sana, sehingga Google dapat menerima data teknis kunjungan Anda (alamat IP dan browser) dan memasang cookie menurut kebijakannya. Tombol petunjuk arah hanya membuka Google Maps bila Anda mengekliknya.',
             'Penyimpanan di perangkat Anda. Situs menyimpan sebentar nomor customer service yang ditugaskan kepada Anda (30 hari, supaya Anda tidak berpindah-pindah admin) dan, bila ada, pilihan cookie Anda. Tidak ada data pribadi di dalamnya.',
           ],
         },

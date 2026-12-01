@@ -49,7 +49,7 @@ const rawCoords = ((settings as { map_coords?: string }).map_coords ?? '').repla
 const coords = /^-?\d{1,3}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(rawCoords) ? rawCoords : FALLBACK_POINT;
 const rawUrl = ((settings as { map_url?: string }).map_url ?? '').trim();
 const mapPoint = {
-  embedUrl: `https://www.google.com/maps?q=${coords}&z=17&output=embed`,
+  embedUrl: `https://www.google.com/maps?q=${coords}&z=17&t=h&output=embed`, // t=h: satelit dengan label jalan
   openUrl: /^https:\/\//.test(rawUrl) ? rawUrl : `https://www.google.com/maps/search/?api=1&query=${coords}`,
   destination: coords,
 };

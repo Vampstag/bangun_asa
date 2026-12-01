@@ -140,9 +140,6 @@ export const en: Dict = {
     directions: 'Directions',
   },
   map: {
-    show: 'Show map',
-    note: 'Loaded from Google Maps when clicked',
-    loading: 'Loading map…',
     directions: 'Directions',
     open: 'Open in Google Maps',
     title: 'Location Map',
@@ -299,7 +296,7 @@ export const en: Dict = {
       title: 'Your Data,|Briefly Explained',
       lead: 'In short: this site’s basic statistics use no cookies and store no IP addresses. Ad trackers (Google, TikTok, Meta) load only if you press Accept.',
       updatedLabel: 'Last updated',
-      updated: '29 November 2026',
+      updated: '2 December 2026',
       contactTitle: 'Contact us about your data',
       sections: [
         {
@@ -313,6 +310,7 @@ export const en: Dict = {
           body: [
             'Visit statistics. We count visits with our own system: pages opened, where you came from (e.g. Instagram or Google), screen size, device and browser type, reading time, and buttons tapped (WhatsApp, phone, form). This system uses no cookies, stores no IP addresses, and does not identify you personally.',
             'When you contact us. The quote form and the calculator do not send what you type to our server. They open WhatsApp with a pre-filled message, which is only sent if you press send in WhatsApp. What you tell us through WhatsApp, phone, or in person is used to reply and prepare a quote.',
+            'Location map. The map at the bottom of the page loads directly from Google Maps as you scroll to it, so Google may receive technical data about your visit (IP address and browser) and set cookies under its own policy. The directions button opens Google Maps only when you click it.',
             'Storage on your device. The site briefly remembers the customer service number assigned to you (30 days, so you are not passed between agents) and, if set, your cookie choice. Neither contains personal data.',
           ],
         },
