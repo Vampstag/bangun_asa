@@ -622,6 +622,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .quote__who b { font-weight: 600; }
 .quote__chip { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: #fff; }
 .quote__chip img { width: 20px; height: 20px; }
+/* ulasan Google: bintang (terisi sebagian sesuai peringkat), ringkasan, dan tanggal */
+.stars { --r: 5; display: inline-block; font-size: 1.05rem; letter-spacing: .12em; line-height: 1; color: transparent; background: linear-gradient(90deg, #e0a100 calc(var(--r) / 5 * 100%), rgba(18, 18, 18, .16) 0); -webkit-background-clip: text; background-clip: text; }
+.quote__stars { position: absolute; top: 20px; left: 24px; }
+.quote__sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: calc(var(--head-gap) * -.4) 0 var(--head-gap); color: var(--mute); }
+.quote__sum b { color: var(--ink); font-weight: 600; }
+.quote__when { font-size: .85rem; color: var(--mute); }
+.quote__who a { text-decoration: none; }
+.quote__who a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* kontrol geser tampil juga di desktop (di bagian lain hanya di HP) */
 .quote .swipe { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .quote__share {

@@ -17,12 +17,45 @@ const mark = `${import.meta.env.BASE_URL}favicon.png`;
 <section class="quote" id="testimoni" data-quote>
   <div class="wrap">
     <SectionHead label={QUOTE.label} title={QUOTE.title} />
+    {QUOTE.google && QUOTE.google.rating && (
+      <p class="quote__sum" data-reveal>
+        <span
+          class="stars"
+          role="img"
+          aria-label={`${QUOTE.google.rating} ${QUOTE.google.outOf}`}
+          style={`--r:${QUOTE.google.rating}`}
+        >
+          ★★★★★
+        </span>
+        <b>{String(QUOTE.google.rating).replace('.', lang === 'id' ? ',' : '.')}</b>
+        {QUOTE.google.count && (
+          <span>
+            {QUOTE.google.count} {QUOTE.google.summary}
+          </span>
+        )}
+        {QUOTE.google.url && (
+          <a class="arrow-link" href={QUOTE.google.url} target="_blank" rel="noopener">
+            {QUOTE.google.all} <i aria-hidden="true" />
+          </a>
+        )}
+      </p>
+    )}
     <div class="quote__col" id="geser-testimoni" role="region" aria-label={QUOTE.label}>
       {QUOTE.items.map((it) => (
         <figure class="quote__card">
           <span class="quote__chip" aria-hidden="true">
             <img src={mark} alt="" width="20" height="20" loading="lazy" />
           </span>
+          {it.rating && (
+            <span
+              class="stars quote__stars"
+              role="img"
+              aria-label={`${it.rating} ${QUOTE.google?.outOf ?? ''}`}
+              style={`--r:${it.rating}`}
+            >
+              ★★★★★
+            </span>
+          )}
           <blockquote lang={it.textLang}>{it.text}</blockquote>
           <figcaption>
             {it.photo ? (
@@ -33,7 +66,14 @@ const mark = `${import.meta.env.BASE_URL}favicon.png`;
               </span>
             )}
             <span class="quote__who">
-              <b>{it.name}</b>
+              {it.href ? (
+                <a href={it.href} target="_blank" rel="noopener nofollow">
+                  <b>{it.name}</b>
+                </a>
+              ) : (
+                <b>{it.name}</b>
+              )}
+              {it.when && <span class="quote__when">{it.when}</span>}
               {it.note && <span class="quote__note">{it.note}</span>}
             </span>
           </figcaption>

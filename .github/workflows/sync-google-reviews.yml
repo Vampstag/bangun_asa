@@ -1,0 +1,62 @@
+# Otomatis: tiap hari mengambil ulasan terbaru dari Google Maps (Places API). Kalau ada yang berubah, data dan foto profil
+# disimpan ke repo lalu situs di-deploy ulang. Kalau tidak ada yang berubah, tidak ada commit dan tidak ada deploy.
+# Butuh: secret GOOGLE_MAPS_API_KEY dan "ID tempat Google" di admin. Tanpa keduanya workflow ini selesai tanpa mengubah apa pun.
+# Penjelasan: docs/SETUP-CMS-DAN-DEPLOY.md bagian 7. Jadwal hanya berjalan dari cabang main.
+
+name: Sinkron ulasan Google
+
+on:
+  schedule:
+    - cron: '41 3 * * *' # setiap hari (waktu UTC)
+  workflow_dispatch: # tombol "Run workflow" manual di tab Actions
+
+concurrency:
+  group: sync-google-reviews
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit hasil sinkronisasi
+  actions: write # memicu workflow deploy
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Ambil ulasan terbaru
+        run: node tools/sync-google-reviews.cjs
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+          GOOGLE_MIN_RATING: ${{ vars.GOOGLE_MIN_RATING || '4' }}
+
+      - name: Commit bila ada perubahan
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/content/google-reviews.json src/assets/google
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Tidak ada ulasan baru."
+          else
+            git commit -m "Konten: ulasan Google terbaru"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Commit oleh GITHUB_TOKEN tidak memicu workflow lain secara otomatis (kecuali workflow_dispatch), jadi deploy dipicu manual di sini.
+      - name: Deploy situs
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -122,6 +122,30 @@ Langkah menayangkan: tim Bangun Asa mengikuti bagian kalibrasi di DASAR-KALKULAT
 **Tarif sudah dikonfirmasi tim**. Setelah deploy, kalkulator otomatis muncul di menu dan beranda, dan penjelasan "harga dasar" di
 halaman berganti menjadi tarif yang ditetapkan tim. Teks spesifikasi tiap finishing ada di `src/i18n` (`calculator.basis.spec`).
 
+## 8. Ulasan Google di beranda (otomatis)
+
+Slider "Kata mereka" mengambil ulasan **langsung dari Google Maps**: peringkat rata-rata, jumlah ulasan, serta nama, foto profil, isi, bintang, dan bulan terbit tiap ulasan.
+Setiap hari workflow `.github/workflows/sync-google-reviews.yml` memeriksa Google; bila ada yang berubah, datanya disimpan ke repo dan situs di-deploy ulang. Bila tidak ada
+yang berubah, tidak ada commit dan tidak ada deploy. **Selama belum tersambung, beranda memakai menu Testimoni (manual) sebagai cadangan.**
+
+**Yang bisa dan tidak bisa diambil.** API resmi Google (Places API, New) memberi paling banyak **5 ulasan** per pemanggilan dan hanya **foto profil pengulas**. Foto yang
+diunggah pengulas pada ulasannya **tidak tersedia** lewat API resmi. Layanan pihak ketiga berbayar (mis. SerpApi, Outscraper) bisa mengambilnya, tetapi di luar ketentuan
+Google dan tidak dipakai di sini. Ulasan di bawah 4 bintang tidak ditampilkan (ubah dengan variabel `GOOGLE_MIN_RATING`; peringkat rata-rata yang tampil tetap dari seluruh ulasan).
+Foto profil disalin ke repo (`src/assets/google/`), jadi pengunjung tidak menghubungi Google saat membuka situs.
+
+### Memasang (sekali, oleh developer)
+
+1. **Google Cloud**: buat proyek, aktifkan penagihan (kuota gratis bulanan biasanya cukup; satu pemanggilan sehari sangat kecil), lalu aktifkan **Places API (New)**.
+2. **Kunci API**: Credentials, Create API key. Batasi kunci: *API restrictions* hanya Places API (New). Simpan sebagai secret repo **`GOOGLE_MAPS_API_KEY`**
+   (GitHub: Settings, Secrets and variables, Actions).
+3. **ID tempat**: jalankan `GOOGLE_MAPS_API_KEY=... node tools/sync-google-reviews.cjs --find` (mencari "Bangun Asa Konstruksi" di sekitar titik peta), salin ID yang diawali `ChIJ`,
+   lalu isi di admin: **Kontak dan sosial, Ulasan Google, ID tempat Google**. Atau isi variabel repo `GOOGLE_PLACE_ID`.
+4. Uji: tab **Actions, Sinkron ulasan Google, Run workflow**. Cek `src/data/content/google-reviews.json` terisi, lalu situs ter-deploy.
+5. Manual di komputer sendiri: `npm run sync:reviews` (opsi `--dry` untuk melihat hasil tanpa menulis file).
+
+Jadwal GitHub hanya berjalan dari cabang `main`. Ketentuan Google meminta data ulasan tidak disimpan tanpa dimutakhirkan; pemeriksaan harian memenuhinya.
+Kunci API yang bocor bisa dipakai orang lain dan ditagihkan ke akun Anda: jangan simpan di repo, dan cabut kunci bila ada kecurigaan.
+
 ## Keamanan
 
 - Jangan menaruh kredensial (FTP, cPanel, token GitHub, password) di repo atau di chat. Hanya di GitHub Secrets (FTP) dan berkas konfigurasi admin di luar `public_html` (token GitHub, hash password).

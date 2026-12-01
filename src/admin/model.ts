@@ -578,7 +578,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'testimonials.json',
     preview: '/#testimoni',
-    desc: 'Tampil sebagai slider, maksimal 8. Yang memiliki foto (dokumentasi nyata) otomatis didahulukan; sisanya mengikuti urutan di sini. Hanya masukkan testimoni asli yang pengirimnya mengizinkan namanya tampil.',
+    desc: 'Cadangan: tampil di beranda hanya selama ulasan Google belum tersambung (menu Kontak dan sosial, "Ulasan Google"). Slider maksimal 8; yang memiliki foto otomatis didahulukan. Hanya masukkan testimoni asli yang pengirimnya mengizinkan namanya tampil.',
     groups: [
       {
         title: 'Daftar testimoni',
@@ -662,6 +662,20 @@ export const SECTIONS: Section[] = [
             k: 'map_url',
             label: 'Tautan profil Google Maps',
             hint: 'Tombol "Buka di Google Maps" memakai tautan ini. Contoh: https://maps.app.goo.gl/...',
+          },
+        ],
+      },
+      {
+        title: 'Ulasan Google',
+        desc: 'Ulasan di beranda diambil otomatis dari Google Maps setiap hari (peringkat, jumlah ulasan, dan foto profil pengulas). Selama belum tersambung, beranda memakai menu Testimoni.',
+        fields: [
+          {
+            t: 'text',
+            k: 'google_place_id',
+            label: 'ID tempat Google',
+            hint: 'Diawali ChIJ. Developer mengisinya setelah kunci API dipasang (lihat docs/SETUP-CMS-DAN-DEPLOY.md, bagian ulasan Google). Kosongkan untuk mematikan.',
+            pattern: '^(ChIJ[A-Za-z0-9_-]{8,})?$',
+            patternMsg: 'ID tempat diawali ChIJ, tanpa spasi.',
           },
         ],
       },

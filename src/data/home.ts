@@ -9,6 +9,7 @@
  */
 import { t } from '../i18n';
 import { TESTIMONIALS, FEATURED_MAX } from './testimonials';
+import { GOOGLE } from './google-reviews';
 import { resolveImage } from './media';
 import projectsData from './content/projects.json';
 import proyek1 from '../assets/real/proyek-1.webp';
@@ -143,21 +144,43 @@ export function getHome(lang?: string) {
   /** Nama dan jabatan dibaca dari foto tim di situs lama. */
   const TEAM = { ...h.team, image: tim };
 
-  /** Teks testimoni dari src/data/testimonials.ts, digabung dengan label UI dari kamus bahasa. */
+  /**
+   * Ulasan Google yang disinkronkan otomatis (src/data/google-reviews.ts) bila sudah ada; kalau belum, testimoni manual
+   * dari src/data/testimonials.ts. Digabung dengan label UI dari kamus bahasa.
+   */
+  const month = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', { month: 'long', year: 'numeric' });
+  const fromGoogle = GOOGLE.reviews.length > 0;
+  const pageLang = isEn ? 'en' : 'id';
   const QUOTE = {
     label: h.quote.label,
     title: h.quote.title,
     share: h.quote.share,
     shareCta: h.quote.shareCta,
     shareText: h.quote.shareText,
-    items: TESTIMONIALS.slice(0, FEATURED_MAX).map((x) => ({
-      name: x.name,
-      text: isEn ? (x.text.en ?? x.text.id) : x.text.id,
-      /** Bahasa teks bila berbeda dari halaman (versi Inggris tanpa terjemahan menampilkan teks Indonesia). */
-      textLang: isEn && !x.text.en ? 'id' : undefined,
-      note: isEn ? (x.text.en ? h.quote.translated : h.quote.original) : '',
-      photo: x.photo,
-    })),
+    /** Ringkasan peringkat Google; null bila memakai testimoni manual. */
+    google: fromGoogle ? { rating: GOOGLE.rating, count: GOOGLE.count, url: GOOGLE.url, ...h.quote.google } : null,
+    items: fromGoogle
+      ? GOOGLE.reviews.slice(0, FEATURED_MAX).map((r) => ({
+          name: r.author,
+          text: r.text,
+          textLang: r.lang.slice(0, 2) === pageLang ? undefined : r.lang,
+          note: isEn && r.lang.slice(0, 2) !== 'en' ? h.quote.original : '',
+          photo: r.photo,
+          rating: r.rating as number | undefined,
+          when: r.time ? month.format(new Date(r.time)) : '',
+          href: r.authorUrl,
+        }))
+      : TESTIMONIALS.slice(0, FEATURED_MAX).map((x) => ({
+          name: x.name,
+          text: isEn ? (x.text.en ?? x.text.id) : x.text.id,
+          /** Bahasa teks bila berbeda dari halaman (versi Inggris tanpa terjemahan menampilkan teks Indonesia). */
+          textLang: isEn && !x.text.en ? 'id' : undefined,
+          note: isEn ? (x.text.en ? h.quote.translated : h.quote.original) : '',
+          photo: x.photo,
+          rating: undefined as number | undefined,
+          when: '',
+          href: '',
+        })),
   };
 
   const FAQ = h.faq;

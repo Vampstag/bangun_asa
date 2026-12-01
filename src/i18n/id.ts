@@ -769,6 +769,11 @@ export const id = {
       share: 'Pernah memakai jasa kami?',
       shareCta: 'Kirim testimoni lewat WhatsApp',
       shareText: 'Halo Bangun Asa Konstruksi, saya ingin mengirim testimoni tentang layanan kalian.',
+      google: {
+        summary: 'ulasan di Google Maps',
+        all: 'Lihat semua ulasan di Google',
+        outOf: 'dari 5 bintang',
+      },
     },
     faq: {
       label: 'FAQ',
