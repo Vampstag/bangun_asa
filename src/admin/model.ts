@@ -667,15 +667,15 @@ export const SECTIONS: Section[] = [
       },
       {
         title: 'Ulasan Google',
-        desc: 'Ulasan di beranda diambil otomatis dari Google Maps setiap hari (peringkat, jumlah ulasan, dan foto profil pengulas). Selama belum tersambung, beranda memakai menu Testimoni.',
+        desc: 'Ulasan di beranda diambil otomatis dari Google Maps lewat Featurable (gratis): peringkat, jumlah ulasan, serta nama, foto profil, isi, dan bulan terbit tiap ulasan. Selama belum tersambung, beranda memakai menu Testimoni.',
         fields: [
           {
             t: 'text',
-            k: 'google_place_id',
-            label: 'ID tempat Google',
-            hint: 'Diawali ChIJ. Developer mengisinya setelah kunci API dipasang (lihat docs/SETUP-CMS-DAN-DEPLOY.md, bagian ulasan Google). Kosongkan untuk mematikan.',
-            pattern: '^(ChIJ[A-Za-z0-9_-]{8,})?$',
-            patternMsg: 'ID tempat diawali ChIJ, tanpa spasi.',
+            k: 'featurable_widget_id',
+            label: 'ID widget Featurable',
+            hint: 'Buat akun gratis di featurable.com, sambungkan profil Google Bisnis, lalu di widget buka Embed, API dan salin ID widget-nya. Setelah disimpan, ulasan muncul dalam beberapa menit. Kosongkan untuk mematikan.',
+            pattern: '^[A-Za-z0-9-]{0,64}$',
+            patternMsg: 'ID widget hanya huruf, angka, dan tanda hubung, tanpa spasi.',
           },
         ],
       },

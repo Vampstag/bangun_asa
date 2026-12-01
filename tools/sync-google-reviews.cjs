@@ -2,9 +2,14 @@
 /**
  * Sinkron ulasan Google Maps ke situs (slider "Kata mereka" di beranda).
  *
- * Sumbernya API resmi Google: Places API (New), "Place Details". API itu mengembalikan peringkat rata-rata, jumlah ulasan,
- * dan sampai 5 ulasan (nama, foto profil, isi, bintang, tanggal). Foto yang diunggah pengulas pada ulasannya TIDAK tersedia lewat
- * API resmi; yang ada hanya foto profil pengulas.
+ * Sumber yang dipakai (pilih satu, tanpa akun Google Cloud):
+ *   1. Featurable (disarankan, gratis): akun Featurable gratis menyambung ke profil Google Bisnis dan menyediakan alamat JSON publik
+ *      (https://api.featurable.com/v1/widgets/<ID widget>). Isi ID widget di admin (Kontak dan sosial, "Ulasan Google") atau di env
+ *      FEATURABLE_WIDGET_ID. Featurable memperbarui ulasan dari Google tiap 24 sampai 48 jam dan mengurus kepatuhan ke Google.
+ *   2. Google Places API langsung (opsional, butuh akun Google Cloud dengan penagihan): env GOOGLE_MAPS_API_KEY dan
+ *      GOOGLE_PLACE_ID (atau "google_place_id" di settings.json). Hanya 5 ulasan.
+ * Kedua sumber hanya memberi nama, foto profil, isi, bintang, dan tanggal. Foto yang diunggah pengulas pada ulasannya tidak tersedia
+ * lewat jalur resmi mana pun.
  *
  * Skrip menulis:
  *   - src/data/content/google-reviews.json   peringkat, jumlah, tautan, dan daftar ulasan
@@ -12,15 +17,14 @@
  * Situs membaca keduanya saat build. Bila tidak ada ulasan, situs memakai testimoni manual (menu Testimoni di admin).
  * Dijalankan terjadwal oleh .github/workflows/sync-google-reviews.yml, atau manual: npm run sync:reviews
  *
- * Hanya menulis bila isinya BERUBAH, jadi tanpa ulasan baru tidak ada commit dan tidak ada deploy. Bila API gagal atau kunci belum
+ * Hanya menulis bila isinya BERUBAH, jadi tanpa ulasan baru tidak ada commit dan tidak ada deploy. Bila sumber gagal atau belum
  * diatur, skrip berhenti TANPA mengubah data yang sudah ada.
  *
- * Env:  GOOGLE_MAPS_API_KEY (wajib; kunci Google Cloud dengan Places API (New) aktif)
- *       GOOGLE_PLACE_ID (opsional; bawaannya "google_place_id" di src/data/content/settings.json, bisa diisi lewat admin)
+ * Env:  FEATURABLE_WIDGET_ID · GOOGLE_MAPS_API_KEY · GOOGLE_PLACE_ID
  *       GOOGLE_MIN_RATING=4 (ulasan di bawah bintang ini tidak ditampilkan; 1 = tampilkan semua)
  *       GOOGLE_REVIEWS_MAX=8 · GOOGLE_REVIEWS_OUT_JSON / GOOGLE_REVIEWS_OUT_DIR (tujuan keluaran, untuk uji)
- * Opsi: --find (cari ID tempat berdasarkan nama dan titik peta, lalu tampilkan) · --dry (tampilkan saja) · --force (tulis walau sama)
- *       --from-file=balasan.json (uji tanpa internet: pakai balasan API yang disimpan di berkas)
+ * Opsi: --find (jalur Google Places: cari ID tempat berdasarkan nama dan titik peta) · --dry (tampilkan saja) · --force (tulis walau sama)
+ *       --from-file=balasan.json (uji tanpa internet: pakai balasan sumber yang disimpan di berkas; bentuk Featurable atau Google)
  */
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -38,6 +42,7 @@ const MAX = Number(process.env.GOOGLE_REVIEWS_MAX || 8);
 const KEY = process.env.GOOGLE_MAPS_API_KEY || '';
 
 const settings = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/content/settings.json'), 'utf8'));
+const WIDGET = (process.env.FEATURABLE_WIDGET_ID || settings.featurable_widget_id || '').trim();
 const PLACE_ID = (process.env.GOOGLE_PLACE_ID || settings.google_place_id || '').trim();
 
 const stop = (msg, code = 1) => {
@@ -45,20 +50,79 @@ const stop = (msg, code = 1) => {
   process.exit(code);
 };
 
-async function api(url, init = {}) {
+const hash = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 12);
+
+/** Perkiraan bahasa teks (id atau en) untuk atribut lang; ulasan Bangun Asa hampir semuanya berbahasa Indonesia. */
+function guessLang(text) {
+  const t = ` ${text.toLowerCase()} `;
+  const count = (words) => words.filter((w) => t.includes(` ${w} `)).length;
+  const id = count([
+    'yang',
+    'dan',
+    'untuk',
+    'sangat',
+    'bagus',
+    'tidak',
+    'dengan',
+    'saya',
+    'kami',
+    'pengerjaan',
+    'rumah',
+    'hasilnya',
+  ]);
+  const en = count(['the', 'and', 'was', 'very', 'great', 'good', 'with', 'our', 'they', 'house', 'work']);
+  return en > id ? 'en' : 'id';
+}
+
+/* ---------- sumber 1: Featurable ---------- */
+async function fromFeaturable(id) {
+  const res = await fetch(`https://api.featurable.com/v1/widgets/${encodeURIComponent(id)}`, { redirect: 'follow' });
+  if (!res.ok) stop(`Featurable menjawab ${res.status}. Periksa ID widget.`);
+  return normalizeFeaturable(await res.json());
+}
+
+function normalizeFeaturable(j) {
+  if (j.success === false) stop('Featurable: widget tidak ditemukan atau belum dipublikasikan.');
+  const hidden = new Set((j.hiddenReviews || []).map((x) => (typeof x === 'object' ? x.reviewId : x)));
+  const pinned = new Set((j.pinnedReviews || []).map((x) => (typeof x === 'object' ? x.reviewId : x)));
+  return {
+    name: 'Bangun Asa Konstruksi',
+    rating: j.averageRating ?? null,
+    count: j.totalReviewCount ?? null,
+    url: j.profileUrl || '',
+    reviews: (j.reviews || [])
+      .filter((r) => !hidden.has(r.reviewId))
+      .map((r) => {
+        const text = (r.comment || '').trim();
+        return {
+          key: hash(r.reviewId),
+          author: r.reviewer?.isAnonymous ? '' : (r.reviewer?.displayName || '').trim(),
+          authorUrl: '',
+          photoUri: r.reviewer?.profilePhotoUrl || '',
+          rating: Number(r.starRating) || 0,
+          text,
+          lang: guessLang(text),
+          time: r.createTime || r.updateTime || '',
+          pinned: pinned.has(r.reviewId),
+        };
+      }),
+  };
+}
+
+/* ---------- sumber 2: Google Places API (New) ---------- */
+async function googleApi(url, init = {}) {
   const res = await fetch(url, { ...init, headers: { 'X-Goog-Api-Key': KEY, ...(init.headers || {}) } });
   const body = await res.text();
   if (!res.ok) stop(`Google menjawab ${res.status}: ${body.slice(0, 300)}`);
   return JSON.parse(body);
 }
 
-/** Bantuan awal: cari tempat berdasarkan nama dan titik peta supaya ID-nya bisa disalin ke admin. */
 async function find() {
   if (!KEY) stop('GOOGLE_MAPS_API_KEY belum diatur.');
   const [lat, lng] = String(settings.map_coords || '-6.8835457,112.0428209')
     .split(',')
     .map(Number);
-  const res = await api('https://places.googleapis.com/v1/places:searchText', {
+  const res = await googleApi('https://places.googleapis.com/v1/places:searchText', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -75,14 +139,43 @@ async function find() {
       `${p.id}  ${p.displayName?.text}  |  ${p.formattedAddress}  |  ${p.rating ?? '-'} (${p.userRatingCount ?? 0})`,
     );
   }
-  if (!res.places?.length)
-    console.log(
-      'Tidak ada hasil. Cari manual: https://developers.google.com/maps/documentation/places/web-service/place-id',
-    );
+  if (!res.places?.length) console.log('Tidak ada hasil.');
 }
 
-const id = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
+function normalizePlaces(place) {
+  return {
+    name: place.displayName?.text || 'Bangun Asa Konstruksi',
+    rating: place.rating ?? null,
+    count: place.userRatingCount ?? null,
+    url: place.googleMapsUri || '',
+    reviews: (place.reviews || []).map((r) => {
+      const text = (r.originalText?.text || r.text?.text || '').trim();
+      return {
+        key: hash(r.name || `${r.authorAttribution?.displayName}|${r.publishTime}`),
+        author: (r.authorAttribution?.displayName || '').trim(),
+        authorUrl: r.authorAttribution?.uri || '',
+        photoUri: r.authorAttribution?.photoUri || '',
+        rating: Number(r.rating) || 0,
+        text,
+        lang: r.originalText?.languageCode || r.text?.languageCode || guessLang(text),
+        time: r.publishTime || '',
+        pinned: false,
+      };
+    }),
+  };
+}
 
+async function fromPlaces() {
+  const place = await googleApi(
+    `https://places.googleapis.com/v1/places/${encodeURIComponent(PLACE_ID)}?languageCode=id`,
+    {
+      headers: { 'X-Goog-FieldMask': 'displayName,rating,userRatingCount,googleMapsUri,reviews' },
+    },
+  );
+  return normalizePlaces(place);
+}
+
+/* ---------- foto profil ---------- */
 async function loadPhoto(uri, file) {
   if (!uri) return '';
   const target = path.join(OUT_DIR, `${file}.webp`);
@@ -109,46 +202,54 @@ async function loadPhoto(uri, file) {
 
 async function main() {
   if (FIND) return find();
-  let place;
-  if (FROM_FILE) place = JSON.parse(fs.readFileSync(FROM_FILE, 'utf8'));
-  else {
-    if (!KEY) stop('GOOGLE_MAPS_API_KEY belum diatur; sinkronisasi dilewati (situs tetap memakai data yang ada).', 0);
-    if (!PLACE_ID)
-      stop(
-        'ID tempat belum diisi. Isi "ID tempat Google" di admin (Kontak dan sosial), atau jalankan: node tools/sync-google-reviews.cjs --find',
-        0,
-      );
-    place = await api(`https://places.googleapis.com/v1/places/${encodeURIComponent(PLACE_ID)}?languageCode=id`, {
-      headers: { 'X-Goog-FieldMask': 'displayName,rating,userRatingCount,googleMapsUri,reviews' },
-    });
-  }
+  let src;
+  if (FROM_FILE) {
+    const raw = JSON.parse(fs.readFileSync(FROM_FILE, 'utf8'));
+    src = raw.reviews?.[0]?.reviewer ? normalizeFeaturable(raw) : normalizePlaces(raw);
+  } else if (WIDGET) src = await fromFeaturable(WIDGET);
+  else if (KEY && PLACE_ID) src = await fromPlaces();
+  else
+    stop(
+      'Sumber ulasan belum diatur: isi "ID widget Featurable" di admin (Kontak dan sosial, Ulasan Google). Sinkronisasi dilewati.',
+      0,
+    );
 
   const reviews = [];
-  for (const r of place.reviews || []) {
-    const rating = Number(r.rating) || 0;
-    const text = (r.originalText?.text || r.text?.text || '').trim();
-    if (rating < MIN || !text) continue;
-    const key = id(r.name || `${r.authorAttribution?.displayName}|${r.publishTime}`);
+  for (const r of src.reviews) {
+    if (r.rating < MIN || !r.text) continue;
     reviews.push({
-      id: key,
-      author: (r.authorAttribution?.displayName || 'Pengguna Google').trim(),
-      authorUrl: r.authorAttribution?.uri || '',
-      photo: await loadPhoto(r.authorAttribution?.photoUri, key),
-      rating,
-      text,
-      lang: r.originalText?.languageCode || r.text?.languageCode || 'id',
-      time: r.publishTime || '',
+      id: r.key,
+      author: r.author || 'Pengguna Google',
+      authorUrl: r.authorUrl,
+      photo: await loadPhoto(r.photoUri, r.key),
+      rating: r.rating,
+      text: r.text,
+      lang: r.lang,
+      time: r.time,
+      pinned: r.pinned,
     });
   }
-  reviews.sort((a, b) => b.time.localeCompare(a.time));
+  // yang disematkan di Featurable dulu, lalu yang terbaru
+  reviews.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.time.localeCompare(a.time));
 
   const next = {
     updated: '',
-    place: place.displayName?.text || 'Bangun Asa Konstruksi',
-    rating: place.rating ?? null,
-    count: place.userRatingCount ?? null,
-    url: place.googleMapsUri || '',
-    reviews: reviews.slice(0, MAX),
+    place: src.name,
+    rating: src.rating,
+    count: src.count,
+    url: src.url,
+    reviews: reviews
+      .slice(0, MAX)
+      .map((r) => ({
+        id: r.id,
+        author: r.author,
+        authorUrl: r.authorUrl,
+        photo: r.photo,
+        rating: r.rating,
+        text: r.text,
+        lang: r.lang,
+        time: r.time,
+      })),
   };
 
   let prev = null;

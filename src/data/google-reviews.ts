@@ -1,5 +1,5 @@
 /**
- * Ulasan Google Maps yang disinkronkan otomatis (tools/sync-google-reviews.cjs, workflow sync-google-reviews.yml).
+ * Ulasan Google Maps yang disinkronkan otomatis lewat Featurable (tools/sync-google-reviews.cjs, workflow sync-google-reviews.yml).
  * Isinya ada di src/data/content/google-reviews.json dan jangan diedit manual: akan ditimpa sinkronisasi berikutnya.
  * Kosong (belum tersambung) = beranda memakai testimoni manual dari src/data/testimonials.ts.
  */
