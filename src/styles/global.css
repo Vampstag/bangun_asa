@@ -1685,7 +1685,7 @@ html[data-perf="lite"] .hdr.on-dark::before { background: rgba(20, 17, 17, .96);
 .ov__text strong { font-weight: 600; color: var(--red); }
 .ov__more { margin-top: clamp(24px, 3vw, 36px); }
 
-/* ---------- beranda: enam alasan memilih Bangun Asa (sticky scroll: alasan digulir, ikon 3D menempel di pinggir) ---------- */
+/* ---------- beranda: enam alasan memilih Bangun Asa (sticky scroll: alasan digulir, ikon besar menempel di pinggir) ---------- */
 .why { padding-block: var(--pad) clamp(56px, 7vw, 100px); }
 .why__top { display: grid; gap: var(--space-title); margin-bottom: clamp(16px, 3vw, 40px); }
 .why__top .head { margin-bottom: 0; }
@@ -1709,11 +1709,17 @@ html[data-perf="lite"] .hdr.on-dark::before { background: rgba(20, 17, 17, .96);
 .why__roll { display: flex; flex-direction: column; transform: translateY(calc(var(--i) * -1em)); transition: transform .75s var(--ease); }
 .why__roll b { display: block; height: 1em; font-weight: 500; }
 .why__tot { font-size: .24em; letter-spacing: 0; color: var(--mute); }
-/* cadangan datar (tanpa WebGL, HP lemah, kurangi animasi): satu ikon besar yang ikut berganti */
-.b3d--why .b3d__flatset { display: grid; place-items: center; }
-.why__flat { display: none; width: 34%; color: var(--red); }
-.why__flat.is-on { display: block; }
-.why__flat svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+/* ikon besar datar yang bergantian di tengah panggung: yang aktif membesar dari kecil dan sedikit berputar, yang lepas naik dan memudar;
+   --p (gulir) menggesernya pelan ke atas-bawah supaya terasa ikut tergulir */
+.why__stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.why__flat { position: absolute; width: min(52%, 360px); aspect-ratio: 1; display: grid; place-items: center; color: var(--red); opacity: 0; pointer-events: none;
+  transform: translateY(calc(var(--p, 0) * 26px + 34px)) scale(.8) rotate(-7deg); transition: opacity .55s var(--ease), transform .9s var(--ease); }
+.why__flat.is-on { opacity: 1; transform: translateY(calc(var(--p, 0) * 26px)) scale(1) rotate(0); animation: why-float 6s ease-in-out infinite .9s; }
+.why__flat svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes why-float { 50% { translate: 0 -10px; } }
+html:not(.js) .why__flat:not(.is-on) { display: none; }
+@media (prefers-reduced-motion: reduce) { .why__flat, .why__flat.is-on { transition: opacity .3s; animation: none; } }
+html[data-perf="lite"] .why__flat.is-on { animation: none; }
 .why .stats { margin-top: clamp(40px, 6vw, 72px); }
 .why__more { margin-top: clamp(28px, 4vw, 40px); }
 @media (max-width: 900px) {

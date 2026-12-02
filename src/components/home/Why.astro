@@ -1,8 +1,8 @@
 ---
 /**
- * "Mengapa memilih Bangun Asa": enam alasan dari brief klien dengan sticky scroll. Alasan digulir di satu sisi; ikon 3D menempel
- * di pinggir (tanpa kotak) dan berganti mengikuti alasan yang sedang melewati tengah layar. Satu panggung, satu konteks WebGL
- * (src/scripts/badge/why.ts); HP lemah dan "kurangi animasi" mendapat ikon datar. Judul alasan dari `intro.why.items`, ringkasannya
+ * "Mengapa memilih Bangun Asa": enam alasan dari brief klien dengan sticky scroll. Alasan digulir di satu sisi; ikon besar
+ * menempel di pinggir (tanpa kotak, tanpa 3D) dan berganti mengikuti alasan yang sedang melewati tengah layar. Murni CSS dan SVG,
+ * jadi ringan di HP lemah; "kurangi animasi" mematikan geraknya. Judul alasan dari `intro.why.items`, ringkasannya
  * dari `whyHome.short`; penjelasan lengkap ada di halaman Tentang.
  */
 import { getHome } from '../../data/home';
@@ -10,7 +10,6 @@ import { href, langOf } from '../../data/site';
 import { t } from '../../i18n';
 import Icon from '../pages/Icon.astro';
 import SectionHead from '../SectionHead.astro';
-import Badge3D from './Badge3D.astro';
 import type { IconName } from '../../data/icons';
 
 const lang = langOf(Astro.url.pathname);
@@ -43,7 +42,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         ))}
       </ol>
 
-      <!-- Ikon 3D menempel di pinggir selagi alasan di sebelahnya digulir; tanpa kotak, langsung di atas latar halaman. -->
+      <!-- Ikon besar menempel di pinggir selagi alasan di sebelahnya digulir; tanpa kotak, langsung di atas latar halaman. -->
       <div class="why__visual">
         <div class="why__count" aria-hidden="true">
           <span class="why__cur">
@@ -55,13 +54,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </span>
           <span class="why__tot">/ {pad(INTRO.why.items.length)}</span>
         </div>
-        <Badge3D kind="why" class="why__3d">
+        <div class="why__stage" aria-hidden="true" data-stage>
           {icons.map((name, i) => (
             <span class:list={['why__flat', { 'is-on': i === 0 }]} data-i={i}>
               <Icon name={name} />
             </span>
           ))}
-        </Badge3D>
+        </div>
       </div>
     </div>
 
@@ -92,9 +91,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (!root) return;
     const items = [...root.querySelectorAll<HTMLElement>('[data-why-item]')];
     const flats = [...root.querySelectorAll<HTMLElement>('.why__flat')];
-    const stage = root.querySelector<HTMLElement>('[data-badge="why"]');
+    const stage = root.querySelector<HTMLElement>('[data-stage]');
 
-    // sticky scroll: alasan yang sedang melewati garis tengah layar jadi yang aktif, dan ikon 3D di pinggir ikut berganti
+    // sticky scroll: alasan yang sedang melewati garis tengah layar jadi yang aktif, dan ikon di pinggir ikut berganti
     let current = 0;
     const set = (i: number) => {
       if (i === current) return;
@@ -103,7 +102,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       requestAnimationFrame(() => follow());
       items.forEach((el, k) => el.classList.toggle('is-active', k === i));
       flats.forEach((el, k) => el.classList.toggle('is-on', k === i));
-      if (stage) stage.dataset.active = String(i);
     };
     const io = new IntersectionObserver(
       (entries) => {
@@ -113,14 +111,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     );
     items.forEach((el) => io.observe(el));
 
-    // gerak mengikuti gulir: seberapa jauh alasan aktif dari tengah layar (-1 di bawah, 1 di atas) menggerakkan ikon 3D
+    // gerak mengikuti gulir: seberapa jauh alasan aktif dari tengah layar (-1 di bawah, 1 di atas) menggeser ikon sedikit
     const ac = new AbortController();
     let raf = 0;
     function follow() {
       raf = 0;
       const r = items[current].getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / (r.height * 0.6)));
-      if (stage) stage.dataset.p = p.toFixed(3);
+      stage?.style.setProperty('--p', p.toFixed(3));
     }
     addEventListener('scroll', () => (raf ||= requestAnimationFrame(follow)), { passive: true, signal: ac.signal });
     follow();

@@ -177,8 +177,8 @@ export const SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Enam alasan memilih (ikon 3D bergantian)',
-        desc: 'Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda. Urutan dan ikon 3D-nya tetap.',
+        title: 'Enam alasan memilih (ikon bergantian)',
+        desc: 'Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda. Urutan dan ikonnya tetap.',
         fields: [
           title('home.whyHome.title', 'Judul'),
           area('home.whyHome.lead', 'Kalimat pengantar'),
