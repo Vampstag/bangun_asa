@@ -767,11 +767,10 @@ export const id = {
       share: 'Pernah memakai jasa kami?',
       shareCta: 'Kirim testimoni lewat WhatsApp',
       shareText: 'Halo Bangun Asa Konstruksi, saya ingin mengirim testimoni tentang layanan kalian.',
-      gallery: {
-        label: 'Dokumentasi bersama klien',
-        hint: 'Klik foto untuk memperbesar.',
-        sample: 'Contoh tampilan untuk pratinjau. Diganti foto dokumentasi asli saat diunggah.',
+      doc: {
         alt: 'Dokumentasi proyek Bangun Asa Konstruksi bersama klien',
+        zoom: 'Perbesar foto',
+        sample: 'Foto contoh',
       },
     },
     faq: {

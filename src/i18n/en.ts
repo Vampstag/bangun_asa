@@ -774,11 +774,10 @@ export const en: Dict = {
       share: 'Used our services?',
       shareCta: 'Send a testimonial on WhatsApp',
       shareText: 'Hello Bangun Asa Konstruksi, I would like to send a testimonial about your service.',
-      gallery: {
-        label: 'Photos with our clients',
-        hint: 'Click a photo to enlarge it.',
-        sample: 'Sample layout for the preview. Replaced by real documentation photos once uploaded.',
+      doc: {
         alt: 'Bangun Asa Konstruksi project documentation with the client',
+        zoom: 'Enlarge photo',
+        sample: 'Sample photo',
       },
     },
     faq: {

@@ -8,7 +8,7 @@
  * Sumber isi: situs lama bangunasa.com. Hal yang belum ada datanya ditandai "PLACEHOLDER".
  */
 import { t } from '../i18n';
-import { TESTIMONIALS, FEATURED_MAX, TESTIMONIAL_PHOTOS, GALLERY_MAX, GALLERY_IS_SAMPLE } from './testimonials';
+import { TESTIMONIALS, FEATURED_MAX } from './testimonials';
 import { resolveImage } from './media';
 import projectsData from './content/projects.json';
 import proyek1 from '../assets/real/proyek-1.webp';
@@ -150,14 +150,7 @@ export function getHome(lang?: string) {
     share: h.quote.share,
     shareCta: h.quote.shareCta,
     shareText: h.quote.shareText,
-    gallery: h.quote.gallery,
-    /** true = foto contoh untuk pratinjau (bukan foto asli); halaman memberi penanda. */
-    gallerySample: GALLERY_IS_SAMPLE,
-    /** Foto dokumentasi bersama klien (diunggah manual di admin). */
-    photos: TESTIMONIAL_PHOTOS.slice(0, GALLERY_MAX).map((p) => ({
-      image: p.image,
-      alt: (isEn ? p.caption.en : undefined) || p.caption.id || h.quote.gallery.alt,
-    })),
+    doc: h.quote.doc,
     items: TESTIMONIALS.slice(0, FEATURED_MAX).map((x) => ({
       name: x.name,
       text: isEn ? (x.text.en ?? x.text.id) : x.text.id,
@@ -165,6 +158,14 @@ export function getHome(lang?: string) {
       textLang: isEn && !x.text.en ? 'id' : undefined,
       note: isEn ? (x.text.en ? h.quote.translated : h.quote.original) : '',
       photo: x.photo,
+      /** Foto dokumentasi di bawah isi testimoni. */
+      doc: x.doc
+        ? {
+            image: x.doc.image,
+            sample: !!x.doc.sample,
+            alt: (isEn ? x.doc.caption.en : undefined) || x.doc.caption.id || h.quote.doc.alt,
+          }
+        : undefined,
     })),
   };
 

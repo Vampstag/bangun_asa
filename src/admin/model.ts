@@ -282,14 +282,12 @@ export const SECTIONS: Section[] = [
       },
       {
         title: 'Testimoni (judul)',
-        desc: 'Isi testimoni dan foto dokumentasinya diatur di menu Testimoni.',
+        desc: 'Isi testimoni dan foto dokumentasinya di bawahnya diatur di menu Testimoni.',
         fields: [
           text('home.quote.label', 'Label'),
           title('home.quote.title', 'Judul'),
           text('home.quote.share', 'Ajakan mengirim testimoni'),
           text('home.quote.shareCta', 'Tombol'),
-          text('home.quote.gallery.label', 'Judul foto dokumentasi'),
-          text('home.quote.gallery.hint', 'Petunjuk foto'),
         ],
       },
       {
@@ -580,7 +578,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'testimonials.json',
     preview: '/#testimoni',
-    desc: 'Slider testimoni (maksimal 8; yang memiliki foto didahulukan) dan galeri foto dokumentasi di bawahnya. Hanya masukkan testimoni dan foto asli yang pengirimnya mengizinkan namanya atau wajahnya tampil.',
+    desc: 'Slider testimoni, maksimal 8. Foto dokumentasi (serah terima, hasil akhir) tampil tepat di bawah isi testimoni dan bisa diperbesar; testimoni yang berdokumentasi otomatis didahulukan. Hanya masukkan testimoni dan foto asli yang pengirimnya mengizinkan.',
     groups: [
       {
         title: 'Daftar testimoni',
@@ -592,30 +590,25 @@ export const SECTIONS: Section[] = [
             {
               t: 'image',
               k: 'photo',
-              label: 'Foto',
+              label: 'Foto profil',
               hint: 'Boleh dikosongkan (memakai huruf awal nama). Pasang hanya jika orangnya mengizinkan.',
             },
-          ]),
-        ],
-      },
-      {
-        title: 'Foto dokumentasi bersama klien',
-        desc: 'Tampil sebagai galeri di bawah slider testimoni; pengunjung bisa mengklik foto untuk memperbesar. Maksimal 12 foto, urutannya seperti di sini.',
-        fields: [
-          list('photos', 'Foto', 'foto', '{caption_id}', [
             {
               t: 'image',
-              k: 'image',
-              label: 'Foto',
-              hint: 'Foto serah terima, kunjungan lapangan, atau hasil akhir bersama klien. Pasang hanya jika orang di dalamnya mengizinkan. Maksimal sekitar 5 MB.',
-              req: true,
+              k: 'doc_photo',
+              label: 'Foto dokumentasi (di bawah testimoni)',
+              hint: 'Foto serah terima, hasil akhir, atau kunjungan lapangan bersama klien ini. Bikin testimoni terasa nyata dan bisa diperbesar pengunjung. Hanya foto asli, dan pasang jika orang di dalamnya mengizinkan.',
             },
             text(
-              'caption_id',
-              'Keterangan (Indonesia)',
+              'doc_caption_id',
+              'Keterangan foto (Indonesia)',
               'Contoh: Serah terima rumah Bu Lintang. Dibaca pembaca layar dan Google.',
             ),
-            text('caption_en', 'Keterangan (Inggris)', 'Boleh dikosongkan; situs akan memakai keterangan Indonesia.'),
+            text(
+              'doc_caption_en',
+              'Keterangan foto (Inggris)',
+              'Boleh dikosongkan; situs memakai keterangan Indonesia.',
+            ),
           ]),
         ],
       },

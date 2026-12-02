@@ -10,28 +10,53 @@ const lang = langOf(Astro.url.pathname);
 const { QUOTE } = getHome(lang);
 const mark = `${import.meta.env.BASE_URL}favicon.png`;
 // Versi ukuran penuh yang sudah dioptimasi untuk lightbox (zoom butuh resolusi asli).
-const photos = await Promise.all(
-  QUOTE.photos.map(async (p) => ({
-    ...p,
-    full: (await getImage({ src: p.image, width: Math.min(p.image.width, 2000) })).src,
+const items = await Promise.all(
+  QUOTE.items.map(async (it) => ({
+    ...it,
+    docFull: it.doc ? (await getImage({ src: it.doc.image, width: Math.min(it.doc.image.width, 2000) })).src : '',
   })),
 );
+const hasDocs = items.some((it) => it.doc);
 ---
 
 <!--
-  Slider horizontal: geser, atau pakai tombol panah. Testimoni yang memiliki foto (dokumentasi nyata) didahulukan
-  (src/data/testimonials.ts). Isi: src/data/content/testimonials.json
+  Slider horizontal: geser, atau pakai tombol panah. Foto dokumentasi (serah terima, hasil akhir) ada tepat di bawah isi testimoni
+  dan bisa diperbesar; yang berdokumentasi didahulukan (src/data/testimonials.ts). Isi: src/data/content/testimonials.json
 -->
 <section class="quote" id="testimoni" data-quote>
   <div class="wrap">
     <SectionHead label={QUOTE.label} title={QUOTE.title} />
     <div class="quote__col" id="geser-testimoni" role="region" aria-label={QUOTE.label}>
-      {QUOTE.items.map((it) => (
+      {items.map((it) => (
         <figure class="quote__card">
           <span class="quote__chip" aria-hidden="true">
             <img src={mark} alt="" width="20" height="20" loading="lazy" />
           </span>
           <blockquote lang={it.textLang}>{it.text}</blockquote>
+          {it.doc && (
+            <a
+              class="quote__doc"
+              href={it.docFull}
+              data-lightbox
+              data-lb-alt={it.doc.alt}
+              aria-label={`${QUOTE.doc.zoom}: ${it.name}`}
+            >
+              <Image
+                src={it.doc.image}
+                alt={it.doc.alt}
+                widths={[320, 480, 720]}
+                sizes="(min-width: 901px) 30vw, 80vw"
+                loading="lazy"
+              />
+              {it.doc.sample && <span class="quote__doc-sample">{QUOTE.doc.sample}</span>}
+              <span class="quote__doc-zoom" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6" />
+                  <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
+                </svg>
+              </span>
+            </a>
+          )}
           <figcaption>
             {it.photo ? (
               <Image class="quote__av quote__av--photo" src={it.photo} alt="" width={96} height={96} loading="lazy" />
@@ -49,36 +74,6 @@ const photos = await Promise.all(
       ))}
     </div>
     <SwipeNav target="geser-testimoni" total={QUOTE.items.length} />
-    {photos.length > 0 && (
-      <div class="qgal" data-reveal>
-        <p class="qgal__t">
-          <b>{QUOTE.gallery.label}</b>
-          <span>{QUOTE.gallery.hint}</span>
-          {QUOTE.gallerySample && <span class="qgal__sample">{QUOTE.gallery.sample}</span>}
-        </p>
-        <ul class="qgal__list">
-          {photos.map((p) => (
-            <li>
-              <a href={p.full} data-lightbox data-lb-alt={p.alt}>
-                <Image
-                  src={p.image}
-                  alt={p.alt}
-                  widths={[320, 480, 720]}
-                  sizes="(min-width: 901px) 22vw, 46vw"
-                  loading="lazy"
-                />
-                <span class="qgal__zoom" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="6" />
-                    <path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5" />
-                  </svg>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
     <div class="quote__share">
       <p>{QUOTE.share}</p>
       <a class="arrow-link" href={whatsappUrl(lang, QUOTE.shareText)} target="_blank" rel="noopener">
@@ -86,5 +81,5 @@ const photos = await Promise.all(
       </a>
     </div>
   </div>
-  {photos.length > 0 && <Lightbox />}
+  {hasDocs && <Lightbox />}
 </section>
