@@ -14,6 +14,7 @@ import Cta from './Cta.astro';
 import QuoteForm from './QuoteForm.astro';
 import Hero from './home/Hero.astro';
 import LegalStrip from './home/LegalStrip.astro';
+import Overview from './home/Overview.astro';
 import Why from './home/Why.astro';
 import Audience from './home/Audience.astro';
 import Work from './home/Work.astro';
@@ -32,11 +33,12 @@ import Social from './home/Social.astro';
     <!-- "Tirai": hero tetap diam (sticky), section di bawahnya naik menutupinya. -->
     <div class="curtain" data-curtain>
       <!-- Perjalanan calon klien:
-           PEMBEDA:   enam alasan memilih Bangun Asa + angka, tepat di bawah hero
+           PERKENALAN: gambaran singkat tentang Bangun Asa, lalu enam alasan memilih (ikon 3D bergantian) + angka
            PENASARAN: untuk siapa, rekam jejak proyek, layanan, kalkulator biaya
            PERCAYA:   testimoni (slider), tujuh langkah kerja (sticky, hilangkan rasa takut), FAQ, video TikTok (bukti hidup)
            LEGALITAS: dokumen perusahaan, di bagian bawah
            KONTAK:    form dan WhatsApp, lalu footer -->
+      <Overview />
       <Why />
       <Audience />
       <Work />

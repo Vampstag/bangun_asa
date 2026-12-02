@@ -1,6 +1,7 @@
 ---
 /**
- * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), kalkulator ("calc"), atau logo Bangun Asa di halaman Tentang ("logo"). Versi 3D-nya digambar Three.js (src/scripts/badge/),
+ * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), kalkulator ("calc"), logo Bangun Asa di halaman Tentang ("logo"),
+ * atau enam ikon bergantian untuk "Mengapa memilih" ("why"; cadangan datar diberikan lewat slot). Versi 3D-nya digambar Three.js (src/scripts/badge/),
  * diunduh saat ikon mendekati layar. Gambar SVG diam di bawah ini hanya cadangan: tanpa JavaScript, tanpa WebGL, atau
  * bila unduhan gagal. Hiasan saja.
  */
@@ -8,7 +9,7 @@ import { Image } from 'astro:assets';
 import logoLight from '../../assets/brand/logo-light.png';
 
 interface Props {
-  kind: 'shield' | 'key' | 'calc' | 'logo';
+  kind: 'shield' | 'key' | 'calc' | 'logo' | 'why';
   /** nama untuk pembaca layar; tanpa ini ikon dianggap hiasan */
   label?: string;
   class?: string;
@@ -28,7 +29,11 @@ const { kind, class: extra, screen, label } = Astro.props;
   aria-hidden={label ? undefined : 'true'}
 >
   {kind !== 'key' && kind !== 'logo' && <i class="b3d__shadow" />}
-  {kind === 'logo' ? (
+  {kind === 'why' ? (
+    <div class="b3d__flat b3d__flatset">
+      <slot />
+    </div>
+  ) : kind === 'logo' ? (
     <Image class="b3d__flat" src={logoLight} alt="" width={900} loading="eager" />
   ) : kind === 'calc' ? (
     <svg class="b3d__flat" viewBox="0 0 100 130">
@@ -104,6 +109,11 @@ const { kind, class: extra, screen, label } = Astro.props;
   const mount = (host: HTMLElement) => {
     // HP lemah: ikon datar (gambar SVG cadangan), tanpa WebGL
     if (isLite()) {
+      host.classList.add('is-flat');
+      return;
+    }
+    // ikon yang bergantian (why) tidak punya pose diam yang bisa digambar ulang saat berganti: pengguna "kurangi animasi" mendapat ikon datar
+    if (host.dataset.badge === 'why' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
       host.classList.add('is-flat');
       return;
     }
@@ -212,6 +222,20 @@ const { kind, class: extra, screen, label } = Astro.props;
     width: min(82%, 900px);
     height: auto;
     translate: -50% -50%;
+  }
+  /* enam ikon bergantian: panggung persegi besar, geser jari mendatar memutar, geser tegak tetap menggulir */
+  .b3d--why {
+    --bleed: 0px;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .b3d--why .b3d__shadow {
+    left: 32%;
+    right: 32%;
+    bottom: 12%;
+    height: 16px;
   }
   .b3d__flat {
     position: absolute;

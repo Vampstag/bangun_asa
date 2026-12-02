@@ -103,6 +103,7 @@ export const en: Dict = {
       cakupan: 'Scope',
       cerita: 'Story',
       visi: 'Vision and mission',
+      tentang: 'About',
       alasan: 'Why us',
       legalitas: 'Legal',
     },
@@ -630,6 +631,11 @@ export const en: Dict = {
       { text: 'Service regions: East Java and Central Java.' },
       { text: 'Years of construction experience in our team.' },
     ],
+    overview: {
+      label: 'About Bangun Asa',
+      text: 'We believe *every building has a story*. A home is where a family grows, an office is where ideas are born, and a commercial building is where a business begins. Bangun Asa Konstruksi helps make that happen, *from planning until the building is ready to use*.',
+      more: 'More about us',
+    },
     whyHome: {
       title: 'Six Reasons|to Choose Bangun Asa',
       lead: 'What we hold on to in every project: an open process, a budget we can adjust with you, and a team that works together.',

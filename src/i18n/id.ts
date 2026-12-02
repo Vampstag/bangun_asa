@@ -98,6 +98,7 @@ export const id = {
       cakupan: 'Cakupan',
       cerita: 'Cerita',
       visi: 'Visi dan misi',
+      tentang: 'Tentang',
       alasan: 'Keunggulan',
       legalitas: 'Legalitas',
     },
@@ -623,6 +624,11 @@ export const id = {
       { text: 'Wilayah layanan: Jawa Timur dan Jawa Tengah.' },
       { text: 'Tahun pengalaman tim kami di industri konstruksi.' },
     ],
+    overview: {
+      label: 'Tentang Bangun Asa',
+      text: 'Kami percaya *setiap bangunan punya cerita*. Rumah adalah tempat keluarga bertumbuh, kantor tempat ide lahir, dan bangunan komersial awal sebuah usaha. Bangun Asa Konstruksi membantu mewujudkannya, *dari perencanaan sampai bangunan siap digunakan*.',
+      more: 'Selengkapnya tentang kami',
+    },
     whyHome: {
       title: 'Enam Alasan|Memilih Bangun Asa',
       lead: 'Hal-hal yang kami pegang di setiap proyek: proses yang terbuka, anggaran yang bisa disesuaikan, dan tim yang bekerja bersama.',

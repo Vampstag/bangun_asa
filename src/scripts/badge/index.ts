@@ -4,8 +4,9 @@ import { shieldModel } from './shield';
 import { houseKeyModel } from './house-key';
 import { calculatorModel } from './calculator';
 import { logoModel } from './logo';
+import { whyModel } from './why';
 
-const MODELS = { shield: shieldModel, key: houseKeyModel, calc: calculatorModel, logo: logoModel };
+const MODELS = { shield: shieldModel, key: houseKeyModel, calc: calculatorModel, logo: logoModel, why: whyModel };
 
 export type { Badge };
 

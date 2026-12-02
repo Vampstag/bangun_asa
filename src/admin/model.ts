@@ -168,8 +168,17 @@ export const SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Enam alasan memilih (tepat di bawah hero)',
-        desc: 'Pembeda utama dari kontraktor lain. Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda.',
+        title: 'Gambaran singkat (tepat di bawah hero)',
+        desc: 'Beberapa kalimat tentang Bangun Asa sebelum enam alasan memilih. Kata di antara tanda bintang (*seperti ini*) disorot merah dan tebal.',
+        fields: [
+          text('home.overview.label', 'Label'),
+          area('home.overview.text', 'Kalimat gambaran'),
+          text('home.overview.more', 'Tautan ke halaman Tentang'),
+        ],
+      },
+      {
+        title: 'Enam alasan memilih (ikon 3D bergantian)',
+        desc: 'Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda. Urutan dan ikon 3D-nya tetap.',
         fields: [
           title('home.whyHome.title', 'Judul'),
           area('home.whyHome.lead', 'Kalimat pengantar'),
