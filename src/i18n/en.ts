@@ -190,7 +190,7 @@ export const en: Dict = {
         description:
           'Archive of homes built and renovated by Bangun Asa Konstruksi in Tuban and other cities across East Java.',
       },
-      title: 'Homes We|Have Built',
+      title: 'Homes We|Have Worked On',
       lead: 'Homes we have built and renovated, from Tuban to other cities across East Java. Click a photo to enlarge it.',
       filters: {
         aria: 'Filter projects',
@@ -225,8 +225,8 @@ export const en: Dict = {
         description:
           'New builds and renovations, partial or total, for homes through commercial buildings. A transparent process and an integrated team.',
       },
-      title: 'From Homes to|Workplaces,|Built Right',
-      lead: 'Two services, one standard of work: a planned and transparent process, an integrated team, and quality you can stand behind, from planning until the building is ready to use.',
+      title: 'We Help Build|from Homes to|Workplaces',
+      lead: 'We offer two services: new building and renovation. We approach both the same way: plan first, explain openly, and supervise until the building is ready to use.',
       head: { label: 'Scope of services', title: 'Two Services, One Standard' },
       scopeToggle: 'See what is included',
       scopeLabel: 'Scope',
@@ -318,7 +318,7 @@ export const en: Dict = {
           title: 'Cookies and ad trackers',
           body: [
             'When we enable ad measurement, the site may load Google Analytics, TikTok Pixel and Meta Pixel (Facebook and Instagram). These tools set cookies and send usage data (pages viewed, buttons tapped, device, approximate location) to their providers so we can measure our ads. Personal entries such as your name and project location are not sent.',
-            'These tools load only after you press Accept on the cookie bar. If you decline, nothing is loaded and the site works as usual. You can change your choice at any time with the Cookie settings link at the bottom of the site.',
+            'These tools load only after you press Accept on the cookie bar. If you decline, nothing is loaded and the site works as usual. You can change your choice later with the Cookie settings link at the bottom of the site.',
           ],
         },
         {
@@ -359,7 +359,7 @@ export const en: Dict = {
           'Estimate the cost of building or renovating a house in and around Tuban. The method is open: market prices, official floor coefficients, and the BPS construction cost index for each area.',
       },
       title: 'What Will Your|Dream Home Cost?',
-      lead: 'Estimate the cost in one minute. Free, no sign-up, and you can see how it is calculated. The result is a first picture for planning a budget, not a quotation.',
+      lead: 'Estimate the cost in one minute. Free, no sign-up, and we write out how it is calculated on this page. The result is a first picture for planning a budget, not a quotation.',
       draft:
         'Rates from market research, not yet confirmed by the Bangun Asa team, so this page is not shown in the site menu yet.',
       aria: 'Cost estimate calculator',
@@ -463,7 +463,7 @@ export const en: Dict = {
       basis: {
         label: 'How it is calculated',
         title: 'Where Do These Numbers Come From?',
-        intro: 'We show the method so you can judge it yourself.',
+        intro: 'We write out how it is worked out here, so you can check it too.',
         steps: {
           research: {
             title: 'Base price per m² in Tuban',
@@ -632,7 +632,7 @@ export const en: Dict = {
     ],
     whyHome: {
       title: 'Six Reasons|to Choose Bangun Asa',
-      lead: 'What sets us apart from other contractors: an open process, a flexible budget, and a team that works as one system.',
+      lead: 'What we hold on to in every project: an open process, a budget we can adjust with you, and a team that works together.',
       short: [
         {
           text: 'We open up the budget, material specifications, schedule, and progress reports from the start, so you can follow your project with peace of mind.',
@@ -658,14 +658,14 @@ export const en: Dict = {
     calcTeaser: {
       label: 'Calculator',
       title: 'What Will Your Dream Home Cost?',
-      text: 'Estimate the cost of building or renovating a house in one minute. Free, no sign-up, and the method is open. If it fits, request a detailed estimate (RAB).',
+      text: 'Estimate the cost of building or renovating a house in one minute. Free, no sign-up, and we write out the method. If it fits, request a detailed estimate (RAB).',
       cta: 'Try the calculator',
       screen: { area: 'Floor area', floors: 'Number of floors', cost: 'Your house cost' },
     },
     legalStrip: {
       label: 'Legal status',
-      title: 'Legal Documents You Can Review at Any Time',
-      more: 'See legal documents and certificates',
+      title: 'Our Company Legal Documents',
+      more: 'See the documents and certificates',
     },
     social: {
       label: 'Social media',
@@ -679,14 +679,14 @@ export const en: Dict = {
         {
           tag: 'B2B',
           who: 'For businesses: shophouses, offices, warehouses, cafés & restaurants',
-          title: 'Reliable Business Partner',
-          text: 'Architects, estimators, and site supervisors work as one team, so your business is built neatly, on time, and to a consistent standard.',
+          title: 'For Your Business',
+          text: 'Architects, estimators, and site supervisors work as one team, so your workplace can be built neatly and on schedule.',
           cta: 'Request a quote',
         },
         {
           tag: 'B2C',
           who: 'For homeowners and families',
-          title: 'Friendly Home Contractor',
+          title: 'For Your Home',
           text: 'Where families grow. We build and renovate homes with steady quality, materials as agreed, and supervision on site until the end.',
           cta: 'Consult about your home',
         },
@@ -694,7 +694,7 @@ export const en: Dict = {
     },
     services: {
       label: 'Services',
-      title: 'From Homes to Workplaces, Built Right',
+      title: 'We Help Build, from Homes to Workplaces',
       cta: 'Discuss this service',
       items: [
         {
@@ -709,14 +709,14 @@ export const en: Dict = {
     },
     work: {
       label: 'Selected work',
-      title: 'See the Track Record of Projects We Have Completed',
+      title: 'Projects We Have Worked On',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
-      end: { label: 'Your next project', title: 'Could Be Yours' },
+      end: { label: 'Your next project', title: 'Let’s Talk About It' },
     },
     process: {
       label: 'How we work',
-      title: 'Seven Steps, One Consistent Standard',
-      lead: 'From the first consultation to handover, and after, we stay with you at every stage, with a process that is clear and well planned.',
+      title: 'Our Seven Steps',
+      lead: 'From the first consultation to handover, we try to stay with you at every stage, with a process that is clear and well planned.',
       steps: [
         {
           title: 'Consultation',
@@ -768,7 +768,7 @@ export const en: Dict = {
     quote: {
       label: 'What they say',
       /** "|" = pindah baris. Isi testimoni ada di src/data/testimonials.ts. */
-      title: 'Trusted First-Hand|By Our Clients',
+      title: 'Stories from|Our Clients',
       translated: 'Translated from the original Indonesian.',
       original: 'Original in Indonesian.',
       share: 'Used our services?',

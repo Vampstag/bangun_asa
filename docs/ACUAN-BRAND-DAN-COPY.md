@@ -10,8 +10,9 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 - **Urutan beranda:** hero, lalu **Enam Alasan Memilih Bangun Asa** (pembeda utama, `home/Why.astro`), baru bagian lain. **Legalitas dipindah ke paling bawah**
   (di atas footer) karena SK Kemenkum baru terbit 2026.
 - **Testimoni berbentuk slider horizontal**, bukan deret panjang ke bawah. Yang memiliki foto (dokumentasi nyata) didahulukan.
-- **Nada kalimat:** frasa "bisa Anda cek sendiri" dan "hasil kerja yang bisa Anda lihat sendiri" diganti menjadi "Transparansi dokumen legalitas yang dapat Anda
-  tinjau kapan saja" dan "Lihat rekam jejak proyek yang telah kami selesaikan". Hindari nada yang terkesan menantang.
+- **Nada kalimat: rendah hati, sederhana, dan ramah.** Frasa "bisa Anda cek sendiri" dan "hasil kerja yang bisa Anda lihat sendiri" sudah diganti, dan judul yang terasa kaku atau membanggakan
+  ikut dilunakkan: "Legalitas Perusahaan Kami", "Proyek yang Pernah Kami Kerjakan", "Cerita dari Klien Kami", "Kami Bantu Bangun, dari Rumah sampai Ruang Usaha". Hindari kata yang menantang ("bisa Anda cek"),
+  membanding-bandingkan dengan kontraktor lain ("pembeda kami"), atau berlebihan ("dibangun benar", "yang andal"); pakai kalimat pendek dan "kami berusaha" bila perlu.
 - **Visual:** tanpa foto atau video stok bermodel asing atau bernuansa kebarat-baratan. Video hero memakai hanya rekaman lapangan (klip tangan di meja gambar,
   cetak biru berwatermark, dan tumpukan kayu sudah dibuang). Foto stok arsitektur `img/p2.webp` dihapus.
 - **Slot pembaruan data (menunggu suplai tim, Mbak Nana):** proyek terbaru termasuk rumah Bu Lintang (admin, Proyek), titik peta (admin, Kontak dan sosial, "Peta lokasi"),

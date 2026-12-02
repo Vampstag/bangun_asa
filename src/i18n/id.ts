@@ -184,7 +184,7 @@ export const id = {
         description:
           'Arsip proyek pembangunan dan renovasi rumah yang dikerjakan Bangun Asa Konstruksi di Tuban dan kota-kota lain di Jawa Timur.',
       },
-      title: 'Rumah yang Telah|Kami Bangun',
+      title: 'Rumah yang Pernah|Kami Bangun',
       lead: 'Rumah yang pernah kami bangun dan renovasi, dari Tuban sampai kota-kota lain di Jawa Timur. Klik foto untuk memperbesar.',
       filters: {
         aria: 'Saring proyek',
@@ -219,9 +219,9 @@ export const id = {
         description:
           'Pembangunan unit baru dan jasa renovasi, sebagian maupun total, untuk rumah tinggal hingga bangunan komersial. Prosesnya transparan, timnya terintegrasi.',
       },
-      title: 'Dari Rumah hingga|Ruang Usaha,|Dibangun Benar',
-      lead: 'Dua layanan, satu standar kerja: proses yang terencana dan transparan, tim yang terintegrasi, dan kualitas yang dapat dipertanggungjawabkan, dari perencanaan hingga bangunan siap digunakan.',
-      head: { label: 'Cakupan layanan', title: 'Dua Layanan, Satu Standar' },
+      title: 'Kami Bantu Bangun|dari Rumah hingga|Ruang Usaha',
+      lead: 'Ada dua layanan: membangun baru dan merenovasi. Keduanya kami kerjakan dengan cara yang sama: direncanakan dulu, dijelaskan terbuka, dan diawasi sampai bangunan siap digunakan.',
+      head: { label: 'Cakupan layanan', title: 'Dua Layanan yang Kami Tawarkan' },
       scopeToggle: 'Lihat cakupan pekerjaan',
       scopeLabel: 'Cakupan',
       scopes: [
@@ -312,7 +312,7 @@ export const id = {
           title: 'Cookie dan pelacak iklan',
           body: [
             'Bila kami mengaktifkan pengukuran iklan, situs dapat memuat Google Analytics, TikTok Pixel, dan Meta Pixel (Facebook dan Instagram). Alat ini memasang cookie dan mengirim data penggunaan (halaman yang dilihat, tombol yang diketuk, perangkat, perkiraan lokasi) ke penyedianya untuk mengukur iklan kami. Isian pribadi seperti nama dan lokasi proyek tidak kami kirim.',
-            'Alat ini baru dimuat setelah Anda menekan Terima di bilah cookie. Bila Anda menolak, tidak ada yang dimuat dan situs berfungsi seperti biasa. Anda dapat mengubah pilihan kapan saja lewat tautan Pengaturan cookie di bagian bawah situs.',
+            'Alat ini baru dimuat setelah Anda menekan Terima di bilah cookie. Bila Anda menolak, tidak ada yang dimuat dan situs berfungsi seperti biasa. Pilihan ini bisa Anda ubah lagi lewat tautan Pengaturan cookie di bagian bawah situs.',
           ],
         },
         {
@@ -353,7 +353,7 @@ export const id = {
           'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya, berdasarkan harga pasar, koefisien lantai resmi, dan indeks biaya BPS.',
       },
       title: 'Berapa Biaya|Rumah Impian Anda?',
-      lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya bisa Anda lihat. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
+      lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya kami tuliskan di halaman ini. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
       draft:
         'Tarif hasil riset harga pasar, belum dikonfirmasi tim Bangun Asa. Karena itu halaman ini belum ditampilkan di menu situs.',
       aria: 'Kalkulator estimasi biaya',
@@ -456,7 +456,7 @@ export const id = {
       basis: {
         label: 'Dasar perhitungan',
         title: 'Dari Mana Angka Ini?',
-        intro: 'Cara hitungnya kami buka, supaya Anda bisa menilainya sendiri.',
+        intro: 'Cara hitungnya kami tuliskan di sini, supaya Anda bisa ikut memeriksanya.',
         steps: {
           research: {
             title: 'Harga dasar per m² di Tuban',
@@ -625,7 +625,7 @@ export const id = {
     ],
     whyHome: {
       title: 'Enam Alasan|Memilih Bangun Asa',
-      lead: 'Pembeda kami dari kontraktor lain: proses yang terbuka, anggaran yang fleksibel, dan tim yang bekerja dalam satu sistem.',
+      lead: 'Hal-hal yang kami pegang di setiap proyek: proses yang terbuka, anggaran yang bisa disesuaikan, dan tim yang bekerja bersama.',
       short: [
         {
           text: 'Anggaran, spesifikasi material, jadwal, sampai laporan progres kami buka sejak awal, jadi Anda bisa memantau proyek dengan tenang.',
@@ -651,14 +651,14 @@ export const id = {
     calcTeaser: {
       label: 'Kalkulator',
       title: 'Berapa Biaya Rumah Impian Anda?',
-      text: 'Hitung perkiraan biaya membangun atau merenovasi rumah dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya terbuka. Kalau sudah cocok, minta rincian biaya (RAB) lengkap.',
+      text: 'Hitung perkiraan biaya membangun atau merenovasi rumah dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya kami tuliskan. Kalau sudah cocok, minta rincian biaya (RAB) lengkap.',
       cta: 'Coba kalkulator',
       screen: { area: 'Luas bangunan', floors: 'Jumlah lantai', cost: 'Biaya rumah Anda' },
     },
     legalStrip: {
       label: 'Legalitas',
-      title: 'Transparansi Dokumen Legalitas yang Dapat Anda Tinjau Kapan Saja',
-      more: 'Lihat legalitas dan sertifikat',
+      title: 'Legalitas Perusahaan Kami',
+      more: 'Lihat dokumen dan sertifikat',
     },
     social: {
       label: 'Media sosial',
@@ -672,14 +672,14 @@ export const id = {
         {
           tag: 'B2B',
           who: 'Untuk pelaku usaha: ruko, kantor, gudang, kafe & restoran',
-          title: 'Mitra Bisnis yang Andal',
-          text: 'Arsitek, penghitung biaya, dan pengawas lapangan bekerja satu tim, jadi usaha Anda dibangun rapi, tepat waktu, dan hasilnya konsisten.',
+          title: 'Untuk Usaha Anda',
+          text: 'Arsitek, penghitung biaya, dan pengawas lapangan bekerja satu tim, supaya ruang usaha Anda bisa dibangun rapi dan sesuai jadwal.',
           cta: 'Minta penawaran harga',
         },
         {
           tag: 'B2C',
           who: 'Untuk pemilik rumah dan keluarga',
-          title: 'Kontraktor Rumah yang Ramah',
+          title: 'Untuk Rumah Anda',
           text: 'Tempat keluarga bertumbuh. Kami membangun dan merenovasi rumah dengan mutu terjaga, bahan sesuai kesepakatan, dan pengawasan di lapangan sampai selesai.',
           cta: 'Konsultasikan rumah Anda',
         },
@@ -687,7 +687,7 @@ export const id = {
     },
     services: {
       label: 'Layanan',
-      title: 'Dari Rumah sampai Ruang Usaha, Dibangun dengan Benar',
+      title: 'Kami Bantu Bangun, dari Rumah sampai Ruang Usaha',
       cta: 'Diskusikan layanan ini',
       items: [
         {
@@ -702,14 +702,14 @@ export const id = {
     },
     work: {
       label: 'Karya terpilih',
-      title: 'Lihat Rekam Jejak Proyek yang Telah Kami Selesaikan',
+      title: 'Proyek yang Pernah Kami Kerjakan',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
-      end: { label: 'Proyek berikutnya', title: 'Bisa Jadi Milik Anda' },
+      end: { label: 'Proyek berikutnya', title: 'Mari Bicarakan Proyek Anda' },
     },
     process: {
       label: 'Cara kami bekerja',
-      title: 'Tujuh Langkah, Satu Standar yang Sama',
-      lead: 'Dari konsultasi pertama sampai serah terima, dan sesudahnya, kami mendampingi Anda di setiap tahap, dengan proses yang jelas dan terencana.',
+      title: 'Tujuh Langkah Kerja Kami',
+      lead: 'Dari konsultasi pertama sampai serah terima, kami berusaha mendampingi Anda di setiap tahap dengan proses yang jelas dan terencana.',
       steps: [
         {
           title: 'Konsultasi',
@@ -761,7 +761,7 @@ export const id = {
     quote: {
       label: 'Kata mereka',
       /** "|" = pindah baris. Isi testimoni ada di src/data/testimonials.ts. */
-      title: 'Dipercaya Langsung|Oleh Klien Kami',
+      title: 'Cerita dari|Klien Kami',
       translated: '',
       original: '',
       share: 'Pernah memakai jasa kami?',
