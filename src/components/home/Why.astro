@@ -1,9 +1,9 @@
 ---
 /**
- * "Mengapa memilih Bangun Asa": enam alasan dari brief klien. Daftar di satu sisi, panggung 3D di sisi lain: tiap alasan punya
- * ikon 3D sendiri (satu panggung, satu konteks WebGL; src/scripts/badge/why.ts) yang bergantian saat alasannya dipilih, disorot,
- * atau (di desktop) saat dibiarkan beberapa detik. HP lemah dan "kurangi animasi" mendapat ikon datar. Judul alasan dari
- * `intro.why.items`, ringkasannya dari `whyHome.short`; penjelasan lengkap ada di halaman Tentang.
+ * "Mengapa memilih Bangun Asa": enam alasan dari brief klien dengan sticky scroll. Alasan digulir di satu sisi; ikon 3D menempel
+ * di pinggir (tanpa kotak) dan berganti mengikuti alasan yang sedang melewati tengah layar. Satu panggung, satu konteks WebGL
+ * (src/scripts/badge/why.ts); HP lemah dan "kurangi animasi" mendapat ikon datar. Judul alasan dari `intro.why.items`, ringkasannya
+ * dari `whyHome.short`; penjelasan lengkap ada di halaman Tentang.
  */
 import { getHome } from '../../data/home';
 import { href, langOf } from '../../data/site';
@@ -31,6 +31,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div class="why__main" data-why>
+      <ol class="why__list">
+        {INTRO.why.items.map((w, i) => (
+          <li class:list={['why__item', { 'is-active': i === 0 }]} data-why-item>
+            <span class="why__no" aria-hidden="true">
+              {pad(i + 1)}
+            </span>
+            <h3 class="why__ttl">{w.title}</h3>
+            <p>{W.short[i]?.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Ikon 3D menempel di pinggir selagi alasan di sebelahnya digulir; tanpa kotak, langsung di atas latar halaman. -->
       <div class="why__visual">
         <Badge3D kind="why" class="why__3d">
           {icons.map((name, i) => (
@@ -40,26 +53,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </Badge3D>
       </div>
-
-      <ol class="why__list">
-        {INTRO.why.items.map((w, i) => (
-          <li class:list={['why__item', { 'is-active': i === 0 }]} data-why-item data-reveal>
-            <button
-              class="why__btn"
-              type="button"
-              aria-expanded={i === 0 ? 'true' : 'false'}
-              aria-controls={`why-body-${i}`}
-            >
-              <span class="why__no">{pad(i + 1)}</span>
-              <span class="why__ttl">{w.title}</span>
-              <i class="why__arr" aria-hidden="true"></i>
-            </button>
-            <div class="why__body" id={`why-body-${i}`}>
-              <p>{W.short[i]?.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
     </div>
 
     <dl class="stats" style={`--n:${STATS.length}`} aria-label={TRUST.aria}>
@@ -81,9 +74,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <script>
-  import { isLite } from '../../scripts/perf';
-
-  let timer = 0;
   let stop: (() => void) | null = null;
 
   document.addEventListener('astro:page-load', () => {
@@ -93,51 +83,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const items = [...root.querySelectorAll<HTMLElement>('[data-why-item]')];
     const flats = [...root.querySelectorAll<HTMLElement>('.why__flat')];
     const stage = root.querySelector<HTMLElement>('[data-badge="why"]');
-    const ac = new AbortController();
-    const opt = { signal: ac.signal };
-    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || isLite();
 
+    // sticky scroll: alasan yang sedang melewati garis tengah layar jadi yang aktif, dan ikon 3D di pinggir ikut berganti
     let current = 0;
-    let holdUntil = 0; // setelah pengunjung memilih sendiri, pergantian otomatis berhenti dulu
-    let inside = false;
-    let visible = false;
-
-    const set = (i: number, byUser = false) => {
-      if (byUser) holdUntil = performance.now() + 15000;
+    const set = (i: number) => {
       if (i === current) return;
       current = i;
-      items.forEach((el, k) => {
-        el.classList.toggle('is-active', k === i);
-        el.querySelector('button')?.setAttribute('aria-expanded', String(k === i));
-      });
+      items.forEach((el, k) => el.classList.toggle('is-active', k === i));
       flats.forEach((el, k) => el.classList.toggle('is-on', k === i));
       if (stage) stage.dataset.active = String(i);
     };
-
-    items.forEach((el, k) => {
-      el.querySelector('button')?.addEventListener('click', () => set(k, true), opt);
-      if (hover) el.addEventListener('pointerenter', () => set(k, true), opt);
-    });
-    root.addEventListener('pointerenter', () => (inside = true), opt);
-    root.addEventListener('pointerleave', () => (inside = false), opt);
-    root.addEventListener('focusin', () => (holdUntil = performance.now() + 15000), opt);
-
-    // dinamis: bergantian sendiri di desktop selama terlihat dan tidak sedang disentuh
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.3 });
-    io.observe(root);
-    if (hover && !calm) {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => {
-        if (document.hidden || !visible || inside || performance.now() < holdUntil) return;
-        set((current + 1) % items.length);
-      }, 4800);
-    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) set(items.indexOf(e.target as HTMLElement));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
 
     stop = () => {
-      ac.abort();
       io.disconnect();
-      window.clearInterval(timer);
       stop = null;
     };
   });
