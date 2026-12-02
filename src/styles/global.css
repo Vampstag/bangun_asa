@@ -1685,24 +1685,57 @@ html[data-perf="lite"] .hdr.on-dark::before { background: rgba(20, 17, 17, .96);
 .ov__text strong { font-weight: 600; color: var(--red); }
 .ov__more { margin-top: clamp(24px, 3vw, 36px); }
 
-/* ---------- beranda: enam alasan memilih Bangun Asa (sticky scroll: alasan digulir, ikon 3D menempel di pinggir) ---------- */
-.why { padding-block: var(--pad) clamp(56px, 7vw, 100px); }
-.why__top { display: grid; gap: var(--space-title); margin-bottom: clamp(16px, 3vw, 40px); }
+/* ---------- beranda: enam alasan memilih Bangun Asa (gulir horizontal: panggung menempel, alasan bergeser ke samping) ---------- */
+.why { padding-top: var(--pad); }
+.why__top { display: grid; gap: var(--space-title); }
 .why__top .head { margin-bottom: 0; }
 .why__lead { max-width: 56ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .66); }
-.why__main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-.why__list { list-style: none; }
-.why__item { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 60svh; transition: opacity .5s var(--ease); }
-.js .why__item:not(.is-active) { opacity: .28; }
+.why__scene { height: calc(100svh + (var(--n) - 1) * 62svh); }
+.why__pin {
+  position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center;
+  gap: clamp(24px, 4vw, 64px); padding: 76px max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut))) 0;
+}
+.why__visual { height: min(64svh, 520px); min-height: 280px; }
+.why__window { min-width: 0; overflow: hidden; }
+.why__track { display: flex; gap: clamp(24px, 3vw, 48px); list-style: none; will-change: transform; }
+.why__item { flex: 0 0 78%; display: flex; flex-direction: column; gap: 14px; padding-right: 8px; }
+.why__ico { display: none; }
 .why__no { font-size: .875rem; font-weight: 600; letter-spacing: .06em; color: var(--red); font-variant-numeric: tabular-nums; }
-.why__ttl { max-width: 18ch; font-size: var(--fs-h2); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
-.why__item p { max-width: 44ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .66); }
-.why__visual { position: sticky; top: 14svh; height: 72svh; max-height: 580px; min-height: 320px; }
-/* cadangan datar (tanpa WebGL, HP lemah, kurangi animasi): satu ikon besar yang ikut berganti */
+.why__ttl { max-width: 16ch; font-size: var(--fs-h2); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.why__item p { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .66); }
+/* cadangan datar (tanpa WebGL): satu ikon besar yang ikut berganti */
 .b3d--why .b3d__flatset { display: grid; place-items: center; }
 .why__flat { display: none; width: 34%; color: var(--red); }
 .why__flat.is-on { display: block; }
 .why__flat svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  /* HP: ikon di atas, alasan bergeser ke samping di bawahnya, semuanya dalam satu layar yang menempel */
+  .why__pin { grid-template-columns: 1fr; grid-template-rows: minmax(0, 38svh) auto; align-content: center; gap: 12px; padding: 74px var(--gut) 0; }
+  .why__visual { height: 100%; min-height: 0; }
+  .why__item { flex-basis: 86%; }
+  .why__ttl { font-size: var(--fs-h3); }
+}
+/* tanpa JavaScript, HP lemah, atau "kurangi animasi": daftar biasa ke bawah dengan ikon datar di tiap alasan */
+html:not(.js) .why__scene, html[data-perf="lite"] .why__scene { height: auto; }
+html:not(.js) .why__pin, html[data-perf="lite"] .why__pin { position: static; height: auto; display: block; padding-top: 0; }
+html:not(.js) .why__visual, html[data-perf="lite"] .why__visual { display: none; }
+html:not(.js) .why__window, html[data-perf="lite"] .why__window { overflow: visible; }
+html:not(.js) .why__track, html[data-perf="lite"] .why__track { display: block; transform: none !important; }
+html:not(.js) .why__item, html[data-perf="lite"] .why__item { opacity: 1 !important; min-height: 0; padding: 28px 0; border-top: 1px solid var(--line); }
+html:not(.js) .why__item:last-child, html[data-perf="lite"] .why__item:last-child { border-bottom: 1px solid var(--line); }
+html:not(.js) .why__ico, html[data-perf="lite"] .why__ico { display: block; width: 40px; color: var(--red); }
+html:not(.js) .why__ico svg, html[data-perf="lite"] .why__ico svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) {
+  .why__scene { height: auto; }
+  .why__pin { position: static; height: auto; display: block; padding-top: 0; }
+  .why__visual { display: none; }
+  .why__window { overflow: visible; }
+  .why__track { display: block; transform: none !important; }
+  .why__item { opacity: 1 !important; min-height: 0; padding: 28px 0; border-top: 1px solid var(--line); }
+  .why__item:last-child { border-bottom: 1px solid var(--line); }
+  .why__ico { display: block; width: 40px; color: var(--red); }
+  .why__ico svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+}
 .why .stats { margin-top: clamp(40px, 6vw, 72px); }
 .why__more { margin-top: clamp(28px, 4vw, 40px); }
 @media (max-width: 900px) {

@@ -29,21 +29,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {W.lead}
       </p>
     </div>
+  </div>
 
-    <div class="why__main" data-why>
-      <ol class="why__list">
-        {INTRO.why.items.map((w, i) => (
-          <li class:list={['why__item', { 'is-active': i === 0 }]} data-why-item>
-            <span class="why__no" aria-hidden="true">
-              {pad(i + 1)}
-            </span>
-            <h3 class="why__ttl">{w.title}</h3>
-            <p>{W.short[i]?.text}</p>
-          </li>
-        ))}
-      </ol>
-
-      <!-- Ikon 3D menempel di pinggir selagi alasan di sebelahnya digulir; tanpa kotak, langsung di atas latar halaman. -->
+  <!-- Gulir horizontal: panggung menempel selama digulir ke bawah, dan alasan bergeser ke samping satu per satu. Ikon 3D tetap di
+       pinggir (tanpa kotak) dan berganti mengikuti alasan yang sedang di depan. Tanpa JavaScript, HP lemah, dan "kurangi animasi":
+       daftar biasa ke bawah dengan ikon datar di tiap alasan. -->
+  <div class="why__scene" data-why style={`--n:${INTRO.why.items.length}`}>
+    <div class="why__pin">
       <div class="why__visual">
         <Badge3D kind="why" class="why__3d">
           {icons.map((name, i) => (
@@ -53,8 +45,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </Badge3D>
       </div>
+      <div class="why__window">
+        <ol class="why__track" data-why-track>
+          {INTRO.why.items.map((w, i) => (
+            <li class:list={['why__item', { 'is-active': i === 0 }]} data-why-item>
+              <span class="why__ico" aria-hidden="true">
+                <Icon name={icons[i] ?? 'quality'} />
+              </span>
+              <span class="why__no" aria-hidden="true">
+                {pad(i + 1)}
+              </span>
+              <h3 class="why__ttl">{w.title}</h3>
+              <p>{W.short[i]?.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
+  </div>
 
+  <div class="wrap">
     <dl class="stats" style={`--n:${STATS.length}`} aria-label={TRUST.aria}>
       {STATS.map((s) => (
         <div data-reveal>
@@ -74,18 +84,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <script>
+  import { isLite } from '../../scripts/perf';
+
   let stop: (() => void) | null = null;
 
   document.addEventListener('astro:page-load', () => {
     stop?.();
-    const root = document.querySelector<HTMLElement>('[data-why]');
-    if (!root) return;
-    const items = [...root.querySelectorAll<HTMLElement>('[data-why-item]')];
-    const flats = [...root.querySelectorAll<HTMLElement>('.why__flat')];
-    const stage = root.querySelector<HTMLElement>('[data-badge="why"]');
+    const scene = document.querySelector<HTMLElement>('[data-why]');
+    const track = scene?.querySelector<HTMLElement>('[data-why-track]');
+    if (!scene || !track) return;
+    // "kurangi animasi" dan HP lemah memakai daftar ke bawah (CSS); tidak ada gulir yang dibelokkan
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || isLite()) return;
+    const items = [...track.querySelectorAll<HTMLElement>('[data-why-item]')];
+    const flats = [...scene.querySelectorAll<HTMLElement>('.why__flat')];
+    const stage = scene.querySelector<HTMLElement>('[data-badge="why"]');
+    const ac = new AbortController();
 
-    // sticky scroll: alasan yang sedang melewati garis tengah layar jadi yang aktif, dan ikon 3D di pinggir ikut berganti
-    let current = 0;
+    let step = 0;
+    let current = -1;
+    let queued = false;
+    const measure = () => {
+      step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+    };
     const set = (i: number) => {
       if (i === current) return;
       current = i;
@@ -93,16 +113,42 @@ const pad = (n: number) => String(n).padStart(2, '0');
       flats.forEach((el, k) => el.classList.toggle('is-on', k === i));
       if (stage) stage.dataset.active = String(i);
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) set(items.indexOf(e.target as HTMLElement));
+    // posisi gulir bagian ini (0..1) menentukan seberapa jauh alasan bergeser ke samping
+    const update = () => {
+      queued = false;
+      const r = scene.getBoundingClientRect();
+      const range = r.height - innerHeight;
+      const p = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+      const pos = p * (items.length - 1);
+      track.style.transform = `translate3d(${(-pos * step).toFixed(1)}px, 0, 0)`;
+      items.forEach((el, k) => (el.style.opacity = String(1 - Math.min(1, Math.abs(k - pos)) * 0.72)));
+      set(Math.round(pos));
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    const resize = () => {
+      measure();
+      update();
+    };
+    measure();
+    update();
+    addEventListener('scroll', queue, { passive: true, signal: ac.signal });
+    addEventListener('resize', resize, { signal: ac.signal });
+    // HP ternyata lemah (terukur setelah halaman berjalan): kembali ke daftar ke bawah
+    document.addEventListener(
+      'ba:lite',
+      () => {
+        ac.abort();
+        track.style.transform = '';
+        items.forEach((el) => (el.style.opacity = ''));
       },
-      { rootMargin: '-45% 0px -45% 0px' },
+      { once: true },
     );
-    items.forEach((el) => io.observe(el));
-
     stop = () => {
-      io.disconnect();
+      ac.abort();
       stop = null;
     };
   });
