@@ -160,7 +160,6 @@ export function getHome(lang?: string) {
       doc: x.doc
         ? {
             image: x.doc.image,
-            sample: !!x.doc.sample,
             alt: (isEn ? x.doc.caption.en : undefined) || x.doc.caption.id || h.quote.doc.alt,
           }
         : undefined,

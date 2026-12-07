@@ -46,7 +46,6 @@ const items = await Promise.all(
                 sizes="(min-width: 901px) 30vw, 80vw"
                 loading="lazy"
               />
-              {it.doc.sample && <span class="quote__doc-sample">{QUOTE.doc.sample}</span>}
               <span class="quote__doc-zoom" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <circle cx="11" cy="11" r="6" />
@@ -56,15 +55,8 @@ const items = await Promise.all(
             </a>
           )}
           <figcaption>
-            {it.photo ? (
+            {it.photo && (
               <Image class="quote__av quote__av--photo" src={it.photo} alt="" width={96} height={96} loading="lazy" />
-            ) : (
-              <span class="quote__av" aria-hidden="true">
-                {it.name
-                  .replace(/^(Bu|Pak)\s+/i, '')
-                  .charAt(0)
-                  .toUpperCase()}
-              </span>
             )}
             <span class="quote__who">
               <b>{it.name}</b>

@@ -839,7 +839,6 @@ export const en: Dict = {
       doc: {
         alt: 'Bangun Asa Konstruksi project documentation with the client',
         zoom: 'Enlarge photo',
-        sample: 'Sample photo',
       },
     },
     faq: {

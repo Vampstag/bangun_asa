@@ -631,7 +631,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .quote__doc:hover img { transform: scale(1.04); }
 .quote__doc-zoom { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(18, 18, 18, .62); color: #fff; }
 .quote__doc-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.quote__doc-sample { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 99px; background: rgba(247, 246, 243, .92); font-size: .75rem; font-weight: 600; }
 /* kontrol geser tampil juga di desktop (di bagian lain hanya di HP) */
 .quote .swipe { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .quote__share {

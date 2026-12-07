@@ -240,10 +240,22 @@ export const SECTIONS: Section[] = [
       },
       {
         title: 'Karya terpilih',
-        desc: 'Foto dan judul proyeknya diatur di menu Proyek.',
+        desc: 'Kartu pertama diambil dari proyek yang dicentang "Tampil di beranda" di menu Proyek (foto dan judulnya diatur di sana). Empat rumah hasil bangun di bawah ini tetap dan fotonya tidak bisa diganti dari dashboard.',
         fields: [
           text('home.work.label', 'Label'),
           text('home.work.title', 'Judul'),
+          list(
+            'home.work.showcase',
+            'Rumah hasil bangun',
+            'rumah',
+            '{title}',
+            [
+              text('title', 'Judul kartu'),
+              text('meta', 'Keterangan singkat', 'Contoh: Hasil bangun.'),
+              text('alt', 'Deskripsi foto', 'Untuk pembaca layar dan Google.'),
+            ],
+            { fixed: true, hint: 'Jumlah dan fotonya tetap; hanya teksnya yang bisa diubah.' },
+          ),
           text('home.work.end.label', 'Kartu terakhir: label'),
           text('home.work.end.title', 'Kartu terakhir: judul'),
         ],
@@ -288,6 +300,15 @@ export const SECTIONS: Section[] = [
           title('home.quote.title', 'Judul'),
           text('home.quote.share', 'Ajakan mengirim testimoni'),
           text('home.quote.shareCta', 'Tombol'),
+        ],
+      },
+      {
+        title: 'Bukti serah terima',
+        desc: 'Bagian dengan judul besar di tengah dan foto serah terima yang bergerak saat digulir, tepat di bawah testimoni. Teks yang sama juga tampil di halaman Proyek. Fotonya tetap dan tidak bisa diganti dari dashboard.',
+        fields: [
+          text('pages.projects.proof.title', 'Judul besar'),
+          area('pages.projects.proof.handoverText', 'Kalimat di bawah judul'),
+          area('pages.projects.proof.text', 'Pengantar di halaman Proyek'),
         ],
       },
       {
@@ -568,7 +589,7 @@ export const SECTIONS: Section[] = [
                 t: 'bool',
                 k: 'featured',
                 label: 'Tampil di beranda (Karya terpilih)',
-                hint: 'Centang hanya bila foto utamanya rumah yang sudah jadi dan enak dilihat. Bila tidak ada yang dicentang, semua proyek tampil.',
+                hint: 'Centang hanya bila foto utamanya rumah yang sudah jadi dan enak dilihat. Bila tidak ada yang dicentang, semua proyek tampil di beranda.',
               },
               num('width', 'Lebar denah (meter)', {
                 min: 2,
@@ -619,7 +640,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'testimonials.json',
     preview: '/#testimoni',
-    desc: 'Slider testimoni, maksimal 8. Foto dokumentasi (serah terima, hasil akhir) tampil tepat di bawah isi testimoni dan bisa diperbesar; testimoni yang berdokumentasi otomatis didahulukan. Hanya masukkan testimoni dan foto asli yang pengirimnya mengizinkan.',
+    desc: 'Slider testimoni, maksimal 8. Tampil sebagai teks dan nama klien. Foto serah terima tidak dipasang di sini, melainkan dikumpulkan di bagian Bukti serah terima (menu Beranda). Hanya masukkan testimoni asli yang pengirimnya mengizinkan namanya ditampilkan.',
     groups: [
       {
         title: 'Daftar testimoni',
@@ -632,13 +653,13 @@ export const SECTIONS: Section[] = [
               t: 'image',
               k: 'photo',
               label: 'Foto profil',
-              hint: 'Boleh dikosongkan (memakai huruf awal nama). Pasang hanya jika orangnya mengizinkan.',
+              hint: 'Dianjurkan dikosongkan: testimoni tampil sebagai teks dan nama. Pasang hanya jika orangnya mengizinkan.',
             },
             {
               t: 'image',
               k: 'doc_photo',
               label: 'Foto dokumentasi (di bawah testimoni)',
-              hint: 'Foto serah terima, hasil akhir, atau kunjungan lapangan bersama klien ini. Bikin testimoni terasa nyata dan bisa diperbesar pengunjung. Hanya foto asli, dan pasang jika orang di dalamnya mengizinkan.',
+              hint: 'Dianjurkan dikosongkan: foto serah terima ada di bagian Bukti serah terima. Bila diisi, foto tampil di bawah testimoni ini dan hanya boleh foto klien yang bersangkutan, dengan izin orang di dalamnya.',
             },
             text(
               'doc_caption_id',

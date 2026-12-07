@@ -833,7 +833,6 @@ export const id = {
       doc: {
         alt: 'Dokumentasi proyek Bangun Asa Konstruksi bersama klien',
         zoom: 'Perbesar foto',
-        sample: 'Foto contoh',
       },
     },
     faq: {
