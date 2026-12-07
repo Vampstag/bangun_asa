@@ -6,8 +6,21 @@
 export type SidePage = 'home' | 'projects' | 'services' | 'calculator' | 'about';
 
 export const SIDE_NAV: Record<SidePage, string[]> = {
-  home: ['top', 'alasan', 'karya', 'layanan', 'hitung', 'testimoni', 'proses', 'faq', 'sosial', 'legalitas', 'kontak'],
-  projects: ['top', 'proyek', 'kontak'],
+  home: [
+    'top',
+    'alasan',
+    'karya',
+    'layanan',
+    'hitung',
+    'testimoni',
+    'bukti',
+    'proses',
+    'faq',
+    'sosial',
+    'legalitas',
+    'kontak',
+  ],
+  projects: ['top', 'proyek', 'bukti', 'kontak'],
   services: ['top', 'cakupan', 'proses', 'faq', 'kontak'],
   calculator: ['top', 'kalkulator', 'dasar', 'catatan', 'kontak'],
   about: ['top', 'cerita', 'visi', 'alasan', 'tim', 'legalitas', 'kontak'],

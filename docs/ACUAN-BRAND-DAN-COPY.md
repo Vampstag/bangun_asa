@@ -22,31 +22,40 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 
 Sumber foto adalah folder `WEB BANGUN ASA/` di akar proyek (5 GB, **tidak ikut ke GitHub**, ada di `.gitignore`; isinya juga memuat bukti pembayaran
 dan gambar kerja klien). Satu folder per klien. Daftar proyek di `src/data/content/projects.json` memakai 11 klien, satu foto sampul 4:5 per proyek
-(`src/assets/uploads/<nama>-<kota>.webp`, dipangkas supaya watermark alamat dari kamera lapangan tidak tampil). **Nama klien ditampilkan sebagai inisial**
-(Rumah Bu L.), nama lengkap hanya ada di folder sumber. Ukuran diambil dari denah lantai 1 pada gambar kerja (lebar x panjang keseluruhan, termasuk teras dan carport),
+(`src/assets/uploads/<nama>-<kota>.webp`, dipangkas supaya watermark alamat dari kamera lapangan tidak tampil). **Nama klien ditampilkan langsung dengan sapaan**
+(Rumah Bu Lintang), mengikuti dokumen Client's Journey. Ukuran diambil dari denah lantai 1 pada gambar kerja (lebar x panjang keseluruhan, termasuk teras dan carport),
 waktu pengerjaan dari tanggal foto lapangan paling awal dan paling akhir.
 
 | Inisial | Kota | Jenis | Denah (m) | Pengerjaan | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| Bu L. | Malang | Baru | 6,5 × 10,5 | Mar–Okt 2026 | Proyek terbaru yang diminta klien; dua lantai; foto saat finishing fasad |
-| Bu N. | Lamongan | Baru | 6 × 12 | Agu–Sep 2026 | Fasad depan sudah jadi |
-| Pak K. | Tuban | Baru | 9 × 8,75 | Jul–Okt 2026 | Rumah jadi, dipegang berdampingan dengan gambar fasad |
-| Pak Y. | Tuban | Baru | 7,5 × 15,5 | Jan–Okt 2026 | Dua lantai; folder serah terima (STB) bertanggal 4 Okt 2026. Foto bertanggal Des 2026 di folder "Pak Yoga 2" adalah foto susulan |
-| Pak A.R. | Tuban | Renovasi | 12,2 × 9,2 | Apr–Jul 2026 | Denah tidak persegi, diambil ukuran terluas |
-| Pak A.H. | Tuban | Baru | belum ada gambar | Jul–Sep 2026 | Tahap plesteran dan cat |
-| Pak E. | Bojonegoro | Renovasi | 10 × 14 | Mei–Sep 2026 | Ukuran termasuk bagian lama (eksisting) |
-| Pak S. | Tuban | Renovasi | 5,2 × 12,3 | Jul–Des 2026 | Dua lantai |
-| Bu R. | Tuban | Renovasi | 5,5 × 18 | Jul–Okt 2026 | Lantai atas baru |
-| Bu B. | Gresik | Baru | belum pasti | Nov 2025–Mar 2026 | Peletakan batu pertama 29 Nov–1 Des 2025 (dari data EXIF; tanggal file di folder itu menyesatkan karena hasil salinan Juli 2026). Hanya ada gambar lama; foto terakhir 2 Mar 2026 di tahap rangka atap |
-| Pak D. | Tuban | Renovasi | 6 × 12 | Apr–Mei 2026 | Gambar kerja memakai kop proyek lain (Ahsana), ukuran dari denah itu |
+| Bu Lintang | Malang | Baru | 6,5 × 10,5 | Mar–Okt 2026 | Proyek terbaru yang diminta klien; dua lantai; foto saat finishing fasad |
+| Bu Nuvita | Lamongan | Baru | 6 × 12 | Agu–Sep 2026 | Fasad depan sudah jadi |
+| Pak Khoerul | Tuban | Baru | 9 × 8,75 | Jul–Okt 2026 | Rumah jadi, dipegang berdampingan dengan gambar fasad |
+| Pak Yoga | Tuban | Baru | 7,5 × 15,5 | Jan–Okt 2026 | Dua lantai; folder serah terima (STB) bertanggal 4 Okt 2026. Foto bertanggal Des 2026 di folder "Pak Yoga 2" adalah foto susulan |
+| Pak Arma | Tuban | Renovasi | 12,2 × 9,2 | Apr–Jul 2026 | Denah tidak persegi, diambil ukuran terluas |
+| Pak Ahsan | Tuban | Baru | belum ada gambar | Jul–Sep 2026 | Tahap plesteran dan cat |
+| Pak Edy | Bojonegoro | Renovasi | 10 × 14 | Mei–Sep 2026 | Ukuran termasuk bagian lama (eksisting) |
+| Pak Suwarno | Tuban | Renovasi | 5,2 × 12,3 | Jul–Des 2026 | Dua lantai |
+| Bu Riyanti | Tuban | Renovasi | 5,5 × 18 | Jul–Okt 2026 | Lantai atas baru |
+| Bu Bertha | Gresik | Baru | belum pasti | Nov 2025–Mar 2026 | Peletakan batu pertama 29 Nov–1 Des 2025 (dari data EXIF; tanggal file di folder itu menyesatkan karena hasil salinan Juli 2026). Hanya ada gambar lama; foto terakhir 2 Mar 2026 di tahap rangka atap |
+| Pak Dadang | Tuban | Renovasi | 6 × 12 | Apr–Mei 2026 | Gambar kerja memakai kop proyek lain (Ahsana), ukuran dari denah itu |
 
 Tidak dipakai: **Bu Iis (Kuningan, Jawa Barat)** karena di luar wilayah layanan hasil revisi klien, **Pak Resa (Tuban)** karena baru ada render 3D, dan
 **Bu Mur (Tuban)** karena tidak ada foto. Jenis proyek (baru atau renovasi) disimpulkan dari foto dan nama gambar kerja, jadi perlu dikonfirmasi tim.
 Sebagian besar foto masih tahap pengerjaan; ganti dengan foto serah terima saat tersedia (folder "Serah Terima Bangunan" berisi foto yang memperlihatkan wajah klien,
 jadi perlu izin dulu sebelum tayang).
 
+Testimoni di beranda diambil dari dokumen resmi "Client's Journey" (halaman "10+ Tahun Pengalaman"): delapan testimoni, ditulis dengan nama klien dan kota seperti di dokumen itu.
+Testimoni Bu Iis (Kuningan) tidak dipakai karena di luar wilayah layanan. Testimoni tampil tanpa foto. Foto serah terima dikumpulkan terpisah di bawah slider testimoni (bagian "Lebih dari 200 Rumah Telah Kami Serahterimakan") sebagai bukti, juga di halaman Proyek. Di halaman Proyek ada bagian
+"Lebih dari 200 rumah telah kami serahterimakan" dengan foto hasil bangun dan serah terima dari halaman Portofolio dokumen yang sama; foto serah terima
+memperlihatkan wajah pemilik rumah, jadi pastikan izinnya sudah ada. Tiga rumah di foto "Hasil bangun" bukan dari 11 proyek di daftar.
+
+Dari konfirmasi klien, foto serah terima di dokumen itu: baju hijau Bu Bertha, bapak berbaju putih Pak Resa (istrinya berbaju oranye adalah proyek kedua),
+Bu Murkati, Pak Edy, Pak Dadang, Bu Indah, dan Bu Iis (foto dengan mobil oranye, tidak ditampilkan). Foto Bu Bertha dan Pak Resa dipakai di bawah testimoni mereka.
+Karya terpilih di beranda hanya menampilkan proyek yang diberi centang "Tampil di beranda" di admin (foto utama rumah jadi yang estetis): Bu Lintang dan Pak Yoga, ditambah empat rumah dari "Portofolio Hasil Bangun" (diatur di `home.work.showcase`)
+
 Situs sengaja tidak menandai proyek sebagai selesai atau masih berjalan. Bukti yang ada hanya foto dan penjelasan; folder serah terima (STB) hanya ada untuk
-Pak Y., Pak E., Pak S., serta pintasan STB untuk Pak K., Pak A.H., dan Bu R. Urutan di situs otomatis dari yang terbaru (bulan terakhir, lalu bulan mulai).
+Pak Yoga, Pak Edy, Pak Suwarno, serta pintasan STB untuk Pak Khoerul, Pak Ahsan, dan Bu Riyanti Urutan di situs otomatis dari yang terbaru (bulan terakhir, lalu bulan mulai).
 Bulan di tabel diambil dari tanggal di nama file, data EXIF, dan nama folder pekan, bukan dari tanggal ubah file (sering berupa waktu salin).
 
 Setiap proyek punya 5 sampai 8 foto pengerjaan (foto utama ditambah galeri, keterangan singkat per foto) dan penjelasan dua kalimat di halaman rincian
@@ -115,7 +124,7 @@ Yang masih terbuka ada di bagian 4a.
 ## 5. Ada di situs tapi tidak ada di brief
 
 Pastikan masih berlaku dan asalnya jelas (kemungkinan dari situs lama atau dokumen klien lain): konsultasi dan survei gratis · masa garansi (retensi) ·
-proses tujuh langkah · RAB · daftar kota (Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, Malang) · sertifikat tenaga ahli · sembilan nama tim ·
+proses delapan langkah (Client's Journey, "Proses Mudah untuk Mewujudkan Hunian Impian") · RAB · daftar kota (Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, Malang) · sertifikat tenaga ahli · sembilan nama tim ·
 CS Assa (saat ini nonaktif) · tarif dan rumus kalkulator.
 
 ## 6. Cara memakai dokumen ini

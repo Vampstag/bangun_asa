@@ -50,8 +50,12 @@ export const LIMITS = {
   budget: { min: 50, max: 3000, step: 10, def: 300 }, // juta rupiah
 };
 
-/** Kalkulator tampil di menu dan beranda bila tarif sudah dikonfirmasi (atau saat pengembangan, supaya bisa dilihat). */
-export const CALC_ENABLED = import.meta.env.DEV || CALC.confirmed;
+/**
+ * Kalkulator tampil di menu, beranda, dan punya halaman sendiri hanya bila `confirmed` di calculator.json dicentang.
+ * Selama belum, tidak ada halaman, tautan, atau skrip kalkulator yang dibuat atau dikirim ke pengunjung (tanpa beban kinerja).
+ * Untuk memunculkannya lagi: centang "confirmed" di dashboard (menu Kalkulator estimasi) setelah tarifnya dicocokkan dengan RAB sendiri.
+ */
+export const CALC_ENABLED = CALC.confirmed;
 
 /** Selisih biaya antardaerah: perbandingan Indeks Kemahalan Konstruksi BPS terhadap Tuban. */
 export function regionFactor(key: string): number {

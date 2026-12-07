@@ -14,6 +14,9 @@ import proyek1 from '../assets/real/proyek-1.webp';
 import proyek2 from '../assets/real/proyek-2.webp';
 import proyek3 from '../assets/real/proyek-3.webp';
 import proyek5 from '../assets/uploads/proyek-5.webp';
+import karyaAbuOranye from '../assets/proof/karya-abu-oranye.webp';
+import karyaPelanaAbu from '../assets/proof/karya-pelana-abu.webp';
+import karyaCoklat from '../assets/proof/karya-coklat.webp';
 import tim from '../assets/real/tim.webp';
 import sertifikat1 from '../assets/real/sertifikat-1.webp';
 import sertifikat2 from '../assets/real/sertifikat-2.webp';
@@ -22,7 +25,7 @@ import sertifikat4 from '../assets/real/sertifikat-4.webp';
 
 const CONTACT = '/#kontak';
 
-export type ProcessIcon = 'consult' | 'survey' | 'plan' | 'contract' | 'build' | 'quality' | 'handover';
+export type ProcessIcon = 'consult' | 'survey' | 'plan' | 'team' | 'calendar' | 'contract' | 'build' | 'handover';
 
 export function getHome(lang?: string) {
   const h = t(lang).home;
@@ -101,21 +104,33 @@ export function getHome(lang?: string) {
     })),
   };
 
+  const all = getProjects(lang);
+  const picked = all.filter((p) => p.featured);
+  const homeProjects = picked.length > 0 ? picked : all;
   const WORK = {
     label: h.work.label,
     title: h.work.title,
-    items: getProjects(lang).map((p) => ({
-      title: p.title,
-      meta: p.meta,
-      facts: [p.size, p.period].filter(Boolean).join(' · '),
-      alt: p.alt,
-      image: p.image,
-      href: `/projects/${p.slug}`,
-    })),
+    items: [
+      ...homeProjects.map((p) => ({
+        title: p.title,
+        meta: p.meta,
+        facts: [p.size, p.period].filter(Boolean).join(' · '),
+        alt: p.alt,
+        image: p.image,
+        href: `/projects/${p.slug}`,
+      })),
+      // rumah lain dari halaman Portofolio dokumen Client's Journey (belum punya halaman rincian): kartu mengarah ke bagian bukti
+      ...[proyek5, karyaAbuOranye, karyaPelanaAbu, karyaCoklat].map((image, i) => ({
+        ...h.work.showcase[i],
+        facts: '',
+        image,
+        href: '/projects#bukti',
+      })),
+    ],
     end: { ...h.work.end, href: CONTACT },
   };
 
-  const icons: ProcessIcon[] = ['consult', 'survey', 'plan', 'contract', 'build', 'quality', 'handover'];
+  const icons: ProcessIcon[] = ['survey', 'plan', 'team', 'calendar', 'contract', 'consult', 'build', 'handover'];
   const PROCESS = {
     label: h.process.label,
     title: h.process.title,

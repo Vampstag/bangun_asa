@@ -419,6 +419,42 @@ function initMotion(): () => void {
     });
   }
 
+  /* ---------- serah terima: foto kecil naik dari bawah ke atas selama gulir, judul besar tetap di tengah ---------- */
+  const wall = $('[data-wall]');
+  if (wall && !calm) {
+    // hanya layar lebar: di HP dan tablet foto tampil sebagai kisi ringan tanpa skrip gulir
+    mm.add(`${DESKTOP} and (prefers-reduced-motion: no-preference)`, () => {
+      const tiles = $$<HTMLElement>('[data-wall-tile]', wall);
+      wall.setAttribute('data-wall-live', '');
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: wall,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+      tiles.forEach((t) => {
+        tl.fromTo(
+          t,
+          { y: () => innerHeight * Number(t.dataset.f || 1) + 24 },
+          { y: () => -t.offsetHeight - 24, duration: Number(t.dataset.d) },
+          Number(t.dataset.s),
+        );
+      });
+      tl.set({}, {}, 1); // panjang garis waktu tepat 1, jadi s dan d dibaca sebagai bagian dari panjang gulir
+      // HP ternyata lemah: kembali ke kisi biasa
+      const release = () => {
+        wall.removeAttribute('data-wall-live');
+        gsap.set(tiles, { clearProps: 'transform' });
+      };
+      document.addEventListener('ba:lite', release, { ...listen, once: true });
+      return release;
+    });
+  }
+
   /* ---------- process: sticky heading, steps light up as they pass ---------- */
   const proc = $('[data-proc]');
   const lightSteps = (query: string, line: string) => {

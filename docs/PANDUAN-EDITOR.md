@@ -48,7 +48,7 @@ Menu **Riwayat perubahan** → pilih jenis isi → **Pulihkan** pada versi yang 
 
 Aturan penting:
 
-- Hanya masukkan testimoni **asli**, dan pastikan pengirimnya setuju **namanya** (dan **fotonya**, kalau dipasang) ditampilkan. Boleh nama depan atau inisial.
+- Hanya masukkan testimoni **asli**, dan pastikan pengirimnya setuju **namanya** (dan **fotonya**, kalau dipasang) ditampilkan. Tulis nama klien dengan sapaan, mis. Pak Resa atau Bu Bertha.
 - Yang tampil di situs maksimal **8 testimoni teratas**. Taruh yang terbaik di paling atas.
 
 ## Foto dokumentasi di bawah tiap testimoni
@@ -67,7 +67,7 @@ Tanpa foto, testimoni tampil seperti biasa.
 5. Pakai foto proyek sendiri, atau yang sudah diizinkan pemiliknya.
 6. Isi **luas denah** (lebar dan panjang, dalam meter), **mulai** dan **selesai** (format tahun-bulan, mis. 2026-03), dan **penjelasan proyek** dua atau tiga kalimat. Tulis apa yang benar-benar terlihat di foto.
 7. Di **Foto pengerjaan (tambahan)**, tambahkan beberapa foto lain beserta keterangan singkatnya. Makin lengkap, makin kredibel. Jangan pakai foto yang memperlihatkan wajah klien tanpa izin atau foto bertanda air.
-8. Tiap proyek otomatis punya halaman rincian sendiri (foto besar, penjelasan, tombol WhatsApp). Pengunjung membukanya dengan menyentuh kartu proyek di mana saja, baik di beranda maupun di halaman Proyek. Pakai inisial klien di judul (mis. "Rumah Bu L."). Urutan di situs otomatis dari yang terbaru berdasarkan bulan selesai; pengunjung bisa mengganti urutannya dan menyaring menurut jenis, kota, dan luas denah.
+8. Tiap proyek otomatis punya halaman rincian sendiri (foto besar, penjelasan, tombol WhatsApp). Pengunjung membukanya dengan menyentuh kartu proyek di mana saja, baik di beranda maupun di halaman Proyek. Tulis nama klien di judul (mis. "Rumah Bu Lintang"), dan pastikan klien setuju. Urutan di situs otomatis dari yang terbaru berdasarkan bulan selesai; pengunjung bisa mengganti urutannya dan menyaring menurut jenis, kota, dan luas denah.
 9. Proyek baru langsung muncul di halaman Proyek, dan yang teratas di daftar ikut tampil di slider beranda. Pindahkan ke atas bila ingin ditonjolkan.
 
 ## Mengganti nomor CS, alamat, peta, Instagram, TikTok

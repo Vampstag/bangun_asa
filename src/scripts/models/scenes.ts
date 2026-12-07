@@ -9,7 +9,7 @@ import { Shop } from './shop';
 import { scaffoldFace, stoneTexture, trapezoid } from './detail';
 
 export interface Ctx {
-  /** garis waktu proses (0..7), dipakai skena "process" */
+  /** garis waktu proses (0..8, satu angka per langkah), dipakai skena "process" */
   u: number;
   /** waktu berjalan dalam detik */
   time: number;
@@ -40,16 +40,20 @@ function house(): House {
 }
 
 /**
- * Posisi scroll (0..7, satu angka per langkah) ke garis waktu model. Langkah 4 (Kontrak) hanya berisi penandatanganan;
- * semua pekerjaan pondasi sampai atap berada di langkah 5 (Pelaksanaan).
+ * Posisi scroll (0..8, satu angka per langkah) ke garis waktu model (0..7). Delapan langkah mengikuti Client's Journey:
+ * survei (lahan dan patok), penawaran (denah ditandai), diskusi keluarga dan booking fee (model diam), SPK (penandatanganan),
+ * audiensi (model diam), lalu seluruh pekerjaan pondasi sampai atap berada di langkah 7 (Proses Pembangunan) dan penyelesaian di langkah 8.
  */
 const WARP: [number, number][] = [
   [0, 0],
-  [3, 3],
-  [4, 3.1],
-  [5, 5.2],
-  [6, 6],
-  [7, 7],
+  [1, 1.95],
+  [2, 2.9],
+  [3, 3.0],
+  [4, 3.0],
+  [5, 3.1],
+  [6, 3.16],
+  [7, 6],
+  [8, 7],
 ];
 function warp(u: number) {
   for (let i = 1; i < WARP.length; i++) {
@@ -67,10 +71,12 @@ export function processScene(): Scene3D {
     kit,
     group: kit.group,
     yaw: -0.75,
-    still: { u: 7, time: 0 },
+    still: { u: 8, time: 0 },
     update: ({ u }) => {
-      kit.update(warp(u));
-      return Math.min(6, Math.floor(u));
+      const t = warp(u);
+      kit.update(t);
+      // keterangan mengikuti tahap pekerjaan di model (7 tahap), bukan nomor langkah
+      return Math.min(6, Math.floor(t));
     },
   };
 }

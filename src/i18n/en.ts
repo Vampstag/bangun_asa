@@ -90,6 +90,7 @@ export const en: Dict = {
       karya: 'Work',
       layanan: 'Services',
       testimoni: 'Reviews',
+      bukti: 'Handover',
       sosial: 'Social media',
       proses: 'Process',
       tim: 'Team',
@@ -122,7 +123,7 @@ export const en: Dict = {
   notFound: {
     meta: 'Page not found',
     title: 'Page not found',
-    text: 'The page you are looking for does not exist or has been moved. Let’s take you back in the right direction.',
+    text: 'The page you are looking for does not exist or has been moved. No worries, let’s start again from the home page.',
     cta: 'Back to home',
     alt: 'A house built by Bangun Asa Konstruksi',
   },
@@ -191,7 +192,7 @@ export const en: Dict = {
           'Archive of homes built and renovated by Bangun Asa Konstruksi in Tuban and other cities across East Java.',
       },
       title: 'Homes We|Have Built',
-      lead: 'Homes we have built and renovated, from Tuban to other cities across East Java. Choose a project to see its photos and description.',
+      lead: 'Homes we have built and renovated, from Tuban to other cities across East Java. Each project has its own photos and description.',
       filters: {
         aria: 'Filter projects',
         type: 'Type',
@@ -228,6 +229,17 @@ export const en: Dict = {
           'Try another word or clear the filters. You can also ask our team directly about the project you have in mind.',
         ask: 'Ask on WhatsApp',
       },
+      proof: {
+        title: 'More Than 200 Homes Handed Over',
+        text: 'Both renovations and builds from the ground up. Here are some of the homes we built and the moments we handed them over to their owners.',
+        builtTitle: 'Finished homes',
+        builtAlt: 'A finished home built by Bangun Asa Konstruksi',
+        handoverText:
+          'A few moments when our team handed the finished home over to its owners, from renovations and from-scratch builds alike.',
+        handoverTitle: 'Handover',
+        handoverAlt: 'The Bangun Asa team handing a home over to its owner',
+        zoom: 'Enlarge photo',
+      },
       detail: {
         back: 'All projects',
         about: 'About this project',
@@ -239,7 +251,7 @@ export const en: Dict = {
           'Hello Bangun Asa Konstruksi, I saw {title} ({city}) on your website. I would like to build or renovate a similar home. Please send me more information.',
         prev: 'Previous project',
         next: 'Next project',
-        note: 'Client names are shortened for privacy. Photos are on-site documentation of the work.',
+        note: 'Photos are on-site documentation of the work.',
       },
     },
     services: {
@@ -249,8 +261,8 @@ export const en: Dict = {
         description:
           'New builds and renovations, partial or total, for homes through commercial buildings. A transparent process and an integrated team.',
       },
-      title: 'From Homes to|Workplaces,|Built Right',
-      lead: 'Two services, one standard of work: a planned and transparent process, an integrated team, and quality you can stand behind, from planning until the building is ready to use.',
+      title: 'Building Hope,|from Homes to|Workplaces',
+      lead: 'Two services with the same way of working: a planned and open process, a team that works well together, and results we stand behind, from planning until the building is ready to use.',
       head: { label: 'Scope of services', title: 'Two Services, One Standard' },
       scopeToggle: 'See what is included',
       scopeLabel: 'Scope',
@@ -333,7 +345,7 @@ export const en: Dict = {
           title: 'Data we receive',
           body: [
             'Visit statistics. We count visits with our own system: pages opened, where you came from (e.g. Instagram or Google), screen size, device and browser type, reading time, and buttons tapped (WhatsApp, phone, form). This system uses no cookies, stores no IP addresses, and does not identify you personally.',
-            'When you contact us. The quote form and the calculator do not send what you type to our server. They open WhatsApp with a pre-filled message, which is only sent if you press send in WhatsApp. What you tell us through WhatsApp, phone, or in person is used to reply and prepare a quote.',
+            'When you contact us. The quote form does not send what you type to our server. It opens WhatsApp with a pre-filled message, which is only sent if you press send in WhatsApp. What you tell us through WhatsApp, phone, or in person is used to reply and prepare a quote.',
             'Location map. The map at the bottom of the page loads directly from Google Maps as you scroll to it, so Google may receive technical data about your visit (IP address and browser) and set cookies under its own policy. The directions button opens Google Maps only when you click it.',
             'Storage on your device. The site briefly remembers the customer service number assigned to you (30 days, so you are not passed between agents) and, if set, your cookie choice. Neither contains personal data.',
           ],
@@ -383,7 +395,7 @@ export const en: Dict = {
           'Estimate the cost of building or renovating a house in and around Tuban. The method is open: market prices, official floor coefficients, and the BPS construction cost index for each area.',
       },
       title: 'What Will Your|Dream Home Cost?',
-      lead: 'Estimate the cost in one minute. Free, no sign-up, and you can see how it is calculated. The result is a first picture for planning a budget, not a quotation.',
+      lead: 'Estimate the cost in one minute. Free, no sign-up, and the calculation basis is open. The result is a first picture for planning a budget, not a quotation.',
       draft:
         'Rates from market research, not yet confirmed by the Bangun Asa team, so this page is not shown in the site menu yet.',
       aria: 'Cost estimate calculator',
@@ -656,7 +668,7 @@ export const en: Dict = {
     ],
     whyHome: {
       title: 'Six Reasons|to Choose Bangun Asa',
-      lead: 'What sets us apart from other contractors: an open process, a flexible budget, and a team that works as one system.',
+      lead: 'This is why clients feel at ease working with us: an open process, a budget we can adjust together, and a team that works well together.',
       short: [
         {
           text: 'We open up the budget, material specifications, schedule, and progress reports from the start, so you can follow your project with peace of mind.',
@@ -688,12 +700,12 @@ export const en: Dict = {
     },
     legalStrip: {
       label: 'Legal status',
-      title: 'Legal Documents You Can Review at Any Time',
+      title: 'Our Legal Documents Are Open to Clients',
       more: 'See legal documents and certificates',
     },
     social: {
       label: 'Social media',
-      title: 'Our Work in Progress, Straight from the Field',
+      title: 'Stories, Process, and Inspiration at Every Step',
       followers: 'TikTok followers',
       play: 'Play video',
     },
@@ -718,7 +730,7 @@ export const en: Dict = {
     },
     services: {
       label: 'Services',
-      title: 'From Homes to Workplaces, Built Right',
+      title: 'Building Hope, from Homes to Workplaces',
       cta: 'Discuss this service',
       items: [
         {
@@ -733,42 +745,68 @@ export const en: Dict = {
     },
     work: {
       label: 'Selected work',
-      title: 'See the Track Record of Projects We Have Completed',
+      title: 'The Track Record of Projects We Have Completed',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Your next project', title: 'Could Be Yours' },
+      showcase: [
+        {
+          title: 'Two-Storey House, Turquoise Facade',
+          meta: 'Completed build',
+          alt: 'Two-storey house with a turquoise facade and open terrace built by Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Two-Storey House, Grey and Orange',
+          meta: 'Completed build',
+          alt: 'Grey and orange two-storey house with a glass canopy built by Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Grey Gable-Roof House',
+          meta: 'Completed build',
+          alt: 'Single-storey grey gable-roof house with an entry staircase built by Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Brown and Grey Panel House',
+          meta: 'Completed build',
+          alt: 'Single-storey house with brown and grey facade panels built by Bangun Asa Konstruksi',
+        },
+      ],
     },
     process: {
       label: 'How we work',
-      title: 'Seven Steps, One Consistent Standard',
-      lead: 'From the first consultation to handover, and after, we stay with you at every stage, with a process that is clear and well planned.',
+      title: 'An Easy Process to Make Your Dream Home a Reality',
+      lead: 'Eight steps from the site survey to the handover. We explain every stage and always listen to your input, so you know what comes next.',
       steps: [
         {
-          title: 'Consultation',
-          text: 'We start by listening: your needs, location, size, and budget range.',
+          title: 'Site Survey',
+          text: 'Our team visits your site to collect data: topography, soil condition, and the measurements of your future home. We also learn what suits the home you have in mind.',
         },
         {
-          title: 'Survey and Technical Validation',
-          text: 'Our team visits the site to see its real condition, take measurements, and check the technical factors that affect design and construction.',
+          title: 'Construction Proposal',
+          text: 'Within three working days, we send a Construction Proposal based on the survey. It contains the budget plan, the home specification plan, and an estimated construction time.',
         },
         {
-          title: 'Planning',
-          text: 'We prepare the cost estimate (RAB), then refine the design and budget. Scope of work, materials, and contract value are agreed before the project begins.',
+          title: 'Talk It Over with Your Family',
+          text: 'Go through the proposal at your own pace and discuss it with your family. If anything should be changed or added, this is the right time to tell us.',
         },
         {
-          title: 'Contract',
-          text: 'Everything agreed goes into a written contract: scope of work, project value, schedule, and payment terms.',
+          title: 'Securing Your Build Slot',
+          text: 'If the proposal matches the home you imagine, you can lock in a build slot for that period by paying a booking fee.',
         },
         {
-          title: 'Execution',
-          text: 'Work proceeds as planned, with supervision on site and regular progress updates, so you always know where things stand.',
+          title: 'Signing the Work Order (SPK)',
+          text: 'After the booking fee, we complete the proposal with details: working drawings, facade, floor plan, bill of quantities (RAB), and payment schedule. Then the SPK is signed as the official start of your home.',
         },
         {
-          title: 'Finishing and Quality Control',
-          text: 'The final stage of work, then a thorough check so every detail is neat, to specification, and ready for handover.',
+          title: 'Design Meeting',
+          text: 'Before construction starts, we introduce you to our architects to discuss and shape the design, floor plan, and architectural style that best fit what you want.',
         },
         {
-          title: 'Handover and Warranty',
-          text: 'The work is handed over once it is completed as agreed. A warranty (retention) period follows, so the quality holds up.',
+          title: 'Construction',
+          text: 'Once the design, floor plan, working drawings, and architectural style are agreed, construction starts right away. You are welcome to check in yourself from time to time, and we keep sending structured progress documentation.',
+        },
+        {
+          title: 'Handover',
+          text: 'Your home is finished. We provide a retention period as part of the warranty, so you can double-check and judge the quality of the work. If a defect or damage appears during that period, you are entitled to make a warranty claim, and we will follow up promptly.',
         },
       ],
     },
@@ -790,9 +828,9 @@ export const en: Dict = {
       ],
     },
     quote: {
-      label: 'What they say',
+      label: 'Testimonials',
       /** "|" = pindah baris. Isi testimoni ada di src/data/testimonials.ts. */
-      title: 'Trusted First-Hand|By Our Clients',
+      title: 'Real Stories and Experiences|from Our Clients',
       translated: 'Translated from the original Indonesian.',
       original: 'Original in Indonesian.',
       share: 'Used our services?',
@@ -822,7 +860,7 @@ export const en: Dict = {
         },
         {
           q: 'Which areas does Bangun Asa Konstruksi serve?',
-          a: 'Most of our projects are in East Java, and we also take on projects in Central Java.',
+          a: 'Most of our projects are in East Java, and we also take on projects in Central Java. Located elsewhere? Just tell our team and we will see what we can do.',
         },
         {
           q: 'Why does early planning matter?',

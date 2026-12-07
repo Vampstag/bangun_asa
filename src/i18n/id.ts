@@ -85,6 +85,7 @@ export const id = {
       karya: 'Karya',
       layanan: 'Layanan',
       testimoni: 'Testimoni',
+      bukti: 'Serah terima',
       sosial: 'Media sosial',
       proses: 'Proses',
       tim: 'Tim',
@@ -116,7 +117,7 @@ export const id = {
   notFound: {
     meta: 'Halaman tidak ditemukan',
     title: 'Halaman tidak ditemukan',
-    text: 'Halaman yang Anda cari tidak ada atau sudah dipindahkan. Mari kembali ke arah yang benar.',
+    text: 'Halaman yang Anda cari tidak ada atau sudah dipindahkan. Tidak apa-apa, mari kita mulai lagi dari beranda.',
     cta: 'Kembali ke beranda',
     alt: 'Rumah hasil proyek Bangun Asa Konstruksi',
   },
@@ -185,7 +186,7 @@ export const id = {
           'Arsip proyek pembangunan dan renovasi rumah yang dikerjakan Bangun Asa Konstruksi di Tuban dan kota-kota lain di Jawa Timur.',
       },
       title: 'Rumah yang Telah|Kami Bangun',
-      lead: 'Rumah yang pernah kami bangun dan renovasi, dari Tuban sampai kota-kota lain di Jawa Timur. Pilih salah satu proyek untuk melihat foto dan penjelasannya.',
+      lead: 'Rumah yang pernah kami bangun dan renovasi, dari Tuban sampai kota-kota lain di Jawa Timur. Setiap proyek punya foto dan penjelasannya sendiri.',
       filters: {
         aria: 'Saring proyek',
         type: 'Jenis',
@@ -222,6 +223,17 @@ export const id = {
           'Coba kata lain atau hapus filter. Proyek yang Anda bayangkan juga bisa langsung ditanyakan ke tim kami.',
         ask: 'Tanyakan lewat WhatsApp',
       },
+      proof: {
+        title: 'Lebih dari 200 Rumah Telah Kami Serahterimakan',
+        text: 'Baik dari pekerjaan renovasi maupun pembangunan dari awal. Berikut sebagian rumah hasil bangun kami dan momen serah terima unit kepada pemiliknya.',
+        builtTitle: 'Hasil bangun',
+        builtAlt: 'Rumah hasil bangun Bangun Asa Konstruksi',
+        handoverTitle: 'Serah terima unit',
+        handoverText:
+          'Beberapa momen saat tim kami menyerahkan rumah kepada pemiliknya, baik dari pekerjaan renovasi maupun pembangunan dari awal.',
+        handoverAlt: 'Serah terima unit rumah dari tim Bangun Asa kepada pemiliknya',
+        zoom: 'Perbesar foto',
+      },
       detail: {
         back: 'Semua proyek',
         about: 'Tentang proyek ini',
@@ -233,7 +245,7 @@ export const id = {
           'Halo Bangun Asa Konstruksi, saya melihat {title} ({city}) di situs. Saya ingin membangun atau merenovasi rumah seperti itu. Mohon informasinya.',
         prev: 'Proyek sebelumnya',
         next: 'Proyek berikutnya',
-        note: 'Nama klien disingkat atas alasan privasi. Foto adalah dokumentasi pengerjaan di lapangan.',
+        note: 'Foto adalah dokumentasi pengerjaan di lapangan.',
       },
     },
     services: {
@@ -243,8 +255,8 @@ export const id = {
         description:
           'Pembangunan unit baru dan jasa renovasi, sebagian maupun total, untuk rumah tinggal hingga bangunan komersial. Prosesnya transparan, timnya terintegrasi.',
       },
-      title: 'Dari Rumah hingga|Ruang Usaha,|Dibangun Benar',
-      lead: 'Dua layanan, satu standar kerja: proses yang terencana dan transparan, tim yang terintegrasi, dan kualitas yang dapat dipertanggungjawabkan, dari perencanaan hingga bangunan siap digunakan.',
+      title: 'Membangun Asa,|dari Rumah hingga|Ruang Usaha',
+      lead: 'Ada dua layanan dengan cara kerja yang sama: proses terencana dan terbuka, tim yang kompak, dan hasil yang bisa dipertanggungjawabkan, dari perencanaan sampai bangunan siap digunakan.',
       head: { label: 'Cakupan layanan', title: 'Dua Layanan, Satu Standar' },
       scopeToggle: 'Lihat cakupan pekerjaan',
       scopeLabel: 'Cakupan',
@@ -327,7 +339,7 @@ export const id = {
           title: 'Data yang kami terima',
           body: [
             'Statistik kunjungan. Kami menghitung kunjungan dengan sistem sendiri: halaman yang dibuka, dari mana Anda datang (mis. Instagram atau Google), ukuran layar, jenis perangkat dan browser, lama membaca, dan tombol yang diketuk (WhatsApp, telepon, formulir). Sistem ini tidak memakai cookie, tidak menyimpan alamat IP, dan tidak mengenali Anda secara pribadi.',
-            'Saat Anda menghubungi kami. Formulir penawaran dan kalkulator tidak mengirim isiannya ke server kami. Keduanya membuka WhatsApp dengan pesan yang sudah terisi, dan pesan baru terkirim bila Anda menekan kirim di WhatsApp. Data yang Anda sampaikan lewat WhatsApp, telepon, atau tatap muka kami pakai untuk menjawab dan menyusun penawaran.',
+            'Saat Anda menghubungi kami. Formulir penawaran tidak mengirim isiannya ke server kami. Formulir itu membuka WhatsApp dengan pesan yang sudah terisi, dan pesan baru terkirim bila Anda menekan kirim di WhatsApp. Data yang Anda sampaikan lewat WhatsApp, telepon, atau tatap muka kami pakai untuk menjawab dan menyusun penawaran.',
             'Peta lokasi. Peta di bagian bawah halaman dimuat langsung dari Google Maps saat Anda menggulir ke sana, sehingga Google dapat menerima data teknis kunjungan Anda (alamat IP dan browser) dan memasang cookie menurut kebijakannya. Tombol petunjuk arah hanya membuka Google Maps bila Anda mengekliknya.',
             'Penyimpanan di perangkat Anda. Situs menyimpan sebentar nomor customer service yang ditugaskan kepada Anda (30 hari, supaya Anda tidak berpindah-pindah admin) dan, bila ada, pilihan cookie Anda. Tidak ada data pribadi di dalamnya.',
           ],
@@ -377,7 +389,7 @@ export const id = {
           'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya, berdasarkan harga pasar, koefisien lantai resmi, dan indeks biaya BPS.',
       },
       title: 'Berapa Biaya|Rumah Impian Anda?',
-      lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya bisa Anda lihat. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
+      lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya terbuka. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
       draft:
         'Tarif hasil riset harga pasar, belum dikonfirmasi tim Bangun Asa. Karena itu halaman ini belum ditampilkan di menu situs.',
       aria: 'Kalkulator estimasi biaya',
@@ -649,7 +661,7 @@ export const id = {
     ],
     whyHome: {
       title: 'Enam Alasan|Memilih Bangun Asa',
-      lead: 'Pembeda kami dari kontraktor lain: proses yang terbuka, anggaran yang fleksibel, dan tim yang bekerja dalam satu sistem.',
+      lead: 'Inilah yang membuat klien nyaman bekerja sama dengan kami: proses yang terbuka, anggaran yang bisa disesuaikan, dan tim yang kompak.',
       short: [
         {
           text: 'Anggaran, spesifikasi material, jadwal, sampai laporan progres kami buka sejak awal, jadi Anda bisa memantau proyek dengan tenang.',
@@ -681,12 +693,12 @@ export const id = {
     },
     legalStrip: {
       label: 'Legalitas',
-      title: 'Transparansi Dokumen Legalitas yang Dapat Anda Tinjau Kapan Saja',
+      title: 'Dokumen Legalitas Kami Terbuka untuk Klien',
       more: 'Lihat legalitas dan sertifikat',
     },
     social: {
       label: 'Media sosial',
-      title: 'Proses Kerja Kami, Langsung dari Lapangan',
+      title: 'Cerita, Proses, dan Inspirasi di Setiap Langkah',
       followers: 'pengikut TikTok',
       play: 'Putar video',
     },
@@ -711,7 +723,7 @@ export const id = {
     },
     services: {
       label: 'Layanan',
-      title: 'Dari Rumah sampai Ruang Usaha, Dibangun dengan Benar',
+      title: 'Membangun Asa, dari Rumah sampai Ruang Usaha',
       cta: 'Diskusikan layanan ini',
       items: [
         {
@@ -726,42 +738,69 @@ export const id = {
     },
     work: {
       label: 'Karya terpilih',
-      title: 'Lihat Rekam Jejak Proyek yang Telah Kami Selesaikan',
+      title: 'Rekam Jejak Proyek yang Telah Kami Selesaikan',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Proyek berikutnya', title: 'Bisa Jadi Milik Anda' },
+      /** Rumah di halaman Portofolio dokumen Client's Journey yang belum punya halaman rincian (urutan: tosca, abu dan oranye, atap pelana abu-abu, coklat). */
+      showcase: [
+        {
+          title: 'Rumah Dua Lantai Fasad Tosca',
+          meta: 'Hasil bangun',
+          alt: 'Rumah dua lantai dengan fasad tosca dan teras terbuka hasil bangun Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Rumah Dua Lantai Abu dan Oranye',
+          meta: 'Hasil bangun',
+          alt: 'Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Rumah Atap Pelana Abu-abu',
+          meta: 'Hasil bangun',
+          alt: 'Rumah satu lantai beratap pelana berwarna abu-abu dengan tangga masuk hasil bangun Bangun Asa Konstruksi',
+        },
+        {
+          title: 'Rumah Panel Coklat dan Abu',
+          meta: 'Hasil bangun',
+          alt: 'Rumah satu lantai dengan panel fasad coklat dan abu-abu hasil bangun Bangun Asa Konstruksi',
+        },
+      ],
     },
     process: {
       label: 'Cara kami bekerja',
-      title: 'Tujuh Langkah, Satu Standar yang Sama',
-      lead: 'Dari konsultasi pertama sampai serah terima, dan sesudahnya, kami mendampingi Anda di setiap tahap, dengan proses yang jelas dan terencana.',
+      title: 'Proses Mudah untuk Mewujudkan Hunian Impian',
+      lead: 'Delapan langkah dari survei di lokasi sampai serah terima. Setiap tahap kami jelaskan dan kami selalu mendengarkan masukan Anda, jadi Anda tahu apa yang berikutnya.',
       steps: [
         {
-          title: 'Konsultasi',
-          text: 'Kami mulai dengan mendengarkan kebutuhan, lokasi, luas, dan kisaran anggaran Anda.',
+          title: 'Survei Lapangan',
+          text: 'Tim kami datang ke lokasi Anda untuk mengumpulkan data: topografi, kondisi tanah, dan perhitungan luasan calon rumah. Kami juga menggali kebutuhan yang paling sesuai dengan rumah yang Anda impikan.',
         },
         {
-          title: 'Survei dan Validasi Teknis',
-          text: 'Tim kami datang ke lokasi untuk melihat kondisi sebenarnya, mengukur, dan mengecek hal teknis yang memengaruhi desain dan pengerjaan.',
+          title: 'Penawaran Pembangunan',
+          text: 'Dalam tiga hari kerja, kami mengirimkan Penawaran Pembangunan dari hasil survei. Isinya rencana anggaran, rencana spesifikasi rumah, dan estimasi durasi pengerjaan.',
         },
         {
-          title: 'Perencanaan',
-          text: 'Kami susun rincian biaya (RAB), lalu desain dan anggaran dimatangkan. Lingkup kerja, material, dan nilai kontrak disepakati sebelum proyek dimulai.',
+          title: 'Ajak Diskusi Keluarga',
+          text: 'Pelajari dokumen penawaran dengan tenang sambil berdiskusi bersama keluarga. Kalau ada yang ingin diubah atau ditambahkan, inilah saat yang tepat untuk menyampaikannya.',
         },
         {
-          title: 'Kontrak',
-          text: 'Semua kesepakatan dituangkan dalam kontrak tertulis: ruang lingkup, nilai proyek, jadwal, dan cara pembayaran.',
+          title: 'Mengamankan Slot Pembangunan',
+          text: 'Jika penawaran sudah cocok dengan bayangan rumah impian Anda, Anda bisa mengunci slot pembangunan untuk periode tersebut dengan membayar booking fee.',
         },
         {
-          title: 'Pelaksanaan',
-          text: 'Pekerjaan berjalan sesuai rencana dengan pengawasan di lapangan dan laporan perkembangan berkala, jadi Anda selalu tahu progresnya.',
+          title: 'Penandatanganan SPK',
+          text: 'Setelah booking fee, kami melengkapi penawaran dengan detail: gambar kerja, fasad, denah, RAB, dan termin pembayaran. Lalu SPK ditandatangani sebagai tanda resmi dimulainya pengerjaan rumah Anda.',
         },
         {
-          title: 'Finishing dan Pengecekan Kualitas',
-          text: 'Tahap penyelesaian akhir, lalu dicek menyeluruh supaya setiap detail rapi, sesuai spesifikasi, dan siap diserahkan.',
+          title: 'Audiensi Pembangunan',
+          text: 'Sebelum pembangunan dimulai, kami mempertemukan Anda dengan tim arsitek untuk berdiskusi dan menyusun desain, denah, dan gaya arsitektur yang paling sesuai dengan keinginan Anda.',
         },
         {
-          title: 'Serah Terima dan Garansi',
-          text: 'Pekerjaan diserahkan setelah dinyatakan selesai sesuai kesepakatan. Masa garansi (retensi) berjalan sesudahnya, supaya kualitas tetap terjaga.',
+          title: 'Proses Pembangunan',
+          text: 'Setelah desain, denah, gambar kerja, dan gaya arsitektur disepakati, pembangunan segera dimulai. Anda boleh mengecek sendiri secara berkala, dan kami tetap mengirim detail progres lewat dokumentasi yang terstruktur.',
+        },
+        {
+          title: 'Serah Terima Bangunan',
+          text: 'Rumah Anda selesai. Kami memberikan masa retensi sebagai bagian dari garansi, supaya Anda bisa mengecek ulang dan menilai kualitas hasil bangun. Bila dalam masa itu ditemukan cacat bangun atau kerusakan, Anda berhak mengajukan klaim garansi, dan kami akan segera menindaklanjutinya.',
         },
       ],
     },
@@ -783,9 +822,9 @@ export const id = {
       ],
     },
     quote: {
-      label: 'Kata mereka',
+      label: 'Testimoni',
       /** "|" = pindah baris. Isi testimoni ada di src/data/testimonials.ts. */
-      title: 'Dipercaya Langsung|Oleh Klien Kami',
+      title: 'Cerita dan Pengalaman Nyata|dari Klien Kami',
       translated: '',
       original: '',
       share: 'Pernah memakai jasa kami?',
@@ -815,7 +854,7 @@ export const id = {
         },
         {
           q: 'Wilayah mana saja yang dilayani Bangun Asa Konstruksi?',
-          a: 'Sebagian besar proyek kami di Jawa Timur, dan kami juga mengerjakan proyek di Jawa Tengah.',
+          a: 'Sebagian besar proyek kami di Jawa Timur, dan kami juga mengerjakan proyek di Jawa Tengah. Lokasi Anda di luar itu? Ceritakan saja ke tim kami, kami coba carikan jalannya.',
         },
         {
           q: 'Mengapa perencanaan sejak awal itu penting?',

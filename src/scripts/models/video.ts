@@ -10,6 +10,9 @@ export const stillOnly = () =>
   matchMedia('(prefers-reduced-motion: reduce)').matches ||
   !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
+/** Delapan langkah proses ke tujuh babak video (lihat WARP di scenes.ts): survei, penawaran, dua langkah diam, SPK, diam, pembangunan, penyelesaian. */
+const SEGMENT = [0, 1, 2, 2, 3, 3, 4, 6];
+
 export function watchVideo(v: HTMLVideoElement, signal: AbortSignal, steps?: Element | null) {
   if (stillOnly()) return;
   const seg = Number(v.dataset.seg ?? 0);
@@ -24,7 +27,7 @@ export function watchVideo(v: HTMLVideoElement, signal: AbortSignal, steps?: Ele
     if (!steps) return 0;
     const r = steps.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * (wide.matches ? 0.58 : 0.76) - r.top) / r.height));
-    return Math.min(6, Math.floor(p * 7));
+    return Math.min(7, Math.floor(p * 8));
   };
   const run = () => {
     queued = false;
@@ -37,7 +40,7 @@ export function watchVideo(v: HTMLVideoElement, signal: AbortSignal, steps?: Ele
     if (s === step) return;
     step = s;
     window.clearTimeout(timer);
-    v.currentTime = s * seg;
+    v.currentTime = SEGMENT[s] * seg;
     v.play().catch(() => undefined);
     timer = window.setTimeout(() => v.pause(), seg * 1000 - 60);
   };

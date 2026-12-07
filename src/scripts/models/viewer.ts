@@ -204,7 +204,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
     }
     const ctxs =
       kind === 'process'
-        ? [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7].map((u) => ({ u, time: 0 }))
+        ? [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8].map((u) => ({ u, time: 0 }))
         : [0, 3, 6, 9, 12, 14].map((time) => ({ u: 0, time }));
     for (const c of ctxs) {
       model.update(c);
@@ -362,7 +362,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
       restore(model.kit);
       applied = view;
       if (view !== 'follow') {
-        model.update({ u: 7, time });
+        model.update({ u: 8, time });
         showLayers(model.kit, view);
       }
     }
@@ -372,7 +372,7 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
       cur = reduce || snap ? target : cur + (target - cur) * 0.1;
       snap = false;
       if (Math.abs(target - cur) < 0.0005) cur = target;
-      idx = view === 'follow' ? model.update({ u: cur * 7, time }) : 6;
+      idx = view === 'follow' ? model.update({ u: cur * 8, time }) : 6;
       // ayunan pelan di akhir ditumbuhkan bertahap, bukan menyala tiba-tiba
       const idleAmp = reduce ? 0 : 0.15 * Math.min(1, Math.max(0, (cur - 0.9) / 0.1));
       const idle = Math.sin(time * 0.6) * idleAmp;

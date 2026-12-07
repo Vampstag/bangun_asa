@@ -540,7 +540,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'projects.json',
     preview: '/projects',
-    desc: 'Foto, judul, ukuran, waktu, penjelasan, dan foto tambahan tiap proyek. Pakai inisial klien di judul (contoh: Rumah Bu L.). Di situs, proyek otomatis diurutkan dari yang terbaru (menurut bulan selesai atau foto terakhir); pengunjung bisa mengganti urutannya. Setiap proyek punya halaman rincian sendiri.',
+    desc: 'Foto, judul, ukuran, waktu, penjelasan, dan foto tambahan tiap proyek. Tulis nama klien langsung di judul (contoh: Rumah Bu Lintang), sesuai persetujuan klien. Di situs, proyek otomatis diurutkan dari yang terbaru (menurut bulan selesai atau foto terakhir); pengunjung bisa mengganti urutannya. Setiap proyek punya halaman rincian sendiri.',
     groups: [
       {
         title: 'Daftar proyek',
@@ -564,6 +564,12 @@ export const SECTIONS: Section[] = [
               text('meta_en', 'Jenis dan lokasi (Inggris)'),
               text('alt_id', 'Deskripsi foto (Indonesia)', 'Untuk pembaca layar dan Google.'),
               text('alt_en', 'Deskripsi foto (Inggris)'),
+              {
+                t: 'bool',
+                k: 'featured',
+                label: 'Tampil di beranda (Karya terpilih)',
+                hint: 'Centang hanya bila foto utamanya rumah yang sudah jadi dan enak dilihat. Bila tidak ada yang dicentang, semua proyek tampil.',
+              },
               num('width', 'Lebar denah (meter)', {
                 min: 2,
                 max: 100,
@@ -619,7 +625,7 @@ export const SECTIONS: Section[] = [
         title: 'Daftar testimoni',
         fields: [
           list('items', 'Testimoni', 'testimoni', '{name}', [
-            text('name', 'Nama', 'Boleh nama depan atau inisial, mis. Budi S.'),
+            text('name', 'Nama', 'Nama depan klien dengan sapaan, mis. Pak Budi atau Bu Sari.'),
             area('text_id', 'Isi testimoni (Indonesia)', 'Salin apa adanya, boleh rapikan ejaan.'),
             area('text_en', 'Isi testimoni (Inggris)', 'Boleh dikosongkan; situs akan menampilkan teks Indonesia.'),
             {

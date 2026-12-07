@@ -546,7 +546,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 901px) { .slider__track { grid-template-columns: repeat(4, 1fr); } }
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .slider[data-pinned] { height: calc(100svh + var(--dist, 0px)); }
+  /* panjang gulir dilebihkan sedikit dari jarak geser, supaya kartu bergeser pelan dan efek menempelnya terasa */
+  .slider[data-pinned] { height: calc(100svh + var(--dist, 0px) * 1.35); }
   .slider[data-pinned] .slider__stage {
     position: sticky; top: 0; height: 100svh; padding-top: 76px; overflow: hidden;
     display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 5.5svh, 56px);
@@ -559,7 +560,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     display: flex; gap: var(--gut); will-change: transform;
     padding-left: max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut))); padding-right: var(--gut);
   }
-  .slider[data-pinned] .card { flex: none; width: calc(min(44svh, 500px) * .8); }
+  .slider[data-pinned] .card { flex: none; width: calc(min(48svh, 540px) * .8); }
   .slider[data-pinned] .card--end { display: flex; flex-direction: column; justify-content: space-between; align-self: flex-start; aspect-ratio: 4 / 5; }
   .slider[data-pinned] .card--end strong { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
   .slider[data-pinned] .slider__ui { display: flex; align-items: center; gap: 24px; width: 100%; }
@@ -1225,7 +1226,7 @@ html.lb-open { background: #070606; }
 .soc__av img { width: 24px; height: 24px; }
 .soc__name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
 .soc__handle { display: flex; flex-wrap: wrap; column-gap: 8px; font-size: .9375rem; line-height: 1.45; color: var(--mute); font-variant-numeric: tabular-nums; }
-.soc__handle span + span::before { content: "Â·"; margin-right: 8px; }
+.soc__handle span + span::before { content: "\00b7"; margin-right: 8px; }
 /* kedua jejaring setara: ukuran, bentuk, dan bobot sama */
 .soc__links { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 10px; }
 .soc__btn {

@@ -21,6 +21,7 @@ interface RawProject {
   end?: string;
   desc_id?: string;
   desc_en?: string;
+  featured?: boolean;
   photos?: { image?: string; caption_id?: string; caption_en?: string }[];
 }
 
@@ -45,6 +46,8 @@ export interface ArchiveProject {
   /** Kota diambil dari bagian setelah "·" pada meta (Indonesia). Kosong bila tidak ada. */
   city: string;
   alt: string;
+  /** Tampil di Karya terpilih beranda (foto utama rumah jadi yang estetis). */
+  featured: boolean;
   image: ImageMetadata;
   /** Ukuran denah lantai 1 (lebar x panjang) dan luasnya, mis. "6,5 × 10,5 m" dan "68 m²". Kosong bila belum diisi. */
   size: string;
@@ -123,6 +126,7 @@ export function getProjects(lang?: string): ArchiveProject[] {
           type,
           city: metaId.split('·')[1]?.trim() ?? '',
           alt: ((isEn ? p.alt_en : '') || p.alt_id || title).trim(),
+          featured: p.featured === true,
           image,
           size: p.width && p.length ? `${num(p.width, lang)} × ${num(p.length, lang)} m` : '',
           area: p.width && p.length ? `${num(Math.round(p.width * p.length), lang)} m²` : '',

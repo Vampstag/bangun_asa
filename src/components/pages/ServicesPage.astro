@@ -1,7 +1,7 @@
 ---
 /**
  * Halaman Layanan (/services dan /en/services): hero foto, kartu dua layanan beserta cakupannya dan model 3D,
- * cara kerja 7 langkah, FAQ, form.
+ * cara kerja 8 langkah, FAQ, form.
  */
 import Layout from '../../layouts/Layout.astro';
 import Header from '../Header.astro';
@@ -20,7 +20,7 @@ import { langOf } from '../../data/site';
 import { getPages } from '../../data/pages';
 import { t } from '../../i18n';
 import type { IconName } from '../../data/icons';
-import heroImage from '../../assets/real/proyek-4.webp';
+import heroImage from '../../assets/real/proyek-1.webp';
 
 const lang = langOf(Astro.url.pathname);
 const { services: S } = getPages(lang);

@@ -3,7 +3,6 @@ import { Image, getImage } from 'astro:assets';
 import { getHome } from '../../data/home';
 import { langOf, whatsappUrl } from '../../data/site';
 import SectionHead from '../SectionHead.astro';
-import Lightbox from '../Lightbox.astro';
 import SwipeNav from '../SwipeNav.astro';
 
 const lang = langOf(Astro.url.pathname);
@@ -16,7 +15,6 @@ const items = await Promise.all(
     docFull: it.doc ? (await getImage({ src: it.doc.image, width: Math.min(it.doc.image.width, 2000) })).src : '',
   })),
 );
-const hasDocs = items.some((it) => it.doc);
 ---
 
 <!--
@@ -62,7 +60,10 @@ const hasDocs = items.some((it) => it.doc);
               <Image class="quote__av quote__av--photo" src={it.photo} alt="" width={96} height={96} loading="lazy" />
             ) : (
               <span class="quote__av" aria-hidden="true">
-                {it.name.charAt(0).toUpperCase()}
+                {it.name
+                  .replace(/^(Bu|Pak)\s+/i, '')
+                  .charAt(0)
+                  .toUpperCase()}
               </span>
             )}
             <span class="quote__who">
@@ -81,5 +82,4 @@ const hasDocs = items.some((it) => it.doc);
       </a>
     </div>
   </div>
-  {hasDocs && <Lightbox />}
 </section>

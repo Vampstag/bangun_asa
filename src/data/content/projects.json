@@ -1,20 +1,26 @@
 {
   "items": [
     {
-      "title_id": "Rumah Bu L.",
-      "title_en": "Bu L.'s House",
+      "title_id": "Rumah Bu Lintang",
+      "title_en": "Bu Lintang's House",
       "meta_id": "Pembangunan baru · Malang",
       "meta_en": "New build · Malang",
       "image": "/src/assets/uploads/lintang-malang.webp",
-      "alt_id": "Fasad rumah Bu L. di Malang dengan panel kayu vertikal, dinding batu alam, dan jendela hitam, saat tahap finishing",
-      "alt_en": "Facade of Bu L.'s house in Malang with vertical wood panels, natural stone wall, and black windows, during finishing",
+      "alt_id": "Fasad rumah dua lantai Bu Lintang di Malang setelah selesai, dengan panel kayu vertikal, dinding batu alam, dan jendela hitam",
+      "alt_en": "Facade of Bu Lintang's two-storey house in Malang once finished, with vertical wood panels, a natural stone wall, and black windows",
+      "featured": true,
       "width": 6.5,
       "length": 10.5,
       "start": "2026-03",
       "end": "2026-10",
-      "desc_id": "Rumah dua lantai di Malang. Pekerjaan dimulai dari dinding bata ringan lantai satu, lalu struktur lantai dua, rangka atap baja ringan, pemasangan genteng, dan finishing fasad dengan panel kayu vertikal serta dinding batu alam.",
-      "desc_en": "A two-storey house in Malang. Work started with the lightweight brick walls of the ground floor, then the upper-floor structure, light-steel roof frame, roof tiles, and a facade finished with vertical wood panels and a natural stone wall.",
+      "desc_id": "Rumah dua lantai di Malang. Pekerjaan dimulai dari dinding bata ringan lantai satu, lalu struktur lantai dua, rangka atap baja ringan, pemasangan genteng, dan finishing fasad dengan panel kayu vertikal serta dinding batu alam. Foto utama memperlihatkan fasad setelah selesai.",
+      "desc_en": "A two-storey house in Malang. Work started with the lightweight brick walls of the ground floor, then the upper-floor structure, light-steel roof frame, roof tiles, and a facade finished with vertical wood panels and a natural stone wall. The main photo shows the facade once finished.",
       "photos": [
+        {
+          "image": "/src/assets/uploads/lintang-malang-8.webp",
+          "caption_id": "Pemasangan panel kayu vertikal pada fasad",
+          "caption_en": "Installing the vertical wood panels on the facade"
+        },
         {
           "image": "/src/assets/uploads/lintang-malang-1.webp",
           "caption_id": "Dinding bata ringan lantai satu mulai naik",
@@ -53,13 +59,14 @@
       ]
     },
     {
-      "title_id": "Rumah Bu N.",
-      "title_en": "Bu N.'s House",
+      "title_id": "Rumah Bu Nuvita",
+      "title_en": "Bu Nuvita's House",
       "meta_id": "Pembangunan baru · Lamongan",
       "meta_en": "New build · Lamongan",
       "image": "/src/assets/uploads/nuvita-lamongan.webp",
-      "alt_id": "Rumah satu lantai Bu N. di Lamongan dengan atap pelana dan aksen cokelat emas di bagian depan",
-      "alt_en": "Bu N.'s single-storey house in Lamongan with a gabled roof and golden-brown accents on the front",
+      "alt_id": "Rumah satu lantai Bu Nuvita di Lamongan dengan atap pelana dan aksen cokelat emas di bagian depan",
+      "alt_en": "Bu Nuvita's single-storey house in Lamongan with a gabled roof and golden-brown accents on the front",
+      "featured": false,
       "width": 6,
       "length": 12,
       "start": "2026-08",
@@ -95,13 +102,14 @@
       ]
     },
     {
-      "title_id": "Rumah Pak K.",
-      "title_en": "Pak K.'s House",
+      "title_id": "Rumah Pak Khoerul",
+      "title_en": "Pak Khoerul's House",
       "meta_id": "Pembangunan baru · Tuban",
       "meta_en": "New build · Tuban",
       "image": "/src/assets/uploads/khoerul-tuban.webp",
-      "alt_id": "Rumah Pak K. di Tuban yang sudah berdiri, dipegang berdampingan dengan gambar desain fasadnya",
-      "alt_en": "Pak K.'s house in Tuban as built, held next to its facade design drawing",
+      "alt_id": "Rumah Pak Khoerul di Tuban yang sudah berdiri, dipegang berdampingan dengan gambar desain fasadnya",
+      "alt_en": "Pak Khoerul's house in Tuban as built, held next to its facade design drawing",
+      "featured": false,
       "width": 9,
       "length": 8.75,
       "start": "2026-07",
@@ -142,20 +150,26 @@
       ]
     },
     {
-      "title_id": "Rumah Dua Lantai Pak Y.",
-      "title_en": "Pak Y.'s Two-Storey House",
+      "title_id": "Rumah Dua Lantai Pak Yoga",
+      "title_en": "Pak Yoga's Two-Storey House",
       "meta_id": "Pembangunan baru · Tuban",
       "meta_en": "New build · Tuban",
       "image": "/src/assets/uploads/yoga-tuban.webp",
-      "alt_id": "Rumah dua lantai Pak Y. di Tuban dengan fasad putih, aksen bata merah, dan ventilasi roster",
-      "alt_en": "Pak Y.'s two-storey house in Tuban with a white facade, red brick accents, and a breeze-block screen",
+      "alt_id": "Fasad rumah dua lantai Pak Yoga di Tuban setelah selesai, dengan aksen bata oranye, roster putih, dan balkon berpagar hitam",
+      "alt_en": "Facade of Pak Yoga's two-storey house in Tuban once finished, with orange brick accents, a white breeze-block screen, and a black-railed balcony",
+      "featured": true,
       "width": 7.5,
       "length": 15.5,
       "start": "2026-01",
       "end": "2026-10",
-      "desc_id": "Rumah dua lantai di Tuban. Pekerjaan berawal dari bangunan lama di lokasi, lalu pondasi dan pembesian, pengangkatan material dengan crane, struktur dua lantai dari bata ringan, pengecatan fasad, dan tangga kayu di dalam.",
-      "desc_en": "A two-storey house in Tuban. Work began with the old structure on site, then the foundation and reinforcement, lifting materials by crane, a two-storey lightweight brick structure, facade painting, and a timber staircase inside.",
+      "desc_id": "Rumah dua lantai di Tuban. Pekerjaan berawal dari bangunan lama di lokasi, lalu pondasi dan pembesian, pengangkatan material dengan crane, struktur dua lantai dari bata ringan, pengecatan fasad, dan tangga kayu di dalam. Foto utama memperlihatkan fasad setelah selesai.",
+      "desc_en": "A two-storey house in Tuban. Work began with the old structure on site, then the foundation and reinforcement, lifting materials by crane, a two-storey lightweight brick structure, facade painting, and a timber staircase inside. The main photo shows the facade once finished.",
       "photos": [
+        {
+          "image": "/src/assets/uploads/yoga-tuban-8.webp",
+          "caption_id": "Fasad saat tahap pengecatan",
+          "caption_en": "The facade during painting"
+        },
         {
           "image": "/src/assets/uploads/yoga-tuban-1.webp",
           "caption_id": "Kondisi bangunan lama di lokasi sebelum pekerjaan dimulai",
@@ -194,13 +208,14 @@
       ]
     },
     {
-      "title_id": "Renovasi Rumah Pak A.R.",
-      "title_en": "Pak A.R.'s House Renovation",
+      "title_id": "Renovasi Rumah Pak Arma",
+      "title_en": "Pak Arma's House Renovation",
       "meta_id": "Renovasi · Tuban",
       "meta_en": "Renovation · Tuban",
       "image": "/src/assets/uploads/arma-tuban.webp",
-      "alt_id": "Taman dalam rumah Pak A.R. di Tuban setelah renovasi, dengan pintu kaca berbingkai hitam dan dinding abu-abu",
-      "alt_en": "Inner courtyard of Pak A.R.'s house in Tuban after renovation, with black-framed glass doors and a grey wall",
+      "alt_id": "Taman dalam rumah Pak Arma di Tuban setelah renovasi, dengan pintu kaca berbingkai hitam dan dinding abu-abu",
+      "alt_en": "Inner courtyard of Pak Arma's house in Tuban after renovation, with black-framed glass doors and a grey wall",
+      "featured": false,
       "width": 12.2,
       "length": 9.2,
       "start": "2026-04",
@@ -246,13 +261,14 @@
       ]
     },
     {
-      "title_id": "Rumah Pak A.H.",
-      "title_en": "Pak A.H.'s House",
+      "title_id": "Rumah Pak Ahsan",
+      "title_en": "Pak Ahsan's House",
       "meta_id": "Pembangunan baru · Tuban",
       "meta_en": "New build · Tuban",
       "image": "/src/assets/uploads/ahsan-tuban.webp",
-      "alt_id": "Rumah satu lantai Pak A.H. di Tuban saat tahap plesteran dan pengecatan",
-      "alt_en": "Pak A.H.'s single-storey house in Tuban during plastering and painting",
+      "alt_id": "Rumah satu lantai Pak Ahsan di Tuban saat tahap plesteran dan pengecatan",
+      "alt_en": "Pak Ahsan's single-storey house in Tuban during plastering and painting",
+      "featured": false,
       "start": "2026-07",
       "end": "2026-09",
       "desc_id": "Rumah baru di Tuban. Dokumentasi mencakup dinding bata ringan dengan perancah, rangka atap baja ringan, pemasangan genteng, dan pemasangan lantai keramik.",
@@ -286,13 +302,14 @@
       ]
     },
     {
-      "title_id": "Renovasi Rumah Pak E.",
-      "title_en": "Pak E.'s House Renovation",
+      "title_id": "Renovasi Rumah Pak Edy",
+      "title_en": "Pak Edy's House Renovation",
       "meta_id": "Renovasi · Bojonegoro",
       "meta_en": "Renovation · Bojonegoro",
       "image": "/src/assets/uploads/edy-bojonegoro.webp",
-      "alt_id": "Fasad rumah Pak E. di Bojonegoro dengan dinding roster bermotif kotak berwarna bata saat renovasi",
-      "alt_en": "Facade of Pak E.'s house in Bojonegoro with a brick-red grid breeze-block wall during renovation",
+      "alt_id": "Fasad rumah Pak Edy di Bojonegoro dengan dinding roster bermotif kotak berwarna bata saat renovasi",
+      "alt_en": "Facade of Pak Edy's house in Bojonegoro with a brick-red grid breeze-block wall during renovation",
+      "featured": false,
       "width": 10,
       "length": 14,
       "start": "2026-05",
@@ -338,20 +355,46 @@
       ]
     },
     {
-      "title_id": "Renovasi Rumah Pak S.",
-      "title_en": "Pak S.'s House Renovation",
+      "title_id": "Renovasi Rumah Pak Suwarno",
+      "title_en": "Pak Suwarno's House Renovation",
       "meta_id": "Renovasi · Tuban",
       "meta_en": "Renovation · Tuban",
       "image": "/src/assets/uploads/suwarno-tuban.webp",
-      "alt_id": "Ruang tangga rumah Pak S. di Tuban dengan dinding putih dan anak tangga kayu saat finishing",
-      "alt_en": "Staircase hall of Pak S.'s house in Tuban with white walls and timber steps during finishing",
+      "alt_id": "Tampak depan rumah dua lantai Pak Suwarno di Tuban setelah renovasi, dengan roster putih bermotif dan pagar besi",
+      "alt_en": "Front of Pak Suwarno's two-storey house in Tuban after renovation, with a patterned white breeze-block screen and an iron gate",
+      "featured": false,
       "width": 5.2,
       "length": 12.3,
       "start": "2026-07",
       "end": "2026-12",
-      "desc_id": "Renovasi rumah di Tuban. Foto menunjukkan kondisi sebelum renovasi, plesteran dinding, pemasangan plafon, tangga, keramik lorong samping, dan roster di bagian depan.",
-      "desc_en": "A house renovation in Tuban. The photos show the house before renovation, wall plastering, ceilings, the staircase, new tiles in the side passage, and a breeze-block screen at the front.",
+      "desc_id": "Renovasi rumah di Tuban. Foto menunjukkan kondisi sebelum renovasi, plesteran dinding, pemasangan plafon, tangga, keramik lorong samping, dan roster di bagian depan. Foto utama dan empat foto pertama di galeri diambil saat serah terima.",
+      "desc_en": "A house renovation in Tuban. The photos show the house before renovation, wall plastering, ceilings, the staircase, new tiles in the side passage, and a breeze-block screen at the front. The main photo and the first four gallery photos were taken at handover.",
       "photos": [
+        {
+          "image": "/src/assets/uploads/suwarno-tuban-9.webp",
+          "caption_id": "Tangga kayu dengan railing besi hitam setelah selesai",
+          "caption_en": "The timber staircase with black iron railing once finished"
+        },
+        {
+          "image": "/src/assets/uploads/suwarno-tuban-10.webp",
+          "caption_id": "Lorong dan pintu belakang dengan lantai keramik mengilap",
+          "caption_en": "The corridor and back door with glossy ceramic floors"
+        },
+        {
+          "image": "/src/assets/uploads/suwarno-tuban-11.webp",
+          "caption_id": "Area cuci dan jemur dengan keramik bermotif",
+          "caption_en": "The wash and drying area with patterned tiles"
+        },
+        {
+          "image": "/src/assets/uploads/suwarno-tuban-12.webp",
+          "caption_id": "Ruang lantai satu setelah selesai, plafon dan lantai keramik rapi",
+          "caption_en": "The ground-floor space once finished, with neat ceiling and ceramic floor"
+        },
+        {
+          "image": "/src/assets/uploads/suwarno-tuban-8.webp",
+          "caption_id": "Tangga dan ruang dalam saat tahap finishing",
+          "caption_en": "The staircase and interior during finishing"
+        },
         {
           "image": "/src/assets/uploads/suwarno-tuban-1.webp",
           "caption_id": "Kondisi rumah sebelum direnovasi",
@@ -385,13 +428,14 @@
       ]
     },
     {
-      "title_id": "Renovasi Rumah Bu R.",
-      "title_en": "Bu R.'s House Renovation",
+      "title_id": "Renovasi Rumah Bu Riyanti",
+      "title_en": "Bu Riyanti's House Renovation",
       "meta_id": "Renovasi · Tuban",
       "meta_en": "Renovation · Tuban",
       "image": "/src/assets/uploads/riyanti-tuban.webp",
-      "alt_id": "Fasad rumah Bu R. di Tuban dengan lantai atas baru berwarna putih saat pekerjaan akhir",
-      "alt_en": "Facade of Bu R.'s house in Tuban with a new white upper floor during final works",
+      "alt_id": "Fasad rumah Bu Riyanti di Tuban dengan lantai atas baru berwarna putih saat pekerjaan akhir",
+      "alt_en": "Facade of Bu Riyanti's house in Tuban with a new white upper floor during final works",
+      "featured": false,
       "width": 5.5,
       "length": 18,
       "start": "2026-07",
@@ -432,13 +476,14 @@
       ]
     },
     {
-      "title_id": "Rumah Bu B.",
-      "title_en": "Bu B.'s House",
+      "title_id": "Rumah Bu Bertha",
+      "title_en": "Bu Bertha's House",
       "meta_id": "Pembangunan baru · Gresik",
       "meta_en": "New build · Gresik",
       "image": "/src/assets/uploads/bertha-gresik.webp",
-      "alt_id": "Rumah Bu B. di Gresik dengan rangka atap baja ringan dan dinding bata ringan saat tahap struktur",
-      "alt_en": "Bu B.'s house in Gresik with a light-steel roof frame and lightweight brick walls during the structure stage",
+      "alt_id": "Rumah Bu Bertha di Gresik dengan rangka atap baja ringan dan dinding bata ringan saat tahap struktur",
+      "alt_en": "Bu Bertha's house in Gresik with a light-steel roof frame and lightweight brick walls during the structure stage",
+      "featured": false,
       "start": "2025-11",
       "end": "2026-03",
       "desc_id": "Rumah baru di Gresik, dari lahan awal. Foto merekam pondasi, dinding bata ringan, pemasangan rangka atap baja ringan, sampai tampak depan beratap pelana.",
@@ -477,13 +522,14 @@
       ]
     },
     {
-      "title_id": "Renovasi Rumah Pak D.",
-      "title_en": "Pak D.'s House Renovation",
+      "title_id": "Renovasi Rumah Pak Dadang",
+      "title_en": "Pak Dadang's House Renovation",
       "meta_id": "Renovasi · Tuban",
       "meta_en": "Renovation · Tuban",
       "image": "/src/assets/uploads/dadang-tuban.webp",
-      "alt_id": "Teras rumah Pak D. di Tuban dengan panel ornamen geometris saat renovasi",
-      "alt_en": "Terrace of Pak D.'s house in Tuban with a geometric ornamental panel during renovation",
+      "alt_id": "Teras rumah Pak Dadang di Tuban dengan panel ornamen geometris saat renovasi",
+      "alt_en": "Terrace of Pak Dadang's house in Tuban with a geometric ornamental panel during renovation",
+      "featured": false,
       "width": 6,
       "length": 12,
       "start": "2026-04",
