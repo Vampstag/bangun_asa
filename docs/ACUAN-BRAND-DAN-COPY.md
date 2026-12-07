@@ -10,14 +10,48 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 - **Urutan beranda:** hero, lalu **Enam Alasan Memilih Bangun Asa** (pembeda utama, `home/Why.astro`), baru bagian lain. **Legalitas dipindah ke paling bawah**
   (di atas footer) karena SK Kemenkum baru terbit 2026.
 - **Testimoni berbentuk slider horizontal**, bukan deret panjang ke bawah. Yang memiliki foto (dokumentasi nyata) didahulukan.
-- **Nada kalimat: rendah hati, sederhana, dan ramah.** Frasa "bisa Anda cek sendiri" dan "hasil kerja yang bisa Anda lihat sendiri" sudah diganti, dan judul yang terasa kaku atau membanggakan
-  ikut dilunakkan: "Legalitas Perusahaan Kami", "Proyek yang Pernah Kami Kerjakan", "Cerita dari Klien Kami", "Kami Bantu Bangun, dari Rumah sampai Ruang Usaha". Hindari kata yang menantang ("bisa Anda cek"),
-  membanding-bandingkan dengan kontraktor lain ("pembeda kami"), atau berlebihan ("dibangun benar", "yang andal"); pakai kalimat pendek dan "kami berusaha" bila perlu.
+- **Nada kalimat:** frasa "bisa Anda cek sendiri" dan "hasil kerja yang bisa Anda lihat sendiri" diganti menjadi "Transparansi dokumen legalitas yang dapat Anda
+  tinjau kapan saja" dan "Lihat rekam jejak proyek yang telah kami selesaikan". Hindari nada yang terkesan menantang.
 - **Visual:** tanpa foto atau video stok bermodel asing atau bernuansa kebarat-baratan. Video hero memakai hanya rekaman lapangan (klip tangan di meja gambar,
   cetak biru berwatermark, dan tumpukan kayu sudah dibuang). Foto stok arsitektur `img/p2.webp` dihapus.
 - **Slot pembaruan data (menunggu suplai tim, Mbak Nana):** proyek terbaru termasuk rumah Bu Lintang (admin, Proyek), titik peta (admin, Kontak dan sosial, "Peta lokasi"),
   dan nomor CS tambahan (admin, Kontak dan sosial). Lihat `PANDUAN-EDITOR.md`.
 - **Dipertahankan:** tautan media sosial, video TikTok, dan semua tombol rujukan penawaran (CTA).
+
+### Portofolio (7 Desember 2026)
+
+Sumber foto adalah folder `WEB BANGUN ASA/` di akar proyek (5 GB, **tidak ikut ke GitHub**, ada di `.gitignore`; isinya juga memuat bukti pembayaran
+dan gambar kerja klien). Satu folder per klien. Daftar proyek di `src/data/content/projects.json` memakai 11 klien, satu foto sampul 4:5 per proyek
+(`src/assets/uploads/<nama>-<kota>.webp`, dipangkas supaya watermark alamat dari kamera lapangan tidak tampil). **Nama klien ditampilkan sebagai inisial**
+(Rumah Bu L.), nama lengkap hanya ada di folder sumber. Ukuran diambil dari denah lantai 1 pada gambar kerja (lebar x panjang keseluruhan, termasuk teras dan carport),
+waktu pengerjaan dari tanggal foto lapangan paling awal dan paling akhir.
+
+| Inisial | Kota | Jenis | Denah (m) | Pengerjaan | Catatan |
+| --- | --- | --- | --- | --- | --- |
+| Bu L. | Malang | Baru | 6,5 × 10,5 | Mar–Okt 2026 | Proyek terbaru yang diminta klien; dua lantai; foto saat finishing fasad |
+| Bu N. | Lamongan | Baru | 6 × 12 | Agu–Sep 2026 | Fasad depan sudah jadi |
+| Pak K. | Tuban | Baru | 9 × 8,75 | Jul–Okt 2026 | Rumah jadi, dipegang berdampingan dengan gambar fasad |
+| Pak Y. | Tuban | Baru | 7,5 × 15,5 | Jan–Okt 2026 | Dua lantai; folder serah terima (STB) bertanggal 4 Okt 2026. Foto bertanggal Des 2026 di folder "Pak Yoga 2" adalah foto susulan |
+| Pak A.R. | Tuban | Renovasi | 12,2 × 9,2 | Apr–Jul 2026 | Denah tidak persegi, diambil ukuran terluas |
+| Pak A.H. | Tuban | Baru | belum ada gambar | Jul–Sep 2026 | Tahap plesteran dan cat |
+| Pak E. | Bojonegoro | Renovasi | 10 × 14 | Mei–Sep 2026 | Ukuran termasuk bagian lama (eksisting) |
+| Pak S. | Tuban | Renovasi | 5,2 × 12,3 | Jul–Des 2026 | Dua lantai |
+| Bu R. | Tuban | Renovasi | 5,5 × 18 | Jul–Okt 2026 | Lantai atas baru |
+| Bu B. | Gresik | Baru | belum pasti | Nov 2025–Mar 2026 | Peletakan batu pertama 29 Nov–1 Des 2025 (dari data EXIF; tanggal file di folder itu menyesatkan karena hasil salinan Juli 2026). Hanya ada gambar lama; foto terakhir 2 Mar 2026 di tahap rangka atap |
+| Pak D. | Tuban | Renovasi | 6 × 12 | Apr–Mei 2026 | Gambar kerja memakai kop proyek lain (Ahsana), ukuran dari denah itu |
+
+Tidak dipakai: **Bu Iis (Kuningan, Jawa Barat)** karena di luar wilayah layanan hasil revisi klien, **Pak Resa (Tuban)** karena baru ada render 3D, dan
+**Bu Mur (Tuban)** karena tidak ada foto. Jenis proyek (baru atau renovasi) disimpulkan dari foto dan nama gambar kerja, jadi perlu dikonfirmasi tim.
+Sebagian besar foto masih tahap pengerjaan; ganti dengan foto serah terima saat tersedia (folder "Serah Terima Bangunan" berisi foto yang memperlihatkan wajah klien,
+jadi perlu izin dulu sebelum tayang).
+
+Situs sengaja tidak menandai proyek sebagai selesai atau masih berjalan. Bukti yang ada hanya foto dan penjelasan; folder serah terima (STB) hanya ada untuk
+Pak Y., Pak E., Pak S., serta pintasan STB untuk Pak K., Pak A.H., dan Bu R. Urutan di situs otomatis dari yang terbaru (bulan terakhir, lalu bulan mulai).
+Bulan di tabel diambil dari tanggal di nama file, data EXIF, dan nama folder pekan, bukan dari tanggal ubah file (sering berupa waktu salin).
+
+Setiap proyek punya 5 sampai 8 foto pengerjaan (foto utama ditambah galeri, keterangan singkat per foto) dan penjelasan dua kalimat di halaman rincian
+`/projects/<alamat>`. Foto yang berwatermark alamat klien, dan foto yang memperlihatkan wajah klien, sengaja tidak dipakai. Penjelasan hanya menyebut
+pekerjaan yang terlihat di foto; tim perlu memeriksanya sebelum tayang.
 
 ## 1. Isi brief
 

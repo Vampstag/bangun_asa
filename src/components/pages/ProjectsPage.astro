@@ -9,7 +9,6 @@ import Footer from '../Footer.astro';
 import SideNav from '../SideNav.astro';
 import Cta from '../Cta.astro';
 import QuoteForm from '../QuoteForm.astro';
-import Lightbox from '../Lightbox.astro';
 import PageHeroH from './PageHeroH.astro';
 import ProjectExplorer from './ProjectExplorer.astro';
 import { langOf } from '../../data/site';
@@ -38,5 +37,4 @@ const { projects: P } = getPages(lang);
   </main>
   <Footer />
   <SideNav page="projects" />
-  <Lightbox />
 </Layout>

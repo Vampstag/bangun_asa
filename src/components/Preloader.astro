@@ -346,34 +346,12 @@ import PreloaderScreen from './PreloaderScreen.astro';
   .pre--enter .pre__sheet--dark {
     animation-delay: 0.08s;
   }
-  .pre__desc,
   .pre__spin {
     transition: opacity 0.3s ease;
   }
-  .pre.is-out .pre__desc,
   .pre.is-out .pre__spin {
     animation: none;
     opacity: 0;
-  }
-  .pre__desc {
-    display: grid;
-    padding-bottom: 2.1vw;
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.82);
-    opacity: 0;
-  }
-  .pre.is-go .pre__desc {
-    animation: pre-fade 0.7s ease 0.45s forwards;
-  }
-  .pre.pre--short.is-go .pre__desc {
-    animation: pre-fade 0.4s ease 0.18s forwards;
-  }
-  .pre.pre--short.is-out .pre__desc {
-    animation: none;
   }
   .pre__spin {
     width: 16px;
@@ -398,10 +376,8 @@ import PreloaderScreen from './PreloaderScreen.astro';
     .pre__w:first-child {
       margin-bottom: -0.14em;
     }
-    .pre__desc,
     .pre__spin {
       margin-bottom: 0;
-      padding-bottom: 0;
     }
   }
   /* header ikut turun masuk setelah layar pembuka memudar */

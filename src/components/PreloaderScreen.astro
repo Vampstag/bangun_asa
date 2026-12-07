@@ -2,8 +2,6 @@
 /** Tampilan layar pembuka (tanpa logika). Dipakai Preloader.astro untuk muat pertama dan untuk pindah halaman. */
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/mark.png';
-import { langOf } from '../data/site';
-import { t } from '../i18n';
 
 interface Props {
   id?: string;
@@ -11,7 +9,6 @@ interface Props {
 }
 const { id, class: extra } = Astro.props;
 
-const lines = t(langOf(Astro.url.pathname)).home.hero.tag.split(' · ');
 const words = ['Bangun', 'Asa'];
 // nomor urut huruf menerus dari kata pertama ke kata kedua, untuk jeda bergelombang
 const letters = words.map((word, w) =>
@@ -42,10 +39,6 @@ const letters = words.map((word, w) =>
             ))}
           </span>
         ))}
-      </p>
-      <p class="pre__desc">
-        <span>({lines[0]}</span>
-        <span>{lines[1]})</span>
       </p>
       <i class="pre__spin"></i>
     </div>

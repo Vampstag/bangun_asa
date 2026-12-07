@@ -168,17 +168,8 @@ export const SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Gambaran singkat (tepat di bawah hero)',
-        desc: 'Beberapa kalimat tentang Bangun Asa sebelum enam alasan memilih. Kata di antara tanda bintang (*seperti ini*) disorot merah dan tebal.',
-        fields: [
-          text('home.overview.label', 'Label'),
-          area('home.overview.text', 'Kalimat gambaran'),
-          text('home.overview.more', 'Tautan ke halaman Tentang'),
-        ],
-      },
-      {
-        title: 'Enam alasan memilih (ikon bergantian)',
-        desc: 'Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda. Urutan dan ikonnya tetap.',
+        title: 'Enam alasan memilih (tepat di bawah hero)',
+        desc: 'Pembeda utama dari kontraktor lain. Judul tiap alasan ada di "Tentang kami dan alasan memilih"; di sini ringkasannya untuk beranda.',
         fields: [
           title('home.whyHome.title', 'Judul'),
           area('home.whyHome.lead', 'Kalimat pengantar'),
@@ -549,7 +540,7 @@ export const SECTIONS: Section[] = [
     kind: 'data',
     file: 'projects.json',
     preview: '/projects',
-    desc: 'Foto dan judul proyek. Urutan di sini adalah urutan di situs. Disarankan 4 sampai 8 proyek untuk beranda.',
+    desc: 'Foto, judul, ukuran, waktu, penjelasan, dan foto tambahan tiap proyek. Pakai inisial klien di judul (contoh: Rumah Bu L.). Di situs, proyek otomatis diurutkan dari yang terbaru (menurut bulan selesai atau foto terakhir); pengunjung bisa mengganti urutannya. Setiap proyek punya halaman rincian sendiri.',
     groups: [
       {
         title: 'Daftar proyek',
@@ -573,6 +564,41 @@ export const SECTIONS: Section[] = [
               text('meta_en', 'Jenis dan lokasi (Inggris)'),
               text('alt_id', 'Deskripsi foto (Indonesia)', 'Untuk pembaca layar dan Google.'),
               text('alt_en', 'Deskripsi foto (Inggris)'),
+              num('width', 'Lebar denah (meter)', {
+                min: 2,
+                max: 100,
+                step: 0.05,
+                hint: 'Lebar denah lantai 1, dari gambar kerja. Kosongkan bila belum pasti. Luas dihitung otomatis dari lebar x panjang.',
+              }),
+              num('length', 'Panjang denah (meter)', { min: 2, max: 100, step: 0.05 }),
+              text('start', 'Mulai dikerjakan', 'Format tahun-bulan, contoh: 2026-03'),
+              text('end', 'Selesai atau foto terakhir', 'Format tahun-bulan, contoh: 2026-10. Boleh kosong.'),
+              area(
+                'desc_id',
+                'Penjelasan proyek (Indonesia)',
+                'Dua atau tiga kalimat: jenis bangunan, kota, dan pekerjaan yang terlihat di foto. Tampil di halaman rincian proyek. Tulis apa adanya, jangan melebihkan.',
+              ),
+              area('desc_en', 'Penjelasan proyek (Inggris)', 'Boleh dikosongkan; situs memakai penjelasan Indonesia.'),
+              list(
+                'photos',
+                'Foto pengerjaan (tambahan)',
+                'foto',
+                '{caption_id}',
+                [
+                  {
+                    t: 'image',
+                    k: 'image',
+                    label: 'Foto',
+                    hint: 'Foto tahap pengerjaan atau hasil. Hindari foto yang memperlihatkan wajah klien tanpa izin, dan foto bertanda air.',
+                    req: true,
+                  },
+                  text('caption_id', 'Keterangan (Indonesia)', 'Contoh: Pemasangan rangka atap baja ringan.'),
+                  text('caption_en', 'Keterangan (Inggris)', 'Boleh dikosongkan.'),
+                ],
+                {
+                  hint: 'Foto utama di atas tampil pertama. Foto di sini tampil di halaman rincian proyek, urut dari atas ke bawah.',
+                },
+              ),
             ],
             { min: 1 },
           ),

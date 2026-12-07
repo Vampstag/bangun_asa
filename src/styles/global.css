@@ -527,6 +527,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .card__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-top: 16px; }
 .card__meta h3 { font-size: var(--fs-h4); font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
 .card__meta span { font-size: .88rem; color: var(--mute); }
+.card__meta small { flex-basis: 100%; font-size: .8125rem; color: var(--mute); font-variant-numeric: tabular-nums; }
 .card--end {
   grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label arrow" "title arrow";
   align-items: center; row-gap: 6px; padding: clamp(20px, 3vw, 28px);
@@ -1679,59 +1680,29 @@ html[data-perf="lite"] .hdr.on-dark::before { background: rgba(20, 17, 17, .96);
 .swipe button:active { background: var(--dark); color: #fff; }
 .swipe svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- beranda: gambaran singkat tentang Bangun Asa (tepat di bawah hero) ---------- */
-.ov { padding-block: var(--pad) 0; }
-.ov__text { margin-top: var(--space-label); max-width: 26em; font-size: clamp(1.5rem, 2.9vw, 2.6rem); font-weight: 500; line-height: 1.22; letter-spacing: -.025em; }
-.ov__text strong { font-weight: 600; color: var(--red); }
-.ov__more { margin-top: clamp(24px, 3vw, 36px); }
-
-/* ---------- beranda: enam alasan memilih Bangun Asa (sticky scroll: alasan digulir, ikon besar menempel di pinggir) ---------- */
+/* ---------- beranda: enam alasan memilih Bangun Asa (pembeda utama, tepat di bawah hero) ---------- */
 .why { padding-block: var(--pad) clamp(56px, 7vw, 100px); }
-.why__top { display: grid; gap: var(--space-title); margin-bottom: clamp(16px, 3vw, 40px); }
+.why__top { display: grid; gap: var(--space-title); margin-bottom: var(--head-gap); }
 .why__top .head { margin-bottom: 0; }
 .why__lead { max-width: 56ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .66); }
-.why__main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 48px); align-items: start; --i: 0; }
-.why__list { list-style: none; }
-.why__item { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 68svh; }
-.why__no { font-size: .875rem; font-weight: 600; letter-spacing: .06em; color: var(--red); font-variant-numeric: tabular-nums; }
-.why__ttl { max-width: 14ch; font-size: clamp(2.1rem, 3.9vw, 3.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
-.why__item p { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .66); }
-/* teks berganti dengan naik dan memudar bertahap; yang belum giliran turun sedikit dan redup */
-.why__no, .why__ttl, .why__item p { transition: opacity .7s var(--ease), transform .8s var(--ease); }
-.js .why__item:not(.is-active) .why__no, .js .why__item:not(.is-active) .why__ttl, .js .why__item:not(.is-active) p { opacity: .22; transform: translateY(22px); }
-.why__item.is-active .why__ttl { transition-delay: .06s; }
-.why__item.is-active p { transition-delay: .13s; }
-/* ikon 3D besar yang melebar ke pinggir layar, tanpa kotak; cahaya merah lembut di belakangnya */
-.why__visual { position: sticky; top: 9svh; height: 82svh; max-height: 700px; min-height: 340px; }
-.why__visual::before { content: ""; position: absolute; inset: 4% 0 8% 4%; background: radial-gradient(closest-side, rgba(229, 15, 38, .13), rgba(229, 15, 38, 0) 74%); pointer-events: none; }
-.why__count { position: absolute; z-index: 2; left: 0; top: 1%; display: flex; align-items: baseline; gap: 10px; font-size: clamp(3.4rem, 6.4vw, 6rem); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; pointer-events: none; }
-.why__cur { display: block; height: 1em; overflow: hidden; }
-.why__roll { display: flex; flex-direction: column; transform: translateY(calc(var(--i) * -1em)); transition: transform .75s var(--ease); }
-.why__roll b { display: block; height: 1em; font-weight: 500; }
-.why__tot { font-size: .24em; letter-spacing: 0; color: var(--mute); }
-/* ikon besar datar yang bergantian di tengah panggung: yang aktif membesar dari kecil dan sedikit berputar, yang lepas naik dan memudar;
-   --p (gulir) menggesernya pelan ke atas-bawah supaya terasa ikut tergulir */
-.why__stage { position: absolute; inset: 0; display: grid; place-items: center; }
-.why__flat { position: absolute; width: min(52%, 360px); aspect-ratio: 1; display: grid; place-items: center; color: var(--red); opacity: 0; pointer-events: none;
-  transform: translateY(calc(var(--p, 0) * 26px + 34px)) scale(.8) rotate(-7deg); transition: opacity .55s var(--ease), transform .9s var(--ease); }
-.why__flat.is-on { opacity: 1; transform: translateY(calc(var(--p, 0) * 26px)) scale(1) rotate(0); animation: why-float 6s ease-in-out infinite .9s; }
-.why__flat svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes why-float { 50% { translate: 0 -10px; } }
-html:not(.js) .why__flat:not(.is-on) { display: none; }
-@media (prefers-reduced-motion: reduce) { .why__flat, .why__flat.is-on { transition: opacity .3s; animation: none; } }
-html[data-perf="lite"] .why__flat.is-on { animation: none; }
+/* enam alasan: kartu berbingkai tipis mengikuti bahasa desain situs (garis halus, sudut tipis, datar); ikon mengisi merah dan kartu naik sedikit saat disorot */
+.why__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.why__card { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: start; gap: 12px; padding: clamp(24px, 2.4vw, 32px); min-height: 260px; background: #fbfaf8; border: 1px solid var(--line); border-radius: var(--r-card);
+  transition: transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease); }
+.why__card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(260px circle at var(--mx, 85%) var(--my, 0%), rgba(198, 40, 40, .08), transparent 70%); opacity: 0; transition: opacity .4s; }
+.why__card:hover { transform: translateY(-4px); border-color: rgba(18, 18, 18, .3); box-shadow: 0 16px 36px -24px rgba(18, 18, 18, .3); }
+.why__card:hover::before { opacity: 1; }
+.why__no { position: absolute; top: clamp(24px, 2.4vw, 32px); right: clamp(24px, 2.4vw, 32px); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: var(--red); font-variant-numeric: tabular-nums; }
+.why__ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-card); transition: background .35s, color .35s, border-color .35s; }
+.why__ico svg { width: 22px; height: 22px; }
+.why__card:hover .why__ico { color: #fff; background: var(--red); border-color: var(--red); }
+.why__card h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.why__card p { max-width: 38ch; color: rgba(18, 18, 18, .66); line-height: 1.6; }
+@media (hover: none) { .why__card:hover { transform: none; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .why__card, .why__card:hover, .why__ico { transition: none; transform: none; } }
 .why .stats { margin-top: clamp(40px, 6vw, 72px); }
 .why__more { margin-top: clamp(28px, 4vw, 40px); }
-@media (max-width: 900px) {
-  /* HP: ikon menempel di atas layar (di bawah header; naik ke tepi atas saat header menepi) selagi alasan digulir di bawahnya */
-  .why__main { grid-template-columns: 1fr; gap: 0; }
-  .why__visual { order: -1; top: 74px; z-index: 4; height: clamp(170px, 27svh, 250px); min-height: 0; margin-inline: calc(var(--gut) * -1); background: var(--bg); transition: top .5s var(--ease); }
-  html[data-hdr-hidden] .why__visual { top: 0; }
-  .why__item { min-height: 44svh; }
-  .why__ttl { font-size: var(--fs-h2); }
-  .why__visual { margin-right: calc(var(--gut) * -1); }
-  .why__count { display: none; }
-}
+@media (max-width: 900px) { .why__list { grid-template-columns: 1fr; } .why__card { min-height: 0; } }
 
 /* ---------- ritme judul yang konsisten ---------- */
 .hero__title, .hh__title, .phero__title { line-height: 1.05; }

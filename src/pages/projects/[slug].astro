@@ -1,0 +1,11 @@
+---
+// Route /projects/<alamat> (Indonesia). Versi Inggris: src/pages/en/projects/[slug].astro.
+import Page from '../../components/pages/ProjectDetail.astro';
+import { getProjects } from '../../data/pages';
+
+export function getStaticPaths() {
+  return getProjects('id').map((p) => ({ params: { slug: p.slug } }));
+}
+---
+
+<Page />

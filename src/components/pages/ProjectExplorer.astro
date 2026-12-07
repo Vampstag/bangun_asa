@@ -4,20 +4,15 @@
  * pilihan tampilan Kisi atau Daftar (pilihan tampilan diingat di perangkat pengunjung). Pola dari referensi Asritektur.
  * Data dari src/data/content/projects.json (dashboard). Tanpa JavaScript, semua proyek tampil sebagai kisi biasa.
  */
-import { Image, getImage } from 'astro:assets';
-import { langOf, whatsappUrl } from '../../data/site';
+import { Image } from 'astro:assets';
+import { href, langOf, whatsappUrl } from '../../data/site';
 import { getPages, getProjects } from '../../data/pages';
 
 const lang = langOf(Astro.url.pathname);
 const f = getPages(lang).projects.filters;
 
-const items = await Promise.all(
-  getProjects(lang).map(async (p) => ({
-    ...p,
-    // versi besar untuk pratinjau penuh
-    full: (await getImage({ src: p.image, width: Math.min(p.image.width, 1600) })).src,
-  })),
-);
+const items = getProjects(lang);
+const here = Astro.url.pathname;
 const typeLabel = { new: f.new, renovation: f.renovation };
 const types = (['new', 'renovation'] as const).filter((k) => items.some((p) => p.type === k));
 const cities = [...new Set(items.map((p) => p.city).filter(Boolean))];
@@ -25,11 +20,16 @@ const groups = [
   { key: 'type', label: f.type, options: types.map((k) => ({ value: k as string, label: typeLabel[k] })) },
   { key: 'city', label: f.city, options: cities.map((c) => ({ value: c, label: c })) },
 ].filter((g) => g.options.length > 1);
+// luas denah: slider rentang, hanya bila ada beberapa ukuran berbeda
+const sizes = items.map((p) => p.areaM2).filter((n) => n > 0);
+const rMin = sizes.length ? Math.floor(Math.min(...sizes) / 10) * 10 : 0;
+const rMax = sizes.length ? Math.ceil(Math.max(...sizes) / 10) * 10 : 0;
+const hasRange = rMax > rMin;
+const hasFilters = groups.length > 0 || hasRange;
 const countText = f.count.replace('{n}', String(items.length)).replace('{total}', String(items.length));
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="sec px" id="proyek" data-px data-view="grid">
+<section class="sec px" id="proyek" data-px data-view="list">
   <div class="wrap">
     <h2 class="sr-only">{f.heading}</h2>
 
@@ -49,7 +49,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </svg>
         </button>
       </div>
-      {groups.length > 0 && (
+      {hasFilters && (
         <button type="button" class="px__toggle" aria-expanded="false" aria-controls="px-panel" data-px-toggle>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 7h16M7 12h10M10 17h4" />
@@ -60,7 +60,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       )}
     </div>
 
-    {groups.length > 0 && (
+    {hasFilters && (
       <div class="px__panel" id="px-panel" inert data-px-panel>
         <div class="px__panel-in">
           <div class="px__groups">
@@ -79,6 +79,35 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </div>
               </fieldset>
             ))}
+            {hasRange && (
+              <fieldset class="px__area">
+                <legend>{f.areaFilter}</legend>
+                <p class="px__area-out" aria-live="polite" data-px-range-out>
+                  {rMin} – {rMax} m²
+                </p>
+                <div class="px__range" style={`--lo:0%;--hi:100%`} data-px-range>
+                  <i class="px__range-fill" aria-hidden="true" />
+                  <input
+                    type="range"
+                    min={rMin}
+                    max={rMax}
+                    step="5"
+                    value={rMin}
+                    aria-label={`${f.areaFilter}, ${f.areaFrom}`}
+                    data-px-lo
+                  />
+                  <input
+                    type="range"
+                    min={rMin}
+                    max={rMax}
+                    step="5"
+                    value={rMax}
+                    aria-label={`${f.areaFilter}, ${f.areaTo}`}
+                    data-px-hi
+                  />
+                </div>
+              </fieldset>
+            )}
           </div>
         </div>
       </div>
@@ -93,19 +122,52 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {f.reset}
         </button>
       </p>
-      <div class="px__views" role="group" aria-label={f.view}>
-        <button type="button" data-px-view="grid" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
-          </svg>
-          {f.grid}
-        </button>
-        <button type="button" data-px-view="list" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9" />
-          </svg>
-          {f.list}
-        </button>
+      <div class="px__ctl">
+        <div class="px__sort" data-px-sortbox>
+          <button
+            type="button"
+            class="px__sort-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="px-sort-menu"
+            data-px-sort-btn
+          >
+            <span class="px__sort-lbl">{f.sort}</span>
+            <b data-px-sort-cur>{f.sortNewest}</b>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="px__sort-menu" id="px-sort-menu" role="menu" hidden data-px-sort-menu>
+            {[
+              ['newest', f.sortNewest],
+              ['oldest', f.sortOldest],
+              ['area', f.sortArea],
+              ['name', f.sortName],
+            ].map(([v, l]) => (
+              <button type="button" role="menuitemradio" aria-checked={v === 'newest'} data-value={v}>
+                {l}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="px__views" role="group" aria-label={f.view}>
+          <button type="button" data-px-view="list" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9" />
+            </svg>
+            {f.list}
+          </button>
+          <button type="button" data-px-view="grid" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+            </svg>
+            {f.grid}
+          </button>
+        </div>
       </div>
     </div>
 
@@ -116,10 +178,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
           data-px-item
           data-type={p.type}
           data-city={p.city}
-          data-search={[p.title, typeLabel[p.type], p.meta, p.city, p.alt].join(' ')}
+          data-area-m2={p.areaM2}
+          data-until={p.until}
+          data-began={p.began}
+          data-name={p.title.replace(/^(renovasi\s+)?(rumah\s+)?(dua lantai\s+)?(bu|pak)\s+/i, '')}
+          data-search={[p.title, typeLabel[p.type], p.meta, p.city, p.alt, p.size, p.period].join(' ')}
           style={`--i:${i % 6}`}
         >
-          <a class="px__media" href={p.full} data-lightbox data-lb-alt={p.alt} aria-label={`${f.zoom}: ${p.title}`}>
+          <div class="px__media">
             <Image
               src={p.image}
               alt={p.alt}
@@ -127,28 +193,30 @@ const pad = (n: number) => String(n).padStart(2, '0');
               sizes="(min-width: 1101px) 32vw, (min-width: 641px) 46vw, 92vw"
               loading={i < 3 ? 'eager' : 'lazy'}
             />
-          </a>
-          <div class="px__head">
-            <p class="px__no">
-              {f.number} {pad(i + 1)}
-            </p>
-            <h3 class="px__title">{p.title}</h3>
           </div>
-          <dl class="px__meta">
-            <div>
-              <dt>{f.type}</dt>
-              <dd>{typeLabel[p.type]}</dd>
-            </div>
-            {p.city && (
-              <div>
-                <dt>{f.city}</dt>
-                <dd>{p.city}</dd>
-              </div>
+          <div class="px__head">
+            <h3 class="px__title">
+              <a class="px__link" href={href(`/projects/${p.slug}`, here)}>
+                {p.title}
+              </a>
+            </h3>
+          </div>
+          <div class="px__meta">
+            <p>{p.meta}</p>
+            {(p.size || p.period) && (
+              <p>
+                {[p.size && `${p.size} · ${p.area}`, p.period].filter(Boolean).map((x, n) => (
+                  <Fragment>
+                    {n > 0 && ' · '}
+                    <span class="px__nw">{x}</span>
+                  </Fragment>
+                ))}
+              </p>
             )}
-          </dl>
-          <a class="px__ask" href="#kontak" data-prefill={p.prefill}>
-            {f.similar} <span aria-hidden="true">→</span>
-          </a>
+          </div>
+          <p class="px__open" aria-hidden="true">
+            {f.open} <span>→</span>
+          </p>
         </li>
       ))}
     </ul>
@@ -174,9 +242,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
   let io: IntersectionObserver | null = null;
+  let ac: AbortController | null = null;
 
   document.addEventListener('astro:page-load', () => {
     io?.disconnect();
+    ac?.abort();
+    ac = new AbortController();
+    const { signal } = ac;
     const root = document.querySelector<HTMLElement>('[data-px]');
     if (!root) return;
     const $ = <E extends HTMLElement>(s: string) => root.querySelector<E>(s);
@@ -190,6 +262,29 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const count = $('[data-px-count]');
     const empty = $('[data-px-empty]');
     const filters: Record<string, string> = { type: 'all', city: 'all' };
+    let sortKey = 'newest';
+    const sortBtn = $('[data-px-sort-btn]');
+    const sortMenu = $('[data-px-sort-menu]');
+    const sortCur = $('[data-px-sort-cur]');
+    // slider luas denah: dua pegangan (terkecil dan terbesar)
+    const rLo = $<HTMLInputElement>('[data-px-lo]');
+    const rHi = $<HTMLInputElement>('[data-px-hi]');
+    const rBox = $('[data-px-range]');
+    const rOut = $('[data-px-range-out]');
+    const rMin = Number(rLo?.min ?? 0);
+    const rMax = Number(rLo?.max ?? 0);
+    const areaOn = () => !!rLo && !!rHi && (Number(rLo.value) > rMin || Number(rHi.value) < rMax);
+    const syncRange = (from?: 'lo' | 'hi') => {
+      if (!rLo || !rHi) return;
+      if (Number(rLo.value) > Number(rHi.value)) {
+        if (from === 'hi') rHi.value = rLo.value;
+        else rLo.value = rHi.value;
+      }
+      const pct = (v: string) => ((Number(v) - rMin) / (rMax - rMin)) * 100;
+      rBox?.style.setProperty('--lo', pct(rLo.value) + '%');
+      rBox?.style.setProperty('--hi', pct(rHi.value) + '%');
+      if (rOut) rOut.textContent = rLo.value + ' – ' + rHi.value + ' m²';
+    };
     const index = new Map(items.map((li) => [li, plain(li.dataset.search ?? '')]));
 
     // kartu muncul bertahap saat masuk layar
@@ -210,6 +305,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       }
     };
 
+    const num = (li: HTMLElement, k: string) => Number(li.dataset[k] ?? 0);
     const apply = (animate = true) => {
       const words = plain(input?.value ?? '')
         .split(/\s+/)
@@ -219,6 +315,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         const ok =
           (filters.type === 'all' || li.dataset.type === filters.type) &&
           (filters.city === 'all' || li.dataset.city === filters.city) &&
+          (!areaOn() || (num(li, 'areaM2') >= Number(rLo?.value) && num(li, 'areaM2') <= Number(rHi?.value))) &&
           words.every((w) => index.get(li)?.includes(w));
         li.hidden = !ok;
         if (ok) li.style.setProperty('--i', String(n++ % 6));
@@ -227,7 +324,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         count.textContent = (count.dataset.tpl ?? '')
           .replace('{n}', String(n))
           .replace('{total}', String(items.length));
-      const active = Object.values(filters).filter((v) => v !== 'all').length;
+      const active = Object.values(filters).filter((v) => v !== 'all').length + (areaOn() ? 1 : 0);
       if (badge) {
         badge.textContent = String(active);
         badge.hidden = active === 0;
@@ -240,6 +337,68 @@ const pad = (n: number) => String(n).padStart(2, '0');
         b.setAttribute('aria-pressed', String(filters[b.dataset.filter ?? ''] === b.dataset.value));
       if (animate) replay();
     };
+
+    // urutan kartu: terbaru (bawaan), terlama, luas denah terbesar, atau nama
+    const sorters: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      newest: (a, b) => num(b, 'until') - num(a, 'until') || num(b, 'began') - num(a, 'began'),
+      oldest: (a, b) => num(a, 'until') - num(b, 'until') || num(a, 'began') - num(b, 'began'),
+      area: (a, b) => num(b, 'areaM2') - num(a, 'areaM2') || num(b, 'until') - num(a, 'until'),
+      name: (a, b) => (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', undefined, { numeric: true }),
+    };
+    const sortItems = () => {
+      const fn = sorters[sortKey] ?? sorters.newest;
+      list?.append(...[...items].sort(fn));
+    };
+    const setSort = (key: string, label: string) => {
+      sortKey = key;
+      if (sortCur) sortCur.textContent = label;
+      for (const o of root.querySelectorAll<HTMLElement>('[data-px-sort-menu] [data-value]'))
+        o.setAttribute('aria-checked', String(o.dataset.value === key));
+      sortItems();
+      apply();
+    };
+    const closeSort = () => {
+      sortMenu?.setAttribute('hidden', '');
+      sortBtn?.setAttribute('aria-expanded', 'false');
+    };
+    sortBtn?.addEventListener('click', () => {
+      const open = sortMenu?.hasAttribute('hidden');
+      if (open) {
+        sortMenu?.removeAttribute('hidden');
+        sortBtn.setAttribute('aria-expanded', 'true');
+        sortMenu?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+      } else closeSort();
+    });
+    sortMenu?.addEventListener('click', (e) => {
+      const o = (e.target as Element).closest<HTMLElement>('[data-value]');
+      if (!o) return;
+      setSort(o.dataset.value ?? 'newest', (o.textContent ?? '').trim());
+      closeSort();
+      sortBtn?.focus();
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sortMenu?.hasAttribute('hidden')) {
+        closeSort();
+        sortBtn?.focus();
+      }
+    });
+    // klik di luar menu menutupnya
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (!(e.target as Element).closest('[data-px-sortbox]')) closeSort();
+      },
+      { signal },
+    );
+    rLo?.addEventListener('input', () => {
+      syncRange('lo');
+      apply();
+    });
+    rHi?.addEventListener('input', () => {
+      syncRange('hi');
+      apply();
+    });
+    syncRange();
 
     const setView = (view: string, animate = true) => {
       root.dataset.view = view;
@@ -282,6 +441,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       if (t.closest('[data-px-reset]')) {
         filters.type = 'all';
         filters.city = 'all';
+        if (rLo && rHi) {
+          rLo.value = String(rMin);
+          rHi.value = String(rMax);
+          syncRange();
+        }
         if (input) input.value = '';
         apply();
       }
@@ -299,6 +463,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       saved = null;
     }
     if (saved === 'list' || saved === 'grid') setView(saved, false);
+    sortItems();
     list?.classList.add('is-ready');
     replay();
   });
@@ -487,6 +652,201 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .px__reset[hidden] {
     display: none;
   }
+  .px__ctl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+  }
+  /* urutkan: tombol pil seperti Filter, menu kecil di bawahnya */
+  .px__sort {
+    position: relative;
+  }
+  .px__sort-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.35s var(--ease),
+      background 0.35s var(--ease),
+      color 0.35s var(--ease);
+  }
+  .px__sort-btn:hover {
+    border-color: var(--ink);
+  }
+  .px__sort-btn[aria-expanded='true'] {
+    border-color: var(--dark);
+    background: var(--dark);
+    color: var(--bg);
+  }
+  .px__sort-lbl {
+    color: var(--mute);
+    transition: color 0.35s var(--ease);
+  }
+  .px__sort-btn[aria-expanded='true'] .px__sort-lbl {
+    color: rgba(247, 246, 243, 0.65);
+  }
+  .px__sort-btn b {
+    font-weight: 600;
+  }
+  .px__sort-btn svg,
+  .px__sort-menu svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .px__sort-btn svg {
+    transition: rotate 0.4s var(--ease);
+  }
+  .px__sort-btn[aria-expanded='true'] svg {
+    rotate: 180deg;
+  }
+  .px__sort-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 5;
+    display: grid;
+    min-width: 248px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--bg);
+    box-shadow: 0 18px 40px -18px rgba(18, 18, 18, 0.28);
+  }
+  .px__sort-menu[hidden] {
+    display: none;
+  }
+  .px__sort-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 4px;
+    font-size: 1rem;
+    text-align: left;
+    transition: background 0.25s var(--ease);
+  }
+  .px__sort-menu button:hover,
+  .px__sort-menu button:focus-visible {
+    background: var(--bg-2);
+    outline: none;
+  }
+  .px__sort-menu button svg {
+    flex: none;
+    color: var(--red);
+    opacity: 0;
+  }
+  .px__sort-menu button[aria-checked='true'] {
+    font-weight: 600;
+  }
+  .px__sort-menu button[aria-checked='true'] svg {
+    opacity: 1;
+  }
+
+  /* luas denah: slider dengan dua pegangan */
+  .px__area {
+    flex: none;
+    width: min(100%, 320px);
+  }
+  .px__area-out {
+    margin-bottom: 4px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .px__range {
+    --thumb: 28px;
+    position: relative;
+    height: 44px;
+  }
+  .px__range::before,
+  .px__range-fill {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 2px;
+  }
+  .px__range::before {
+    right: calc(var(--thumb) / 2);
+    left: calc(var(--thumb) / 2);
+    background: var(--line);
+  }
+  .px__range-fill {
+    left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--lo) / 100%);
+    right: calc(var(--thumb) / 2 + (100% - var(--thumb)) * (100% - var(--hi)) / 100%);
+    background: var(--dark);
+  }
+  .px__range input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .px__range input::-webkit-slider-runnable-track {
+    background: none;
+  }
+  .px__range input::-moz-range-track {
+    background: none;
+  }
+  .px__range input::-webkit-slider-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 2px solid var(--dark);
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 2px 6px rgba(18, 18, 18, 0.18);
+    pointer-events: auto;
+    cursor: grab;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.25s var(--ease);
+  }
+  .px__range input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 2px solid var(--dark);
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 2px 6px rgba(18, 18, 18, 0.18);
+    pointer-events: auto;
+    cursor: grab;
+  }
+  .px__range input:active::-webkit-slider-thumb {
+    background: var(--dark);
+    cursor: grabbing;
+  }
+  .px__range input:active::-moz-range-thumb {
+    background: var(--dark);
+    cursor: grabbing;
+  }
+  .px__range input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  .px__range input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
   .px__views {
     display: flex;
     gap: 28px;
@@ -529,21 +889,37 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: var(--head-gap) var(--gap-card);
   }
   .px__item {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
+  }
+  /* seluruh kartu atau baris membuka halaman proyek: tautan judul diperluas menutupi kartu */
+  .px__link::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    z-index: 1;
+    border-radius: var(--r-card);
+  }
+  .px__link:focus-visible {
+    outline: none;
+  }
+  .px__link:focus-visible::after {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
   }
   /* harus lebih kuat daripada aturan tampilan daftar, supaya yang tersaring benar-benar hilang */
   .px .px__items > .px__item[hidden] {
     display: none;
   }
   .px__media {
+    position: relative;
     display: block;
     overflow: hidden;
     aspect-ratio: 4 / 3;
     border-radius: var(--r-card);
     background: var(--bg-2);
-    cursor: zoom-in;
   }
   .px__media img {
     width: 100%;
@@ -551,60 +927,52 @@ const pad = (n: number) => String(n).padStart(2, '0');
     object-fit: cover;
     transition: transform 1.2s var(--ease);
   }
-  .px__media:hover img {
+  .px__item:hover .px__media img {
     transform: scale(1.04);
+  }
+  .px__item:hover .px__title {
+    color: var(--red);
+  }
+  .px__title {
+    transition: color 0.3s var(--ease);
   }
   .px__head {
     padding-top: 18px;
   }
-  .px__no {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mute);
-  }
   .px__title {
-    margin-top: 6px;
+    margin-top: 0;
     font-size: var(--fs-h4);
     font-weight: 500;
   }
   .px__meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-  }
-  .px__meta dt {
-    margin-bottom: 4px;
-    font-size: 0.8125rem;
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
     color: var(--mute);
   }
-  .px__meta dd {
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.35;
+  .px__nw {
+    white-space: nowrap;
   }
-  .px__ask {
+  .px__meta p:first-child {
+    color: var(--ink);
+  }
+
+  .px__open {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
     gap: 8px;
     min-height: 44px;
     margin-top: 8px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
+    color: var(--red);
   }
-  .px__ask span {
+  .px__open span {
     transition: translate 0.4s var(--ease);
   }
-  .px__ask:hover span {
+  .px__item:hover .px__open span {
     translate: 5px 0;
-  }
-  .px__ask:hover {
-    color: var(--red);
   }
 
   /* ---------- daftar ---------- */
@@ -636,10 +1004,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .px[data-view='list'] .px__meta {
       margin-top: 0;
-      padding-top: 0;
-      border-top: 0;
     }
-    .px[data-view='list'] .px__ask {
+    .px[data-view='list'] .px__open {
       align-self: center;
       justify-self: end;
       margin-top: 0;
@@ -697,6 +1063,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   }
   @media (max-width: 900px) {
+    .px__sort-menu {
+      right: auto;
+      left: 0;
+    }
+    .px__ctl {
+      row-gap: 4px;
+    }
     .px__tools {
       flex-direction: column;
       gap: 12px;
@@ -727,9 +1100,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       grid-template-columns: 112px minmax(0, 1fr);
       grid-template-areas:
         'media head'
-        'media meta'
-        'media ask';
-      grid-template-rows: auto auto 1fr;
+        'media meta';
+      grid-template-rows: auto 1fr;
+      align-items: start;
       column-gap: 16px;
       padding-block: 18px;
       border-top: 1px solid var(--line);
@@ -748,37 +1121,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .px[data-view='list'] .px__meta {
       grid-area: meta;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 8px;
       margin-top: 6px;
-      padding-top: 0;
-      border-top: 0;
-      color: var(--mute);
-    }
-    .px[data-view='list'] .px__meta dt {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .px[data-view='list'] .px__meta dd {
       font-size: 0.9375rem;
-      font-weight: 400;
     }
-    .px[data-view='list'] .px__meta div {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .px[data-view='list'] .px__meta div + div::before {
-      content: '·';
-    }
-    .px[data-view='list'] .px__ask {
-      grid-area: ask;
-      margin-top: 2px;
-      font-size: 0.875rem;
+    /* HP: seluruh baris sudah bisa disentuh, jadi tulisan ajakan disembunyikan agar ringkas */
+    .px[data-view='list'] .px__open {
+      display: none;
     }
   }
   @media (max-width: 640px) {

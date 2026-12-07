@@ -1,0 +1,11 @@
+---
+// Route /en/projects/<slug> (English). Indonesian version: src/pages/projects/[slug].astro.
+import Page from '../../../components/pages/ProjectDetail.astro';
+import { getProjects } from '../../../data/pages';
+
+export function getStaticPaths() {
+  return getProjects('en').map((p) => ({ params: { slug: p.slug } }));
+}
+---
+
+<Page />

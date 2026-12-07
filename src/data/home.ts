@@ -9,8 +9,7 @@
  */
 import { t } from '../i18n';
 import { TESTIMONIALS, FEATURED_MAX } from './testimonials';
-import { resolveImage } from './media';
-import projectsData from './content/projects.json';
+import { getProjects } from './pages';
 import proyek1 from '../assets/real/proyek-1.webp';
 import proyek2 from '../assets/real/proyek-2.webp';
 import proyek3 from '../assets/real/proyek-3.webp';
@@ -22,16 +21,6 @@ import sertifikat3 from '../assets/real/sertifikat-3.webp';
 import sertifikat4 from '../assets/real/sertifikat-4.webp';
 
 const CONTACT = '/#kontak';
-
-interface RawProject {
-  title_id?: string;
-  title_en?: string;
-  meta_id?: string;
-  meta_en?: string;
-  image?: string;
-  alt_id?: string;
-  alt_en?: string;
-}
 
 export type ProcessIcon = 'consult' | 'survey' | 'plan' | 'contract' | 'build' | 'quality' | 'handover';
 
@@ -115,20 +104,14 @@ export function getHome(lang?: string) {
   const WORK = {
     label: h.work.label,
     title: h.work.title,
-    items: (projectsData.items as RawProject[]).flatMap((p) => {
-      const image = resolveImage(p.image);
-      const title = (isEn ? p.title_en : '') || p.title_id;
-      if (!image || !title?.trim()) return [];
-      return [
-        {
-          title: title.trim(),
-          meta: ((isEn ? p.meta_en : '') || p.meta_id || '').trim(),
-          alt: ((isEn ? p.alt_en : '') || p.alt_id || title).trim(),
-          image,
-          href: CONTACT,
-        },
-      ];
-    }),
+    items: getProjects(lang).map((p) => ({
+      title: p.title,
+      meta: p.meta,
+      facts: [p.size, p.period].filter(Boolean).join(' · '),
+      alt: p.alt,
+      image: p.image,
+      href: `/projects/${p.slug}`,
+    })),
     end: { ...h.work.end, href: CONTACT },
   };
 

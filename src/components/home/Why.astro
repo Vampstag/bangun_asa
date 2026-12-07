@@ -1,9 +1,8 @@
 ---
 /**
- * "Mengapa memilih Bangun Asa": enam alasan dari brief klien dengan sticky scroll. Alasan digulir di satu sisi; ikon besar
- * menempel di pinggir (tanpa kotak, tanpa 3D) dan berganti mengikuti alasan yang sedang melewati tengah layar. Murni CSS dan SVG,
- * jadi ringan di HP lemah; "kurangi animasi" mematikan geraknya. Judul alasan dari `intro.why.items`, ringkasannya
- * dari `whyHome.short`; penjelasan lengkap ada di halaman Tentang.
+ * "Mengapa memilih Bangun Asa": pembeda utama dari kontraktor lain, tepat di bawah hero. Enam alasan dari brief klien
+ * (judul dari kamus `intro.why.items`, ringkasannya di `whyHome.short`) dan angka rekam jejak. Penjelasan lengkap tiap
+ * alasan ada di halaman Tentang. Kartu berbingkai dengan nomor besar; di desktop ada sorot merah lembut yang mengikuti kursor.
  */
 import { getHome } from '../../data/home';
 import { href, langOf } from '../../data/site';
@@ -16,7 +15,7 @@ const lang = langOf(Astro.url.pathname);
 const here = Astro.url.pathname;
 const { INTRO, STATS, TRUST } = getHome(lang);
 const W = t(lang).home.whyHome;
-const icons: IconName[] = ['eye', 'plan', 'quality', 'team', 'map', 'home'];
+const icons: IconName[] = ['eye', 'plan', 'quality', 'team', 'map', 'award'];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -29,40 +28,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </p>
     </div>
 
-    <div class="why__main" data-why>
-      <ol class="why__list">
-        {INTRO.why.items.map((w, i) => (
-          <li class:list={['why__item', { 'is-active': i === 0 }]} data-why-item>
-            <span class="why__no" aria-hidden="true">
-              {pad(i + 1)}
-            </span>
-            <h3 class="why__ttl">{w.title}</h3>
-            <p>{W.short[i]?.text}</p>
-          </li>
-        ))}
-      </ol>
-
-      <!-- Ikon besar menempel di pinggir selagi alasan di sebelahnya digulir; tanpa kotak, langsung di atas latar halaman. -->
-      <div class="why__visual">
-        <div class="why__count" aria-hidden="true">
-          <span class="why__cur">
-            <span class="why__roll">
-              {INTRO.why.items.map((_, i) => (
-                <b>{pad(i + 1)}</b>
-              ))}
-            </span>
+    <ol class="why__list">
+      {INTRO.why.items.map((w, i) => (
+        <li class="why__card" data-reveal data-why-card>
+          <span class="why__no" aria-hidden="true">
+            {pad(i + 1)}
           </span>
-          <span class="why__tot">/ {pad(INTRO.why.items.length)}</span>
-        </div>
-        <div class="why__stage" aria-hidden="true" data-stage>
-          {icons.map((name, i) => (
-            <span class:list={['why__flat', { 'is-on': i === 0 }]} data-i={i}>
-              <Icon name={name} />
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+          <span class="why__ico" aria-hidden="true">
+            <Icon name={icons[i] ?? 'quality'} />
+          </span>
+          <h3>{w.title}</h3>
+          <p>{W.short[i]?.text}</p>
+        </li>
+      ))}
+    </ol>
 
     <dl class="stats" style={`--n:${STATS.length}`} aria-label={TRUST.aria}>
       {STATS.map((s) => (
@@ -83,52 +62,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <script>
-  let stop: (() => void) | null = null;
+  import { isLite } from '../../scripts/perf';
 
+  // sorot lembut mengikuti kursor di dalam kartu (hanya perangkat dengan kursor, bukan HP lemah)
   document.addEventListener('astro:page-load', () => {
-    stop?.();
-    const root = document.querySelector<HTMLElement>('[data-why]');
-    if (!root) return;
-    const items = [...root.querySelectorAll<HTMLElement>('[data-why-item]')];
-    const flats = [...root.querySelectorAll<HTMLElement>('.why__flat')];
-    const stage = root.querySelector<HTMLElement>('[data-stage]');
-
-    // sticky scroll: alasan yang sedang melewati garis tengah layar jadi yang aktif, dan ikon di pinggir ikut berganti
-    let current = 0;
-    const set = (i: number) => {
-      if (i === current) return;
-      current = i;
-      root.style.setProperty('--i', String(i));
-      requestAnimationFrame(() => follow());
-      items.forEach((el, k) => el.classList.toggle('is-active', k === i));
-      flats.forEach((el, k) => el.classList.toggle('is-on', k === i));
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) set(items.indexOf(e.target as HTMLElement));
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    );
-    items.forEach((el) => io.observe(el));
-
-    // gerak mengikuti gulir: seberapa jauh alasan aktif dari tengah layar (-1 di bawah, 1 di atas) menggeser ikon sedikit
-    const ac = new AbortController();
-    let raf = 0;
-    function follow() {
-      raf = 0;
-      const r = items[current].getBoundingClientRect();
-      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / (r.height * 0.6)));
-      stage?.style.setProperty('--p', p.toFixed(3));
+    if (isLite() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    for (const card of document.querySelectorAll<HTMLElement>('[data-why-card]')) {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        },
+        { passive: true },
+      );
     }
-    addEventListener('scroll', () => (raf ||= requestAnimationFrame(follow)), { passive: true, signal: ac.signal });
-    follow();
-
-    stop = () => {
-      ac.abort();
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      stop = null;
-    };
   });
-  document.addEventListener('astro:before-swap', () => stop?.());
 </script>

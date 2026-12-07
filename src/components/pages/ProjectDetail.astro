@@ -1,0 +1,336 @@
+---
+/**
+ * Halaman rinci satu proyek (/projects/<alamat> dan /en/projects/<alamat>): ringkasan, penjelasan, foto utama, dan foto
+ * pengerjaan yang bisa diperbesar. Dibuat sederhana dan besar supaya mudah dipakai orang yang kurang akrab dengan
+ * situs web: satu kolom di HP, tombol besar, tautan kembali yang jelas, dan proyek sebelumnya atau berikutnya di bawah.
+ * Data dari src/data/content/projects.json (dashboard).
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import Cta from '../Cta.astro';
+import QuoteForm from '../QuoteForm.astro';
+import Lightbox from '../Lightbox.astro';
+import HBtn from './HBtn.astro';
+import { href, langOf, whatsappUrl } from '../../data/site';
+import { getPages, getProjects } from '../../data/pages';
+
+const here = Astro.url.pathname;
+const lang = langOf(here);
+const { filters: f, detail: d } = getPages(lang).projects;
+
+const all = getProjects(lang);
+const at = all.findIndex((p) => p.slug === Astro.params.slug);
+const p = all[at];
+if (!p) throw new Error(`Proyek tidak ditemukan: ${Astro.params.slug}`);
+
+const prev = all.length > 1 ? all[(at - 1 + all.length) % all.length] : null;
+const next = all.length > 1 ? all[(at + 1) % all.length] : null;
+const typeLabel = p.type === 'new' ? f.new : f.renovation;
+
+const big = async (img: ImageMetadata) => (await getImage({ src: img, width: Math.min(img.width, 1600) })).src;
+const coverFull = await big(p.image);
+const photos = await Promise.all(p.photos.map(async (ph) => ({ ...ph, full: await big(ph.image) })));
+
+const facts = [
+  { k: f.type, v: typeLabel },
+  p.city && { k: f.city, v: p.city },
+  p.size && { k: f.size, v: `${p.size} · ${p.area}` },
+  p.period && { k: f.period, v: p.period },
+].filter(Boolean) as { k: string; v: string }[];
+
+const ask = whatsappUrl(lang, d.askText.replace('{title}', p.title).replace('{city}', p.city || '-'));
+---
+
+<Layout title={`${p.title}${p.city ? `, ${p.city}` : ''}`} description={p.desc || p.alt}>
+  <Header contactHere />
+  <main id="top">
+    <section class="pd">
+      <div class="wrap">
+        <a class="pd__back" href={`${href('/projects', here)}#proyek`}>
+          <span aria-hidden="true">←</span>
+          {d.back}
+        </a>
+
+        <div class="pd__top">
+          <div class="pd__info" data-reveal>
+            <h1 class="pd__title">{p.title}</h1>
+            {p.desc && <p class="pd__desc">{p.desc}</p>}
+            <dl class="pd__facts" aria-label={d.facts}>
+              {facts.map((x) => (
+                <div>
+                  <dt>{x.k}</dt>
+                  <dd>{x.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="pd__cta">
+              <HBtn href={ask} label={d.ask} target="_blank" rel="noopener" />
+            </div>
+          </div>
+
+          <a class="pd__cover" href={coverFull} data-lightbox data-lb-alt={p.alt} aria-label={`${f.zoom}: ${p.title}`}>
+            <Image
+              src={p.image}
+              alt={p.alt}
+              widths={[600, 900, 1200]}
+              sizes="(min-width: 901px) 46vw, 92vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </a>
+        </div>
+
+        {photos.length > 0 && (
+          <div class="pd__gallery">
+            <h2 class="pd__h">{d.gallery}</h2>
+            <ul class="pd__grid">
+              {photos.map((ph) => (
+                <li>
+                  <a
+                    href={ph.full}
+                    data-lightbox
+                    data-lb-alt={ph.caption || p.title}
+                    aria-label={`${f.zoom}: ${ph.caption || p.title}`}
+                  >
+                    <Image
+                      src={ph.image}
+                      alt={ph.caption || p.title}
+                      widths={[420, 640, 900]}
+                      sizes="(min-width: 1101px) 30vw, (min-width: 641px) 46vw, 92vw"
+                      loading="lazy"
+                    />
+                  </a>
+                  {ph.caption && <p>{ph.caption}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <p class="pd__note">{d.note}</p>
+
+        {prev && next && (
+          <nav class="pd__nav" aria-label={d.back}>
+            <a class="pd__step" href={href(`/projects/${prev.slug}`, here)} rel="prev">
+              <small>← {d.prev}</small>
+              <strong>{prev.title}</strong>
+              <span>{[prev.city, prev.period].filter(Boolean).join(' · ')}</span>
+            </a>
+            <a class="pd__step pd__step--next" href={href(`/projects/${next.slug}`, here)} rel="next">
+              <small>{d.next} →</small>
+              <strong>{next.title}</strong>
+              <span>{[next.city, next.period].filter(Boolean).join(' · ')}</span>
+            </a>
+          </nav>
+        )}
+      </div>
+    </section>
+
+    <Cta>
+      <QuoteForm />
+    </Cta>
+  </main>
+  <Footer />
+  <Lightbox />
+</Layout>
+
+<style is:global>
+  .pd {
+    padding-block: calc(76px + clamp(24px, 3.4vw, 48px)) var(--pad);
+  }
+  .pd__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-right: 8px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    transition: color 0.3s var(--ease);
+  }
+  .pd__back span {
+    transition: translate 0.4s var(--ease);
+  }
+  .pd__back:hover {
+    color: var(--red);
+  }
+  .pd__back:hover span {
+    translate: -5px 0;
+  }
+
+  .pd__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: clamp(28px, 5vw, 88px);
+    margin-top: clamp(16px, 2vw, 28px);
+  }
+  .pd__title {
+    margin-top: 0;
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .pd__desc {
+    max-width: 58ch;
+    margin-top: var(--space-title);
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .pd__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin-top: clamp(24px, 2.6vw, 36px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .pd__facts dt {
+    margin-bottom: 4px;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .pd__facts dd {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .pd__cta {
+    margin-top: clamp(24px, 2.6vw, 36px);
+  }
+
+  .pd__cover {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-card);
+    background: var(--bg-2);
+    cursor: zoom-in;
+  }
+  .pd__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .pd__cover:hover img {
+    transform: scale(1.03);
+  }
+
+  .pd__gallery {
+    margin-top: clamp(56px, 7vw, 104px);
+  }
+  .pd__h {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.22;
+  }
+  .pd__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px) var(--gap-card);
+    margin-top: clamp(20px, 2.4vw, 32px);
+  }
+  .pd__grid a {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-card);
+    background: var(--bg-2);
+    cursor: zoom-in;
+  }
+  .pd__grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .pd__grid a:hover img {
+    transform: scale(1.04);
+  }
+  .pd__grid p {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .pd__note {
+    max-width: 62ch;
+    margin-top: clamp(32px, 4vw, 56px);
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+
+  .pd__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-card);
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .pd__step {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-height: 44px;
+    padding: 22px clamp(18px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    transition:
+      border-color 0.35s var(--ease),
+      background 0.35s var(--ease);
+  }
+  .pd__step:hover {
+    border-color: var(--ink);
+    background: #fbfaf8;
+  }
+  .pd__step small {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--red);
+  }
+  .pd__step strong {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+  }
+  .pd__step span {
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+  .pd__step--next {
+    text-align: right;
+  }
+
+  @media (max-width: 1100px) {
+    .pd__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 900px) {
+    .pd__top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* HP: foto utama dulu, baru penjelasan */
+    .pd__cover {
+      order: -1;
+      aspect-ratio: 4 / 4.4;
+    }
+  }
+  @media (max-width: 640px) {
+    .pd__grid,
+    .pd__nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pd__facts {
+      gap: 16px;
+    }
+    .pd__step--next {
+      text-align: left;
+    }
+  }
+</style>

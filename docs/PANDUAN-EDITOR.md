@@ -65,7 +65,10 @@ Tanpa foto, testimoni tampil seperti biasa.
 3. Isi **judul** dan **jenis dan lokasi** (mis. "Pembangunan baru · Tuban").
 4. **Deskripsi foto** pendek (mis. "Rumah dua lantai dengan aksen oranye") membantu Google dan pengguna tunanetra.
 5. Pakai foto proyek sendiri, atau yang sudah diizinkan pemiliknya.
-6. Proyek baru (mis. rumah Bu Lintang) langsung muncul di halaman Proyek, dan yang teratas di daftar ikut tampil di slider beranda. Pindahkan ke atas bila ingin ditonjolkan.
+6. Isi **luas denah** (lebar dan panjang, dalam meter), **mulai** dan **selesai** (format tahun-bulan, mis. 2026-03), dan **penjelasan proyek** dua atau tiga kalimat. Tulis apa yang benar-benar terlihat di foto.
+7. Di **Foto pengerjaan (tambahan)**, tambahkan beberapa foto lain beserta keterangan singkatnya. Makin lengkap, makin kredibel. Jangan pakai foto yang memperlihatkan wajah klien tanpa izin atau foto bertanda air.
+8. Tiap proyek otomatis punya halaman rincian sendiri (foto besar, penjelasan, tombol WhatsApp). Pengunjung membukanya dengan menyentuh kartu proyek di mana saja, baik di beranda maupun di halaman Proyek. Pakai inisial klien di judul (mis. "Rumah Bu L."). Urutan di situs otomatis dari yang terbaru berdasarkan bulan selesai; pengunjung bisa mengganti urutannya dan menyaring menurut jenis, kota, dan luas denah.
+9. Proyek baru langsung muncul di halaman Proyek, dan yang teratas di daftar ikut tampil di slider beranda. Pindahkan ke atas bila ingin ditonjolkan.
 
 ## Mengganti nomor CS, alamat, peta, Instagram, TikTok
 
