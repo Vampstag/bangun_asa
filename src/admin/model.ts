@@ -285,11 +285,21 @@ export const SECTIONS: Section[] = [
       },
       {
         title: 'Tim',
-        desc: 'Nama dan jabatan ada di dalam foto tim, jadi hanya teks di sekitarnya yang bisa diubah di sini.',
+        desc: 'Daftar nama dan jabatan tanpa foto, urutannya mengikuti struktur perusahaan.',
         fields: [
           text('home.team.label', 'Label'),
           text('home.team.title', 'Judul'),
           area('home.team.lead', 'Kalimat pengantar'),
+          list(
+            'home.team.members',
+            'Anggota tim',
+            'anggota',
+            '{name}',
+            [text('name', 'Nama'), text('role', 'Jabatan')],
+            {
+              min: 1,
+            },
+          ),
         ],
       },
       {

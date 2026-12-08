@@ -771,9 +771,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .certs__cap { margin-top: 16px; font-size: .9rem; color: var(--mute); }
 
-/* ---------- team: real photo + name list ---------- */
-.team__photo { aspect-ratio: 16 / 9; }
-.team__body { margin-top: clamp(40px, 5vw, 72px); }
+/* ---------- team: daftar nama dan jabatan ---------- */
 .team__lead { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.6; color: rgba(18, 18, 18, .68); }
 .team__list { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gut); }
 .team__list li { padding: 20px 0; border-top: 1px solid var(--line); }

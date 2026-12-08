@@ -17,7 +17,6 @@ import proyek5 from '../assets/uploads/proyek-5.webp';
 import karyaAbuOranye from '../assets/proof/karya-abu-oranye.webp';
 import karyaPelanaAbu from '../assets/proof/karya-pelana-abu.webp';
 import karyaCoklat from '../assets/proof/karya-coklat.webp';
-import tim from '../assets/real/tim.webp';
 import sertifikat1 from '../assets/real/sertifikat-1.webp';
 import sertifikat2 from '../assets/real/sertifikat-2.webp';
 import sertifikat3 from '../assets/real/sertifikat-3.webp';
@@ -138,8 +137,8 @@ export function getHome(lang?: string) {
     steps: h.process.steps.map((s, i) => ({ ...s, icon: icons[i] })),
   };
 
-  /** Nama dan jabatan dibaca dari foto tim di situs lama. */
-  const TEAM = { ...h.team, image: tim };
+  /** Struktur perusahaan terbaru dari klien (Des 2026): hanya nama dan jabatan, tanpa foto. */
+  const TEAM = { ...h.team };
 
   /** Teks testimoni dari src/data/testimonials.ts, digabung dengan label UI dari kamus bahasa. */
   const QUOTE = {
