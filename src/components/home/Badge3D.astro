@@ -102,8 +102,9 @@ const { kind, class: extra, screen, label } = Astro.props;
     });
 
   const mount = (host: HTMLElement) => {
-    // HP lemah: ikon datar (gambar SVG cadangan), tanpa WebGL
-    if (isLite()) {
+    // HP lemah: ikon datar (gambar SVG cadangan), tanpa WebGL. Logo besar di halaman Tentang juga datar di HP dan layar sentuh
+    // (membangunnya memakan sekitar satu detik kerja prosesor di HP menengah).
+    if (isLite() || (host.dataset.badge === 'logo' && matchMedia('(max-width: 900px), (pointer: coarse)').matches)) {
       host.classList.add('is-flat');
       return;
     }

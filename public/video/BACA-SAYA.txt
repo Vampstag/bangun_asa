@@ -9,17 +9,17 @@ Salah satu cukup (situs memakai yang ada). Begitu ada, halaman depan otomatis me
 Tanpa file, hero memakai foto proyek. Tidak perlu mengubah kode.
 
 YANG TERPASANG SEKARANG
-Video revisi, dikompres dari sumber 1920x1080 (43 MB, 50 fps, 36,8 detik) yang disimpan di
-docs/sumber-klien/hero-video-sumber-asli.mp4 (tidak ikut ke GitHub). HD: H.264, tanpa audio, 50 fps. SD: H.264, tanpa audio, 25 fps (hanya untuk HP dan koneksi lambat), atom "moov" di depan (faststart) supaya mulai diputar sebelum selesai diunduh.
+Video revisi, dikompres dari sumber 1920x1080 (43 MB, 50 fps, 36,8 detik; sudah dipangkas menjadi 23,8 detik) yang disimpan di
+docs/sumber-klien/hero-video-sumber-asli.mp4 (tidak ikut ke GitHub). HD: H.264, tanpa audio, 25 fps. SD: H.264, tanpa audio, 25 fps (hanya untuk HP dan koneksi lambat), atom "moov" di depan (faststart) supaya mulai diputar sebelum selesai diunduh.
 
-  hero-hd.mp4   1920x1080   ~3,0 Mbps    9,3 MB   50 fps, 23,8 detik
+  hero-hd.mp4   1920x1080   ~1,9 Mbps    5,5 MB   25 fps, 23,8 detik (dikompres ulang 8 Des 2026 dari versi 9,3 MB; kemiripan SSIM 0,977)
   hero-sd.mp4   1280x720    ~1,0 Mbps    3,4 MB   25 fps (setengah dari sumber, gerak tetap mulus)   crf 27, batas 1,3 Mbps
 
 Diukur pada semua frame terhadap sumber (versi SD dibandingkan setelah diperbesar ke 1080p); makin tinggi makin dekat.
 Dikompres dengan ffmpeg (x264, preset veryslow, dua kali proses).
 
-PERHATIAN: pada potongan gambar denah (sekitar detik 12 sampai 17) ada watermark "La Structures" yang menempel di
-rekaman. Pastikan lisensi potongan itu, atau ganti potongannya, sebelum situs ditayangkan.
+Potongan gambar denah yang berwatermark "La Structures" sudah dibuang dari video ini (dicek pada tiap setengah detik, tanpa watermark terlihat).
+Klip lainnya adalah rekaman lapangan; pastikan lisensinya bila berasal dari stok.
 
 Catatan ekspor: sebagian besar potongan aslinya sekitar 24-32 gambar per detik lalu diekspor di 50 fps. Untuk revisi
 berikutnya, ekspor dengan frame rate yang sama dengan rekaman (mis. 25 atau 30 fps) supaya gerak paling rata.

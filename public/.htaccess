@@ -13,9 +13,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # (Opsional) paksa HTTPS: buka komentar dua baris di bawah SETELAH SSL aktif di cPanel.
-  # RewriteCond %{HTTPS} off
-  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Paksa HTTPS (SSL sudah aktif di bangunasa.com).
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   # Alamat halaman lama (situs PHP sebelumnya) dialihkan ke bagian yang setara di situs baru, supaya
   # tautan lama dan hasil Google tidak jadi halaman kosong.
