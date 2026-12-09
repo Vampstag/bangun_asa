@@ -1,0 +1,16 @@
+{
+  "_catatan": "Daftar isi yang hanya boleh diubah akun berperan owner. Dipakai server (api.php) untuk menolak perubahan dan menu admin (src/admin/model.ts) untuk menyembunyikan bagiannya dari akun klien. Ubah di sini saja.",
+  "files": ["tracking.json"],
+  "copy": [
+    "pages.privacy.",
+    "consent.",
+    "footer.privacy",
+    "footer.cookies",
+    "notFound.",
+    "meta.",
+    "navCta.",
+    "pages.services.meta.",
+    "pages.about.meta.",
+    "pages.projects.meta."
+  ]
+}

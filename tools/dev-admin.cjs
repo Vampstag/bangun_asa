@@ -2,7 +2,8 @@
  * Menjalankan API admin (PHP) di komputer sendiri untuk uji, berdampingan dengan `npm run dev`.
  *   npm run admin:dev
  * Membuat konfigurasi lokal (penyimpanan "local": menulis langsung ke folder proyek) di folder .dev-admin/, yang diabaikan git.
- * Akun uji: admin / password yang dicetak saat pertama kali dibuat (juga tersimpan di .dev-admin/password.txt).
+ * Akun uji: admin (owner, akses penuh) dan klien (tanpa bagian khusus owner), keduanya dengan password yang dicetak saat
+ * pertama kali dibuat (juga tersimpan di .dev-admin/password.txt).
  * Butuh PHP 7.4+ di PATH. Dev server Astro meneruskan /admin/api ke sini (astro.config.mjs).
  */
 const fs = require('fs');
@@ -30,7 +31,10 @@ fs.writeFileSync(
   cfgFile,
   `<?php
 return [
-  'users' => ['admin' => ['name' => 'Admin Uji', 'hash' => ${q(hash(pw))}]],
+  'users' => [
+    'admin' => ['name' => 'Admin Uji', 'role' => 'owner', 'hash' => ${q(hash(pw))}],
+    'klien' => ['name' => 'Klien Uji', 'role' => 'klien', 'hash' => ${q(hash(pw))}],
+  ],
   'storage' => 'local',
   'local_root' => ${q(root)},
   'data_dir' => ${q(path.join(dir, 'data'))},
@@ -41,11 +45,13 @@ return [
 
 const check = spawnSync('php', ['-v'], { encoding: 'utf8' });
 if (check.error) {
-  console.error('[admin] PHP tidak ditemukan di PATH. Pasang PHP 7.4+ (mis. `winget install PHP.PHP.8.3`), lalu ulangi.');
+  console.error(
+    '[admin] PHP tidak ditemukan di PATH. Pasang PHP 7.4+ (mis. `winget install PHP.PHP.8.3`), lalu ulangi.',
+  );
   process.exit(1);
 }
 const port = process.env.ADMIN_PORT || '8787';
-console.log(`[admin] API PHP di http://127.0.0.1:${port}  ·  login: admin / ${pw}`);
+console.log(`[admin] API PHP di http://127.0.0.1:${port}  ·  login: admin (owner) atau klien (klien) / ${pw}`);
 const child = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', path.join(root, 'public')], {
   stdio: 'inherit',
   env: { ...process.env, BA_ADMIN_CONFIG: cfgFile },

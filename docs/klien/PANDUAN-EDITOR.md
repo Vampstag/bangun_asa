@@ -12,8 +12,8 @@ Tidak perlu paham pemrograman. Semua dilakukan di browser, lewat **bangunasa.com
 
 - **Ringkasan**: angka utama (pengunjung, halaman dilihat, lead, konversi), grafik, sumber teratas, dan daftar hal yang perlu dilengkapi. Titik hijau di kanan atas berarti situs sudah tayang.
 - **Analitik**: statistik lengkap, lihat bagian Analitik di bawah.
-- **Halaman**: teks di Beranda, Layanan, Tentang Kami, Halaman Proyek, Kontak dan formulir, serta judul dan deskripsi untuk Google.
-- **Data**: Proyek, Testimoni, Kontak dan sosial, Pelacakan iklan.
+- **Halaman**: teks di Beranda, Layanan, Tentang Kami, Halaman Proyek, serta Kontak dan formulir.
+- **Data**: Proyek, Testimoni, Kontak dan sosial.
 - **Riwayat perubahan**: semua penerbitan sebelumnya, bisa dipulihkan.
 - **Akun**: ganti password dan keluar.
 
@@ -101,6 +101,8 @@ Menu **Analitik** menjawab: dari mana pengunjung datang, halaman apa yang mereka
 Dihitung langsung oleh situs ini, tanpa cookie dan tanpa menyimpan alamat IP. Kunjungan dari admin yang sedang masuk dan dari robot tidak dihitung. "Pengunjung" adalah pengunjung unik per hari; orang yang datang di dua hari berbeda terhitung dua. Data baru muncul setelah situs baru tayang, dan angka kecil (di bawah sekitar 30 sesi) belum bisa dipakai untuk menyimpulkan apa-apa.
 
 ## Pelacakan iklan
+
+> Bagian ini, kebijakan privasi, judul dan deskripsi Google, serta identitas situs hanya muncul di akun pengelola (owner). Akun klien tidak melihatnya supaya tidak ada yang berubah tanpa sengaja. Hubungi pengelola bila perlu mengubahnya.
 
 Menu **Pelacakan iklan**: isi ID yang dipakai, yang lain boleh kosong (**Google Analytics 4**, **TikTok Pixel**, **Meta Pixel**). Hanya berjalan di situs live.
 

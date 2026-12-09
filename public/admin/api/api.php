@@ -6,6 +6,7 @@
  *   POST login · logout · password · draft · discard · publish · restore · upload
  *
  * Semua POST (kecuali login) wajib membawa header X-CSRF dari "me". Panduan: docs/teknis/PANDUAN-ADMIN-DEPLOY.md
+ * Dua peran: owner (semua) dan klien (tanpa isi di owner-only.json: pelacakan, privasi, SEO, identitas).
  */
 require __DIR__ . '/lib/core.php';
 require __DIR__ . '/lib/storage.php';
@@ -34,7 +35,32 @@ function ba_file_name(): string
     if (!isset(BaStore::FILES[$name])) {
         ba_fail('Berkas tidak dikenal.', 404);
     }
+    if (ba_owner_file($name) && !ba_is_owner(ba_require_user())) {
+        ba_fail('Bagian ini hanya untuk pengelola situs.', 403);
+    }
     return $name;
+}
+
+/**
+ * Akun klien tidak boleh mengubah teks di daftar owner-only.json (privasi, SEO, identitas, dst.).
+ * Dibandingkan dengan isi yang sedang terbit; selisih sekecil apa pun ditolak. Menu admin sudah menyembunyikannya,
+ * ini pagar bila permintaan dibuat sendiri.
+ */
+function ba_guard_copy(array $user, string $name, $next, ?string $currentJson): void
+{
+    if ($name !== 'copy.json' || ba_is_owner($user)) {
+        return;
+    }
+    $cur = $currentJson === null ? [] : json_decode($currentJson, true);
+    foreach (['id', 'en'] as $lang) {
+        $a = is_array($cur[$lang] ?? null) ? $cur[$lang] : [];
+        $b = is_array($next[$lang] ?? null) ? $next[$lang] : [];
+        foreach (array_unique(array_merge(array_keys($a), array_keys($b))) as $k) {
+            if (ba_owner_key((string)$k) && json_encode($a[$k] ?? null) !== json_encode($b[$k] ?? null)) {
+                ba_fail('Perubahan pada "' . $k . '" hanya boleh dilakukan pengelola situs.', 403);
+            }
+        }
+    }
 }
 
 /** Rapikan hasil json_encode: indentasi 2 spasi seperti berkas lain di repo, diakhiri baris baru. */
@@ -127,6 +153,9 @@ function ba_who(array $u): string
 
 if ($route === 'me') {
     $u = ba_user();
+    if ($u) {
+        $u['role'] = ba_role($u);
+    }
     $cfg = ba_config();
     ba_json([
         'user' => $u,
@@ -164,7 +193,7 @@ if ($route === 'login' && $method === 'POST') {
     $_SESSION['csrf'] = bin2hex(random_bytes(16));
     $_SESSION['user'] = ['username' => $username, 'name' => (string)($users[$username]['name'] ?? $username)];
     ba_log($username, 'login');
-    ba_json(['user' => $_SESSION['user'], 'csrf' => $_SESSION['csrf']]);
+    ba_json(['user' => $_SESSION['user'] + ['role' => ba_role($_SESSION['user'])], 'csrf' => $_SESSION['csrf']]);
 }
 
 // semua rute di bawah ini butuh login
@@ -260,6 +289,10 @@ if ($route === 'publish' && $method === 'POST') {
         ba_fail($err, 422);
     }
     $store = BaStore::make();
+    if ($name === 'copy.json' && !ba_is_owner($user)) {
+        $now = $store->read(BaStore::FILES[$name]);
+        ba_guard_copy($user, $name, $assoc, $now === null ? null : $now['content']);
+    }
     $label = (string)($b['label'] ?? $name);
     $label = preg_replace('/[^\p{L}\p{N} ·\/&().,-]/u', '', ba_cut($label, 60));
     try {
@@ -289,6 +322,10 @@ if ($route === 'restore' && $method === 'POST') {
     $err = ba_validate($name, $assoc);
     if ($err !== null) {
         ba_fail('Versi itu tidak bisa dipulihkan: ' . $err, 422);
+    }
+    if ($name === 'copy.json' && !ba_is_owner($user)) {
+        $now = $store->read(BaStore::FILES[$name]);
+        ba_guard_copy($user, $name, $assoc, $now === null ? null : $now['content']);
     }
     $label = preg_replace('/[^\p{L}\p{N} ·\/&().,-]/u', '', ba_cut((string)($b["label"] ?? $name), 60));
     try {

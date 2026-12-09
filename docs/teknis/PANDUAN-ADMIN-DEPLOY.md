@@ -26,17 +26,23 @@ Editor login di bangunasa.com/admin (username + password, tanpa akun GitHub)
 
 1. **Token GitHub** (fine-grained): GitHub → Settings → Developer settings → Fine-grained tokens. Repository: hanya `Vampstag/bangun_asa`.
    Izin: **Contents: Read and write**, **Actions: Read-only**, **Metadata: Read-only**. Beri masa berlaku, catat tanggal ganti.
-2. **Hash password** tiap akun, di komputer sendiri:
+2. **Akun dan peran.** Ada dua peran di `users` pada konfigurasi: `owner` (pengelola, akses penuh) dan `klien` (pemilik situs).
+   Akun klien tidak melihat dan tidak bisa mengubah **Pelacakan iklan**, **Kebijakan privasi**, **Umum dan Google** (404 dan identitas),
+   serta kelompok **Google (SEO)** di tiap halaman. Selebihnya sama: proyek, testimoni, teks Beranda/Layanan/Tentang/Kontak, kontak dan sosial, foto,
+   statistik, riwayat. Akun tanpa `role` dianggap klien. Daftar yang dikunci ada di
+   [public/admin/api/owner-only.json](../../public/admin/api/owner-only.json), satu sumber untuk menu admin dan pagar di server (`api.php`).
+   Ubah daftarnya di sana bila pembagian berubah. Buat satu akun per orang supaya riwayat dan log menyebut siapa yang mengubah.
+3. **Hash password** tiap akun, di komputer sendiri:
    ```bash
    npm run admin:password -- "kalimat-password-minimal-10-karakter"
    ```
    Hasilnya `pbkdf2$sha256$…`. Password tidak disimpan di mana pun.
-3. **Berkas konfigurasi di luar folder web.** Di cPanel → File Manager, buat folder `bangunasa-private` **di samping** `public_html`
+4. **Berkas konfigurasi di luar folder web.** Di cPanel → File Manager, buat folder `bangunasa-private` **di samping** `public_html`
    (bukan di dalamnya), lalu buat `bangunasa-private/admin-config.php` dari contoh di
    [public/admin/api/config.sample.php](../../public/admin/api/config.sample.php): isi `users`, `github.token`, dan `salt` (teks acak panjang).
    Berkas ini tidak ada di repo dan tidak ikut ter-deploy.
-4. **PHP**: cPanel → *Select PHP Version* → 7.4 atau lebih baru, ekstensi `curl` aktif (bawaan di hampir semua hosting).
-5. **Folder data** (statistik, draf, log) dibuat otomatis di `bangunasa-data` di samping `public_html`. Kalau hosting tidak mengizinkan
+5. **PHP**: cPanel → *Select PHP Version* → 7.4 atau lebih baru, ekstensi `curl` aktif (bawaan di hampir semua hosting).
+6. **Folder data** (statistik, draf, log) dibuat otomatis di `bangunasa-data` di samping `public_html`. Kalau hosting tidak mengizinkan
    menulis di luar `public_html`, API memakai `public_html/admin/api/data/` yang dilindungi `.htaccess`. Atur manual lewat `data_dir` di konfigurasi.
 6. Deploy seperti biasa (push ke `main`). Buka `https://bangunasa.com/admin/` dan masuk.
 
@@ -80,7 +86,9 @@ dan Astro memuat ulang. Riwayat lokal disimpan di `.dev-admin/data/history/`. St
 - Login: password di-hash PBKDF2-SHA256 (210.000 iterasi), sesi cookie `HttpOnly` + `SameSite=Strict` (+ `Secure` saat HTTPS), kedaluwarsa 8 jam tanpa aktivitas,
   token CSRF di setiap permintaan tulis, pemeriksaan `Origin`, dan kunci sementara 15 menit setelah 6 kali gagal dari satu alamat.
 - Token GitHub hanya ada di berkas konfigurasi server. Pastikan `bangunasa-private/` **tidak** di dalam `public_html`. Cabut dan ganti token bila ada kecurigaan.
-- Yang bisa ditulis admin hanya enam berkas JSON di daftar putih (`BaStore::FILES` di `lib/storage.php`) dan foto di `src/assets/uploads/`
+- Dua peran (lihat langkah 2): server menolak akun klien yang membuka berkas pelacakan atau mengubah teks di daftar `owner-only.json`
+  (diperiksa terhadap isi yang sedang terbit, jadi permintaan buatan sendiri pun ditolak). Draf otomatis tidak diperiksa, hanya saat terbit dan pemulihan.
+- Yang bisa ditulis admin hanya lima berkas JSON di daftar putih (`BaStore::FILES` di `lib/storage.php`) dan foto di `src/assets/uploads/`
   (jenis dan isi gambar diperiksa di server, maks. 5 MB). Tidak ada eksekusi kode dari konten.
 - Konten yang merusak situs tidak sampai tayang: GitHub Actions menjalankan `npm run verify` dan **tidak mengunggah** bila gagal.
 - Pasang SSL di cPanel lalu aktifkan paksa HTTPS di `public/.htaccess`.

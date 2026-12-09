@@ -163,6 +163,51 @@ function ba_require_user(): array
     return $u;
 }
 
+/**
+ * Peran akun: 'owner' (pengembang, akses penuh) atau 'klien' (hanya isi harian). Akun tanpa 'role' dianggap klien.
+ * Dibaca dari konfigurasi pada setiap permintaan, jadi perubahan peran langsung berlaku tanpa menunggu sesi habis.
+ */
+function ba_role(array $u): string
+{
+    $users = ba_users();
+    $name = (string)($u['username'] ?? '');
+    return isset($users[$name]['role']) && $users[$name]['role'] === 'owner' ? 'owner' : 'klien';
+}
+
+function ba_is_owner(array $u): bool
+{
+    return ba_role($u) === 'owner';
+}
+
+/** Daftar isi khusus owner (satu sumber dengan menu admin): owner-only.json di sebelah api.php. */
+function ba_owner_rules(): array
+{
+    static $rules = null;
+    if ($rules === null) {
+        $raw = json_decode((string)@file_get_contents(dirname(__DIR__) . '/owner-only.json'), true);
+        $rules = [
+            'files' => isset($raw['files']) && is_array($raw['files']) ? $raw['files'] : [],
+            'copy' => isset($raw['copy']) && is_array($raw['copy']) ? $raw['copy'] : [],
+        ];
+    }
+    return $rules;
+}
+
+function ba_owner_file(string $name): bool
+{
+    return in_array($name, ba_owner_rules()['files'], true);
+}
+
+function ba_owner_key(string $key): bool
+{
+    foreach (ba_owner_rules()['copy'] as $prefix) {
+        if (strpos($key, (string)$prefix) === 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function ba_require_csrf(): void
 {
     $sent = (string)($_SERVER['HTTP_X_CSRF'] ?? '');

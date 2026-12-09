@@ -8,6 +8,8 @@
  *   data  berkas JSON biasa di src/data/content/ (proyek, testimoni, kontak, pelacakan).
  */
 
+import ownerRules from '../../public/admin/api/owner-only.json';
+
 export interface Option {
   v: string;
   l: string;
@@ -46,6 +48,8 @@ export interface Group {
   title: string;
   desc?: string;
   fields: Field[];
+  /** hanya untuk akun owner (diisi otomatis dari owner-only.json di bagian bawah file ini) */
+  owner?: boolean;
 }
 
 export interface Section {
@@ -59,6 +63,8 @@ export interface Section {
   /** alamat halaman untuk pratinjau (bahasa Inggris otomatis diberi /en) */
   preview?: string;
   groups: Group[];
+  /** seluruh bagian hanya untuk akun owner (otomatis) */
+  owner?: boolean;
 }
 
 /* ---------- pembantu penulisan ---------- */
@@ -804,6 +810,21 @@ export const SECTIONS: Section[] = [
     ],
   },
 ];
+
+/**
+ * Tandai bagian dan kelompok yang hanya untuk akun owner. Daftarnya satu sumber dengan server
+ * (public/admin/api/owner-only.json), jadi menu dan pagar server tidak bisa berbeda.
+ * Kelompok copy jadi owner bila semua kolomnya di daftar; bagian jadi owner bila semua kelompoknya owner.
+ */
+const isOwnerKey = (k: string) => ownerRules.copy.some((p) => k.startsWith(p));
+for (const s of SECTIONS) {
+  if (s.kind === 'data') {
+    s.owner = ownerRules.files.includes(s.file);
+    continue;
+  }
+  for (const g of s.groups) g.owner = g.fields.every((f) => isOwnerKey(f.k));
+  s.owner = s.groups.every((g) => g.owner);
+}
 
 /** Jalur teks bawaan (dari id.ts / en.ts) untuk semua kolom copy, dipakai admin untuk "kembalikan ke bawaan". */
 export function collectCopyPaths(): string[] {

@@ -1,9 +1,9 @@
 /** Riwayat perubahan per berkas dan pemulihan versi lama, serta halaman akun. */
-import { api, type HistoryItem, type User } from './api';
+import { api, session, type HistoryItem, type User } from './api';
 import { confirmBox, fmtDate, h, mount, toast } from './dom';
 import { errorMessage, loadFile } from './store';
 
-const FILES: { name: string; label: string }[] = [
+const ALL_FILES: { name: string; label: string }[] = [
   { name: 'copy.json', label: 'Teks halaman' },
   { name: 'projects.json', label: 'Proyek' },
   { name: 'testimonials.json', label: 'Testimoni' },
@@ -12,6 +12,7 @@ const FILES: { name: string; label: string }[] = [
 ];
 
 export function renderHistory(root: HTMLElement, mode: string): () => void {
+  const FILES = ALL_FILES.filter((f) => session.owner || f.name !== 'tracking.json');
   let file = FILES[0];
   const list = h('div');
   const pick = h(

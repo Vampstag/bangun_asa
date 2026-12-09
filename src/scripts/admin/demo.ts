@@ -270,7 +270,9 @@ function stats(n: number): Stats {
 }
 
 /* ---------- rute API ---------- */
-const USER = { username: 'demo', name: 'Demo Admin' };
+// Demo membuka tampilan owner; tambahkan ?peran=klien di alamat untuk melihat tampilan akun klien.
+const ROLE = new URLSearchParams(location.search).get('peran') === 'klien' ? 'klien' : 'owner';
+const USER = { username: 'demo', name: ROLE === 'klien' ? 'Demo Klien' : 'Demo Admin', role: ROLE } as const;
 const blocked = (what: string) => new ApiError(`${what} tidak tersedia di mode demo.`, 403);
 const need = (name: string) => {
   const f = files.get(name);

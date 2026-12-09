@@ -1,5 +1,5 @@
 /** Ringkasan: angka utama, grafik, sumber teratas, status penerbitan, dan hal yang perlu dilengkapi. Detail ada di Analitik. */
-import { api, type Activity, type Stats, type Status, type User } from './api';
+import { api, session, type Activity, type Stats, type Status, type User } from './api';
 import { fmt, fmtDate, h, mount } from './dom';
 import { errorMessage, loadFile } from './store';
 import { chanLabel, dayLeads, kpi, n, panel, pct, ratio, rows, shortDate, totalLeads, trend } from './widgets';
@@ -22,7 +22,9 @@ interface Todo {
 async function todos(): Promise<Todo[]> {
   const out: Todo[] = [];
   const [track, testi, proj, set] = await Promise.allSettled(
-    ['tracking.json', 'testimonials.json', 'projects.json', 'settings.json'].map((f) => loadFile(f)),
+    ['tracking.json', 'testimonials.json', 'projects.json', 'settings.json'].map((f) =>
+      f === 'tracking.json' && !session.owner ? Promise.reject(new Error('khusus owner')) : loadFile(f),
+    ),
   );
   const cur = (r: PromiseSettledResult<{ current: unknown }>) =>
     r.status === 'fulfilled' ? (r.value.current as Record<string, unknown>) : null;

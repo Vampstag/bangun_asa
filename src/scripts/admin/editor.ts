@@ -1,6 +1,6 @@
 /** Editor satu bagian: formulir, draf otomatis, pratinjau, dan tombol terbitkan. */
 import type { Field, Section } from '../../admin/model';
-import { ApiError, siteBase } from './api';
+import { ApiError, session, siteBase } from './api';
 import { ago, confirmBox, h, mount, toast } from './dom';
 import { renderField, type Binding } from './fields';
 import { diffTexts, Preview, type Edit } from './preview';
@@ -153,13 +153,14 @@ function build(
           ),
         ),
       );
-    section.groups.forEach((g, i) => {
+    const groups = section.groups.filter((g) => session.owner || !g.owner);
+    groups.forEach((g, i) => {
       const badge = h('span', { class: 'acc__n' });
       badges.push({ el: badge, fields: g.fields });
       form.append(
         h(
           'details',
-          { class: 'acc', open: i === 0 || section.groups.length === 1 },
+          { class: 'acc', open: i === 0 || groups.length === 1 },
           h('summary', null, h('span', { class: 'acc__t' }, h('h2', null, g.title), badge)),
           h(
             'div',

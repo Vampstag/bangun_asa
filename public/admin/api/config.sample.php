@@ -7,9 +7,13 @@
  * Langkah lengkap: docs/teknis/PANDUAN-ADMIN-DEPLOY.md
  */
 return [
-    // Akun editor. Buat hash dengan:  node tools/admin-password.cjs
+    // Akun admin. Buat hash dengan:  node tools/admin-password.cjs
+    // role 'owner' = pengelola situs (akses penuh). role 'klien' = pemilik situs: bisa mengubah proyek, testimoni, teks,
+    // kontak, dan foto, tetapi tidak pelacakan iklan, kebijakan privasi, SEO, dan identitas situs
+    // (daftar tepatnya di public/admin/api/owner-only.json). Tanpa 'role' otomatis dianggap klien.
     'users' => [
-        'admin' => ['name' => 'Administrator', 'hash' => 'pbkdf2$sha256$...'],
+        'owner' => ['name' => 'Pengelola', 'role' => 'owner', 'hash' => 'pbkdf2$sha256$...'],
+        'klien' => ['name' => 'Bangun Asa', 'role' => 'klien', 'hash' => 'pbkdf2$sha256$...'],
     ],
 
     // Isi situs disimpan di GitHub. Token: fine-grained, hanya repo ini, izin Contents (Read and write) dan Actions (Read).

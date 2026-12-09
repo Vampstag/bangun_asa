@@ -1,5 +1,5 @@
 /** Pintu masuk admin: masuk/keluar, kerangka dengan menu samping, dan perpindahan halaman lewat alamat #/… */
-import { api, demoMode, setCsrf, siteBase, type Me, type User } from './api';
+import { api, demoMode, session, setCsrf, siteBase, type Me, type User } from './api';
 import { renderAnalytics } from './analytics';
 import { renderDashboard } from './dashboard';
 import { h, mount, toast } from './dom';
@@ -10,6 +10,9 @@ import { errorMessage, forgetFiles, loaded, loadFile, model, sectionDirty } from
 
 const app = document.getElementById('app') as HTMLElement;
 const FILES = ['copy.json', 'projects.json', 'testimonials.json', 'settings.json', 'tracking.json'];
+
+/** Bagian yang boleh dibuka akun ini: akun klien tidak melihat bagian khusus owner. */
+const allowed = (s: Section) => session.owner || !s.owner;
 
 /* ---------- masuk ---------- */
 function renderLogin(note = ''): Promise<User> {
@@ -74,6 +77,7 @@ function renderLogin(note = ''): Promise<User> {
 let teardown: (() => void) | null = null;
 
 function shell(user: User, mode: string, relogin: () => void): void {
+  session.owner = user.role === 'owner';
   const content = h('main', { class: 'main', id: 'main' });
   const nav = h('nav', { 'aria-label': 'Menu admin' });
   const side = h(
@@ -137,11 +141,15 @@ function shell(user: User, mode: string, relogin: () => void): void {
       link('#/analitik', 'Analitik'),
       group(
         'Halaman',
-        ...model.sections.filter((s) => s.nav === 'halaman').map((s) => link(`#/e/${s.id}`, s.label, dirtyOf(s))),
+        ...model.sections
+          .filter((s) => allowed(s) && s.nav === 'halaman')
+          .map((s) => link(`#/e/${s.id}`, s.label, dirtyOf(s))),
       ),
       group(
         'Data',
-        ...model.sections.filter((s) => s.nav === 'data').map((s) => link(`#/e/${s.id}`, s.label, dirtyOf(s))),
+        ...model.sections
+          .filter((s) => allowed(s) && s.nav === 'data')
+          .map((s) => link(`#/e/${s.id}`, s.label, dirtyOf(s))),
       ),
       group('Sistem', link('#/riwayat', 'Riwayat perubahan'), link('#/akun', 'Akun')),
     );
@@ -183,7 +191,7 @@ function shell(user: User, mode: string, relogin: () => void): void {
     const m = /^#\/e\/([\w-]+)/.exec(hash);
     window.scrollTo(0, 0);
     if (m) {
-      const section = model.sections.find((s) => s.id === m[1]);
+      const section = model.sections.find((s) => s.id === m[1] && allowed(s));
       if (section) {
         dispose = renderEditor(content, section);
         return;
@@ -206,7 +214,7 @@ function shell(user: User, mode: string, relogin: () => void): void {
   route();
 
   // unduh semua berkas isi di latar belakang: editor langsung terbuka dan penanda "belum terbit" akurat
-  for (const f of FILES) void loadFile(f).catch(() => undefined);
+  for (const f of FILES) if (session.owner || f !== 'tracking.json') void loadFile(f).catch(() => undefined);
 }
 
 /* ---------- mulai ---------- */

@@ -61,7 +61,12 @@ async function call<T>(
 export interface User {
   username: string;
   name: string;
+  /** owner: akses penuh. klien: tanpa pelacakan, privasi, SEO, dan identitas situs (daftar di owner-only.json). */
+  role: 'owner' | 'klien';
 }
+
+/** Peran akun yang sedang masuk. Bawaan klien (paling terbatas) sampai server menjawab. */
+export const session = { owner: false };
 export interface Me {
   user: User | null;
   csrf: string;
