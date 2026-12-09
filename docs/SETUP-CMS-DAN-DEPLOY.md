@@ -40,6 +40,7 @@ Setelah push pertama, workflow deploy langsung berjalan dan **gagal di langkah F
 2. Di GitHub: repo → **Settings → Secrets and variables → Actions**:
    - Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
    - Variables (opsional): `FTP_DIR` (bawaan `/public_html/`), `FTP_PROTOCOL` (bawaan `ftps`; pakai `ftp` bila server tidak mendukung FTPS)
+   - **Domain tambahan (addon domain).** Di akun Biznet `bangunas1`, `bangunasa.com` adalah addon domain dengan Document Root `/public_html/bangunasa.com` (domain utama akun adalah `bangunasa.id`). Buat akun FTP dengan Directory `public_html/bangunasa.com`, lalu `FTP_DIR` = `/`. Folder `bangunasa-private` dan `bangunasa-data` tetap di `/home/bangunas1/`, di luar `public_html`.
 3. **Uji dulu di subdomain/folder sementara** (mis. `FTP_DIR=/public_html/baru/` atau subdomain `baru.bangunasa.com`), bukan langsung ke situs utama.
 4. Tab **Actions → Build dan deploy ke cPanel → Run workflow**. Kalau hijau, cek hasilnya di browser.
 

@@ -31,6 +31,8 @@ function ba_config(): array
     }
     // di cPanel: /home/AKUN/bangunasa-private/admin-config.php (satu tingkat di atas public_html)
     $paths[] = dirname(__DIR__, 4) . '/bangunasa-private/admin-config.php';
+    // addon domain (docroot /home/AKUN/public_html/DOMAIN): satu tingkat lagi ke atas
+    $paths[] = dirname(__DIR__, 5) . '/bangunasa-private/admin-config.php';
     // cadangan: di dalam folder admin (dilindungi .htaccess)
     $paths[] = dirname(__DIR__) . '/config.php';
     foreach ($paths as $p) {
@@ -80,6 +82,13 @@ function ba_ip(): string
     return (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
 }
 
+/** Akar akun hosting (di atas public_html), juga untuk addon domain di public_html/DOMAIN. */
+function ba_account_root(): string
+{
+    $r = dirname(__DIR__, 4);
+    return basename($r) === 'public_html' ? dirname($r) : $r;
+}
+
 /** Folder data (statistik, log, draf, riwayat lokal). Sebaiknya di luar public_html. */
 function ba_data_dir(): string
 {
@@ -88,7 +97,7 @@ function ba_data_dir(): string
         return $dir;
     }
     $cfg = ba_config();
-    $dir = !empty($cfg['data_dir']) ? rtrim($cfg['data_dir'], '/\\') : dirname(__DIR__, 4) . '/bangunasa-data';
+    $dir = !empty($cfg['data_dir']) ? rtrim($cfg['data_dir'], '/\\') : ba_account_root() . '/bangunasa-data';
     if (!is_dir($dir) && !@mkdir($dir, 0750, true)) {
         // cadangan terakhir: di dalam folder api (dilindungi .htaccess)
         $dir = dirname(__DIR__) . '/data';
