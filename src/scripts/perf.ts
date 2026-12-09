@@ -6,8 +6,16 @@
  *
  * Mode ringan: tanpa layar pembuka, tanpa video hero, tanpa smooth scroll dan animasi gulir, tanpa blur, dan tanpa WebGL
  * otomatis (ikon 3D jadi gambar datar, model 3D diganti poster dengan tombol "Putar model 3D").
+ *
+ * Terpisah dari mode ringan: di HP biasa (layar sentuh, lebar 900 px ke bawah) model 3D juga memakai video rekaman dan ikon 3D
+ * datar (html[data-m3d="video"], lihat isVideo3d). Animasi gulir dan smooth scroll tetap jalan. Alasannya terukur: membangun
+ * model WebGL memakan 0,5 sampai 4 detik prosesor HP dan terasa sebagai gulir yang tersendat. Desktop dan tablet tetap WebGL.
+ * Uji WebGL di HP: tambahkan ?full pada alamat.
  */
 export const isLite = () => document.documentElement.dataset.perf === 'lite';
+
+/** Model 3D diganti video rekaman (tanpa WebGL): HP lemah, dan juga HP biasa karena membangun model terasa menyendat. */
+export const isVideo3d = () => document.documentElement.dataset.m3d === 'video';
 
 /** Dipanggil bila perangkat baru ketahuan lemah setelah halaman berjalan (hasil ukur frame). */
 export function onLite(fn: () => void, signal?: AbortSignal) {

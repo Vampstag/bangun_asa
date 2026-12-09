@@ -1,0 +1,4 @@
+# Video tidak diberi nama berhash seperti file di /_astro/, jadi disimpan 7 hari di browser (bukan setahun).
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=604800"
+</IfModule>

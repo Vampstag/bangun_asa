@@ -7,7 +7,7 @@
  * HP lemah (mode ringan, perf.ts): tanpa WebGL; kanvas diganti satu video hasil rekaman model yang sama, berganti sesuai layanan aktif.
  */
 import type { Mounted } from './viewer';
-import { heavy, isLite, onLite } from '../perf';
+import { heavy, isLite, isVideo3d, onLite } from '../perf';
 import { stillOnly } from './video';
 
 let teardown: (() => void) | null = null;
@@ -19,7 +19,7 @@ function init(section: HTMLElement) {
   const tabs = Array.from(section.querySelectorAll<HTMLElement>('[data-tab]'));
   if (!host || !canvas || !visual || !tabs.length) return () => {};
   const kinds = (host.dataset.kinds ?? '').split(',');
-  const lite = isLite();
+  const lite = isLite() || isVideo3d();
   // HP lemah yang juga hemat data atau "kurangi animasi": tetap foto proyek (cadangan yang sudah ada), tanpa video
   if (lite && stillOnly()) {
     section.classList.add('is-flat');

@@ -6,7 +6,7 @@
  * ringan) tidak ada WebGL: model 3D diganti video hasil rekaman model yang sama (video.ts).
  */
 import type { Mounted } from './viewer';
-import { heavy, isLite, onLite } from '../perf';
+import { heavy, isLite, isVideo3d, onLite } from '../perf';
 import { watchVideo } from './video';
 
 let active: Mounted[] = [];
@@ -55,7 +55,7 @@ const init = () => {
     release();
     videos();
   }, signal);
-  if (isLite()) return videos();
+  if (isLite() || isVideo3d()) return videos();
 
   const started = new Set<Element>();
   const near = matchMedia('(pointer: coarse)').matches || innerWidth < 700 ? '500px' : '1400px';

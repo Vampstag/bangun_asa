@@ -1654,6 +1654,10 @@ html[data-perf="lite"] .m3d__vid { display: block; }
 .m3d-wrap.is-live .m3d__poster { opacity: 0; }
 html[data-perf="lite"] .m3d__views, html[data-perf="lite"] .m3d__legend { display: none; }
 html[data-perf="lite"] .m3d-wrap:not(:has(.m3d__vid)) { display: none; }
+/* HP biasa (perf.ts, data-m3d="video"): video rekaman menggantikan WebGL bila ada; kalau tidak ada videonya, poster tetap tampil. */
+html[data-m3d="video"] .m3d__vid { display: block; }
+html[data-m3d="video"] .m3d-wrap:has(.m3d__vid) .m3d__poster { display: none; }
+html[data-m3d="video"] .m3d__views, html[data-m3d="video"] .m3d__legend { display: none; }
 /* tanpa WebGL: poster tetap tampil di HP, tombol dan pilihan lapisan disembunyikan */
 @media (max-width: 900px) { .m3d-wrap.is-off:has(.m3d__poster) { display: block; } }
 .m3d-wrap.is-off .m3d__views { display: none !important; }
