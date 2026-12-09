@@ -133,12 +133,12 @@ function shell(user: User, mode: string, relogin: () => void): void {
   const dirtyOf = (s: Section) => sectionDirty(s, loaded.get(s.file));
 
   const drawNav = () => {
-    const group = (label: string, ...items: HTMLElement[]) =>
+    const group = (label: string, ...items: (HTMLElement | null)[]) =>
       h('div', { class: 'side__group' }, h('p', { class: 'side__label' }, label), items);
     mount(
       nav,
       link('#/', 'Ringkasan'),
-      link('#/analitik', 'Analitik'),
+      session.owner ? link('#/analitik', 'Analitik') : null,
       group(
         'Halaman',
         ...model.sections
@@ -151,7 +151,7 @@ function shell(user: User, mode: string, relogin: () => void): void {
           .filter((s) => allowed(s) && s.nav === 'data')
           .map((s) => link(`#/e/${s.id}`, s.label, dirtyOf(s))),
       ),
-      group('Sistem', link('#/riwayat', 'Riwayat perubahan'), link('#/akun', 'Akun')),
+      group('Sistem', session.owner ? link('#/riwayat', 'Riwayat perubahan') : null, link('#/akun', 'Akun')),
     );
   };
 
@@ -197,8 +197,8 @@ function shell(user: User, mode: string, relogin: () => void): void {
         return;
       }
     }
-    if (hash === '#/analitik') dispose = renderAnalytics(content);
-    else if (hash === '#/riwayat') dispose = renderHistory(content, mode);
+    if (hash === '#/analitik' && session.owner) dispose = renderAnalytics(content);
+    else if (hash === '#/riwayat' && session.owner) dispose = renderHistory(content, mode);
     else if (hash === '#/akun') dispose = renderAccount(content, user, () => void logout());
     else dispose = renderDashboard(content, user);
   };
@@ -214,7 +214,8 @@ function shell(user: User, mode: string, relogin: () => void): void {
   route();
 
   // unduh semua berkas isi di latar belakang: editor langsung terbuka dan penanda "belum terbit" akurat
-  for (const f of FILES) if (session.owner || f !== 'tracking.json') void loadFile(f).catch(() => undefined);
+  const mine = new Set(model.sections.filter(allowed).map((s) => s.file));
+  for (const f of FILES) if (session.owner || mine.has(f)) void loadFile(f).catch(() => undefined);
 }
 
 /* ---------- mulai ---------- */

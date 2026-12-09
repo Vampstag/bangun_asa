@@ -179,6 +179,13 @@ function ba_is_owner(array $u): bool
     return ba_role($u) === 'owner';
 }
 
+function ba_require_owner(): void
+{
+    if (!ba_is_owner(ba_require_user())) {
+        ba_fail('Bagian ini hanya untuk pengelola situs.', 403);
+    }
+}
+
 /** Daftar isi khusus owner (satu sumber dengan menu admin): owner-only.json di sebelah api.php. */
 function ba_owner_rules(): array
 {

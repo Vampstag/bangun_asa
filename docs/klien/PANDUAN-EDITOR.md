@@ -2,6 +2,8 @@
 
 Tidak perlu paham pemrograman. Semua dilakukan di browser, lewat **bangunasa.com/admin**.
 
+> Panduan ini menjelaskan admin lengkap (akun pengelola). Akun klien sengaja lebih ringan: hanya Ringkasan, Proyek, Testimoni, Kontak dan sosial, dan Akun. Teks halaman, Analitik lengkap, Riwayat, dan Pelacakan iklan diurus pengelola.
+
 ## Masuk
 
 1. Buka **bangunasa.com/admin** dan masuk dengan nama pengguna dan password dari developer.

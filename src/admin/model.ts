@@ -814,12 +814,14 @@ export const SECTIONS: Section[] = [
 /**
  * Tandai bagian dan kelompok yang hanya untuk akun owner. Daftarnya satu sumber dengan server
  * (public/admin/api/owner-only.json), jadi menu dan pagar server tidak bisa berbeda.
- * Kelompok copy jadi owner bila semua kolomnya di daftar; bagian jadi owner bila semua kelompoknya owner.
+ * Berkas yang masuk daftar files terkunci utuh. Selain itu kelompok copy jadi owner bila semua kolomnya di daftar,
+ * dan bagian jadi owner bila semua kelompoknya owner.
  */
 const isOwnerKey = (k: string) => ownerRules.copy.some((p) => k.startsWith(p));
 for (const s of SECTIONS) {
-  if (s.kind === 'data') {
+  if (s.kind === 'data' || ownerRules.files.includes(s.file)) {
     s.owner = ownerRules.files.includes(s.file);
+    for (const g of s.groups) g.owner = s.owner;
     continue;
   }
   for (const g of s.groups) g.owner = g.fields.every((f) => isOwnerKey(f.k));

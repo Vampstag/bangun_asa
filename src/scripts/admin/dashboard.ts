@@ -182,7 +182,7 @@ export function renderDashboard(root: HTMLElement, user: User): () => void {
               (d) => `${shortDate(d.day)}: ${d.visitors} pengunjung, ${d.views} halaman dilihat, ${dayLeads(d)} lead`,
             ),
           ),
-          h('a', { class: 'link', href: '#/analitik' }, 'Analitik lengkap'),
+          session.owner ? h('a', { class: 'link', href: '#/analitik' }, 'Analitik lengkap') : null,
           'Garis tipis: periode sebelumnya dengan panjang yang sama.',
         ),
         panel(

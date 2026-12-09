@@ -8,8 +8,8 @@
  */
 return [
     // Akun admin. Buat hash dengan:  node tools/admin-password.cjs
-    // role 'owner' = pengelola situs (akses penuh). role 'klien' = pemilik situs: bisa mengubah proyek, testimoni, teks,
-    // kontak, dan foto, tetapi tidak pelacakan iklan, kebijakan privasi, SEO, dan identitas situs
+    // role 'owner' = pengelola situs (akses penuh). role 'klien' = pemilik situs: sengaja ringan, hanya proyek, testimoni,
+    // dan kontak (plus ringkasan statistik). Teks halaman, SEO, pelacakan, analitik lengkap, dan riwayat lewat pengelola
     // (daftar tepatnya di public/admin/api/owner-only.json). Tanpa 'role' otomatis dianggap klien.
     'users' => [
         'owner' => ['name' => 'Pengelola', 'role' => 'owner', 'hash' => 'pbkdf2$sha256$...'],

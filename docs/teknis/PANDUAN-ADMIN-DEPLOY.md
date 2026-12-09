@@ -27,9 +27,9 @@ Editor login di bangunasa.com/admin (username + password, tanpa akun GitHub)
 1. **Token GitHub** (fine-grained): GitHub → Settings → Developer settings → Fine-grained tokens. Repository: hanya `Vampstag/bangun_asa`.
    Izin: **Contents: Read and write**, **Actions: Read-only**, **Metadata: Read-only**. Beri masa berlaku, catat tanggal ganti.
 2. **Akun dan peran.** Ada dua peran di `users` pada konfigurasi: `owner` (pengelola, akses penuh) dan `klien` (pemilik situs).
-   Akun klien tidak melihat dan tidak bisa mengubah **Pelacakan iklan**, **Kebijakan privasi**, **Umum dan Google** (404 dan identitas),
-   serta kelompok **Google (SEO)** di tiap halaman. Selebihnya sama: proyek, testimoni, teks Beranda/Layanan/Tentang/Kontak, kontak dan sosial, foto,
-   statistik, riwayat. Akun tanpa `role` dianggap klien. Daftar yang dikunci ada di
+   Tampilan klien sengaja ringan supaya perubahan yang rumit tetap lewat pengelola: klien hanya melihat **Ringkasan** (statistik singkat),
+   **Proyek**, **Testimoni**, **Kontak dan sosial**, dan **Akun**. Semua teks halaman (termasuk privasi, SEO, 404, identitas), **Pelacakan iklan**,
+   **Analitik** lengkap, serta **Riwayat perubahan** dan pemulihan khusus owner. Akun tanpa `role` dianggap klien. Daftar yang dikunci ada di
    [public/admin/api/owner-only.json](../../public/admin/api/owner-only.json), satu sumber untuk menu admin dan pagar di server (`api.php`).
    Ubah daftarnya di sana bila pembagian berubah. Buat satu akun per orang supaya riwayat dan log menyebut siapa yang mengubah.
 3. **Hash password** tiap akun, di komputer sendiri:
@@ -86,8 +86,9 @@ dan Astro memuat ulang. Riwayat lokal disimpan di `.dev-admin/data/history/`. St
 - Login: password di-hash PBKDF2-SHA256 (210.000 iterasi), sesi cookie `HttpOnly` + `SameSite=Strict` (+ `Secure` saat HTTPS), kedaluwarsa 8 jam tanpa aktivitas,
   token CSRF di setiap permintaan tulis, pemeriksaan `Origin`, dan kunci sementara 15 menit setelah 6 kali gagal dari satu alamat.
 - Token GitHub hanya ada di berkas konfigurasi server. Pastikan `bangunasa-private/` **tidak** di dalam `public_html`. Cabut dan ganti token bila ada kecurigaan.
-- Dua peran (lihat langkah 2): server menolak akun klien yang membuka berkas pelacakan atau mengubah teks di daftar `owner-only.json`
-  (diperiksa terhadap isi yang sedang terbit, jadi permintaan buatan sendiri pun ditolak). Draf otomatis tidak diperiksa, hanya saat terbit dan pemulihan.
+- Dua peran (lihat langkah 2): server menolak akun klien yang membuka berkas di `files` pada `owner-only.json` (kini `tracking.json` dan `copy.json`),
+  riwayat, dan pemulihan. Bila `copy.json` suatu hari dibuka lagi untuk klien, perubahan teks di daftar `copy` tetap ditolak saat terbit
+  (dibandingkan dengan isi yang sedang terbit, jadi permintaan buatan sendiri pun ditolak).
 - Yang bisa ditulis admin hanya lima berkas JSON di daftar putih (`BaStore::FILES` di `lib/storage.php`) dan foto di `src/assets/uploads/`
   (jenis dan isi gambar diperiksa di server, maks. 5 MB). Tidak ada eksekusi kode dari konten.
 - Konten yang merusak situs tidak sampai tayang: GitHub Actions menjalankan `npm run verify` dan **tidak mengunggah** bila gagal.

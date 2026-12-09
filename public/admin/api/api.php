@@ -6,7 +6,7 @@
  *   POST login · logout · password · draft · discard · publish · restore · upload
  *
  * Semua POST (kecuali login) wajib membawa header X-CSRF dari "me". Panduan: docs/teknis/PANDUAN-ADMIN-DEPLOY.md
- * Dua peran: owner (semua) dan klien (tanpa isi di owner-only.json: pelacakan, privasi, SEO, identitas).
+ * Dua peran: owner (semua) dan klien (tanpa isi di owner-only.json: teks halaman, pelacakan; tanpa riwayat dan pulihkan).
  */
 require __DIR__ . '/lib/core.php';
 require __DIR__ . '/lib/storage.php';
@@ -306,11 +306,13 @@ if ($route === 'publish' && $method === 'POST') {
 }
 
 if ($route === 'history' && $method === 'GET') {
+    ba_require_owner();
     $name = ba_file_name();
     ba_json(['items' => BaStore::make()->history(BaStore::FILES[$name], 20)]);
 }
 
 if ($route === 'restore' && $method === 'POST') {
+    ba_require_owner();
     $name = ba_file_name();
     $b = ba_body();
     $store = BaStore::make();

@@ -1,6 +1,6 @@
 {
-  "_catatan": "Daftar isi yang hanya boleh diubah akun berperan owner. Dipakai server (api.php) untuk menolak perubahan dan menu admin (src/admin/model.ts) untuk menyembunyikan bagiannya dari akun klien. Ubah di sini saja.",
-  "files": ["tracking.json"],
+  "_catatan": "Daftar isi yang hanya boleh diubah akun berperan owner. Dipakai server (api.php) untuk menolak perubahan dan menu admin (src/admin/model.ts) untuk menyembunyikan bagiannya dari akun klien. Ubah di sini saja. Sengaja ringan: klien hanya mengurus proyek, testimoni, dan kontak; teks halaman, SEO, pelacakan, riwayat, dan analitik lengkap lewat pengelola. Untuk membuka lagi satu bagian teks ke klien, keluarkan copy.json dari daftar files lalu atur awalan di bawah.",
+  "files": ["tracking.json", "copy.json"],
   "copy": [
     "pages.privacy.",
     "consent.",
