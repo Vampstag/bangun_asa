@@ -422,8 +422,8 @@ function initMotion(): () => void {
   /* ---------- serah terima: foto kecil naik dari bawah ke atas selama gulir, judul besar tetap di tengah ---------- */
   const wall = $('[data-wall]');
   if (wall && !calm) {
-    // hanya layar lebar: di HP dan tablet foto tampil sebagai kisi ringan tanpa skrip gulir
-    mm.add(`${DESKTOP} and (prefers-reduced-motion: no-preference)`, () => {
+    // desktop dan HP sama (posisi foto beda lewat CSS). HP lemah, "kurangi animasi": kisi foto biasa tanpa skrip gulir
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tiles = $$<HTMLElement>('[data-wall-tile]', wall);
       wall.setAttribute('data-wall-live', '');
       const tl = gsap.timeline({
