@@ -19,7 +19,6 @@ class BaStore
         'projects.json' => 'src/data/content/projects.json',
         'testimonials.json' => 'src/data/content/testimonials.json',
         'settings.json' => 'src/data/content/settings.json',
-        'calculator.json' => 'src/data/content/calculator.json',
         'tracking.json' => 'src/data/content/tracking.json',
     ];
     const MEDIA_DIR = 'src/assets/uploads';

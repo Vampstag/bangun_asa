@@ -109,15 +109,6 @@ function ba_validate(string $name, $data): ?string
         if (!preg_match('/^[0-9]{0,20}$/', (string)($data['meta_pixel_id'] ?? ''))) {
             return 'ID Meta Pixel hanya boleh angka.';
         }
-    } elseif ($name === 'calculator.json') {
-        foreach (['rate_standard', 'rate_mid', 'rate_premium'] as $k) {
-            if (!isset($data[$k]) || !is_numeric($data[$k]) || $data[$k] < 500000) {
-                return 'Tarif per m² tidak valid (' . $k . ').';
-            }
-        }
-        if (!isset($data['regions']) || !is_array($data['regions']) || count($data['regions']) < 1) {
-            return 'Daftar daerah proyek tidak boleh kosong.';
-        }
     }
     return null;
 }

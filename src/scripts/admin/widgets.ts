@@ -6,7 +6,6 @@ export const EVENTS: Record<string, string> = {
   whatsapp_click: 'Klik WhatsApp',
   phone_click: 'Klik telepon',
   form_submit: 'Formulir terkirim',
-  calculator_use: 'Memakai kalkulator',
   directions_click: 'Buka peta',
   social_click: 'Klik sosial media',
 };
@@ -40,7 +39,6 @@ const PAGES: Record<string, string> = {
   '/projects': 'Proyek',
   '/services': 'Layanan',
   '/about': 'Tentang Kami',
-  '/calculator': 'Kalkulator',
 };
 export function pageLabel(p: string): string {
   if (p.startsWith('/en')) {

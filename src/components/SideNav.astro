@@ -8,7 +8,6 @@
 import { SIDE_NAV, type SidePage } from '../data/sidenav';
 import { langOf } from '../data/site';
 import { t } from '../i18n';
-import { CALC_ENABLED } from '../data/calculator';
 
 interface Props {
   page: SidePage;
@@ -16,10 +15,7 @@ interface Props {
 
 const { page } = Astro.props;
 const ui = t(langOf(Astro.url.pathname)).ui;
-// Item kalkulator di beranda hanya bila kalkulator aktif (tarif sudah dikonfirmasi).
-const items = SIDE_NAV[page]
-  .filter((id) => id !== 'hitung' || CALC_ENABLED)
-  .map((id) => ({ id, label: ui.side[id as keyof typeof ui.side] ?? id }));
+const items = SIDE_NAV[page].map((id) => ({ id, label: ui.side[id as keyof typeof ui.side] ?? id }));
 ---
 
 <nav class="sidenav" aria-label={ui.sideNav} data-sidenav>

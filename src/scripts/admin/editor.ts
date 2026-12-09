@@ -11,7 +11,6 @@ const NAMES: Record<string, string> = {
   'projects.json': 'proyek',
   'testimonials.json': 'testimoni',
   'settings.json': 'kontak dan sosial',
-  'calculator.json': 'kalkulator',
   'tracking.json': 'pelacakan',
 };
 

@@ -18,7 +18,6 @@ export const en: Dict = {
     { label: 'Home', href: '/' },
     { label: 'Projects', href: '/projects' },
     { label: 'Services', href: '/services' },
-    { label: 'Cost Calculator', href: '/calculator' },
     { label: 'About Us', href: '/about' },
   ],
   navCta: { label: 'Free Consultation', href: '/#kontak' },
@@ -94,10 +93,6 @@ export const en: Dict = {
       sosial: 'Social media',
       proses: 'Process',
       tim: 'Team',
-      hitung: 'Calculator',
-      kalkulator: 'Calculator',
-      catatan: 'How to read',
-      dasar: 'The method',
       faq: 'FAQ',
       kontak: 'Contact',
       proyek: 'Projects',
@@ -387,207 +382,6 @@ export const en: Dict = {
         },
       ],
     },
-    calculator: {
-      label: 'Calculator',
-      meta: {
-        title: 'Cost Estimate Calculator',
-        description:
-          'Estimate the cost of building or renovating a house in and around Tuban. The method is open: market prices, official floor coefficients, and the BPS construction cost index for each area.',
-      },
-      title: 'What Will Your|Dream Home Cost?',
-      lead: 'Estimate the cost in one minute. Free, no sign-up, and the calculation basis is open. The result is a first picture for planning a budget, not a quotation.',
-      draft:
-        'Rates from market research, not yet confirmed by the Bangun Asa team, so this page is not shown in the site menu yet.',
-      aria: 'Cost estimate calculator',
-      modes: {
-        area: 'I know the floor area',
-        budget: 'I know my budget',
-      },
-      fields: {
-        type: 'Type of work',
-        area: 'Floor area',
-        areaHint: 'Total area of all floors to be built or renovated, in m².',
-        budget: 'Your budget',
-        budgetHint: 'In million rupiah.',
-        floors: 'Number of floors',
-        finish: 'Finishing level',
-        region: 'Project location',
-        parts: 'Parts to renovate',
-        partsHint: 'Select everything that will be worked on.',
-      },
-      parts: {
-        foundation: 'Foundation',
-        structure: 'Structure (columns, beams)',
-        floor: 'Floors',
-        wall: 'Walls',
-        ceiling: 'Ceiling',
-        roof: 'Roof',
-        utility: 'Electrical and water',
-        finishing: 'Paint, doors, windows',
-      },
-      types: {
-        new: 'New house',
-        partial: 'Partial renovation',
-        full: 'Full renovation',
-        commercial: 'Shophouse and commercial building',
-      },
-      typeHints: {
-        new: 'From an empty plot to move-in ready',
-        partial: 'Choose the parts to work on',
-        full: 'A complete rework of layout and structure',
-        commercial: 'Estimated project by project',
-      },
-      floors: {
-        1: '1 floor',
-        2: '2 floors',
-        3: '3 floors',
-      },
-      finishes: {
-        standard: 'Standard',
-        mid: 'Mid-range',
-        premium: 'Premium',
-      },
-      finishHints: {
-        standard: '40×40 ceramic tiles, concrete roof tiles, gypsum ceiling',
-        mid: '60×60 granite tiles, aluminium frames, tougher paint',
-        premium: '80×80 granite tiles, layered ceiling, high-end sanitary ware',
-      },
-      regionOther: 'Another regency or city',
-      regionNote: 'Price differences between areas use the BPS Construction Cost Index {year}.',
-      regionOtherNote:
-        'Calculated as Tuban for now, then adjusted at the site survey. Transport costs are not included.',
-      units: {
-        juta: 'million',
-        miliar: 'billion',
-        minggu: 'weeks',
-        bulan: 'months',
-      },
-      result: {
-        costTitle: 'Estimated Cost',
-        areaTitle: 'Realistic Floor Area',
-        middle: 'Mid estimate',
-        duration: 'Estimated duration',
-        durationSurvey: 'Set after the site survey',
-        perM2: 'About {rate} per m²',
-        withBudget: 'With a budget of {budget}',
-        customTitle: 'Commercial Building',
-        customBig: 'Priced per Project',
-        customSub:
-          'Shophouses, offices, cafés, and warehouses vary too widely, so we do not guess with an average. Send us the details and our team will work it out.',
-        noParts: 'Select at least one part to renovate.',
-        tooLow:
-          'This budget is not enough for a proper building with the choices above. Try a smaller area, a different type of work, or simpler finishing.',
-        breakdownTitle: 'How the Cost Is Split',
-        dataDate: 'Price data: {month}',
-        disclaimer:
-          'A first estimate, not a quotation. The range is wide because there are no drawings or site survey yet. The firm figure comes from the detailed estimate (RAB) after the survey. Also set aside a 10–15% contingency.',
-      },
-      actions: {
-        whatsapp: 'Send the result on WhatsApp',
-        form: 'Continue to the quote form',
-      },
-      waMessage:
-        'Hello {brand}, I tried the estimate calculator on your site.\n\nType: {type}{partsLine}\n{sizeLabel}: {size}\nFloors: {floors}\nFinishing: {finish}\nLocation: {region}\nEstimate: {cost}\nDuration: {duration}\n\nI would like a consultation and a detailed estimate (RAB).',
-      partsLine: '\nParts: {parts}',
-      sizeLabels: {
-        area: 'Area',
-        budget: 'Budget',
-      },
-      formNote:
-        'From the calculator: {type}, {floors}, {finish} finishing.{partsNote} Estimate {cost}, duration {duration}.',
-      partsNote: ' Parts: {parts}.',
-      basis: {
-        label: 'How it is calculated',
-        title: 'Where Do These Numbers Come From?',
-        intro: 'We show the method so you can judge it yourself.',
-        steps: {
-          research: {
-            title: 'Base price per m² in Tuban',
-            text: 'The median of several full-contract price lists (materials and labour), dated November 2025 to September 2026. Older prices are adjusted for the rise in building material prices.',
-          },
-          confirmed: {
-            title: 'Base price per m² in Tuban',
-            text: 'Base rates are set by the Bangun Asa team and updated as material and labour prices change.',
-          },
-          floors: {
-            title: 'Number of floors',
-            text: 'The price per m² is multiplied by 1.090 for 2 floors and 1.120 for 3 floors, following the official coefficients for state buildings.',
-          },
-          region: {
-            title: 'Project location',
-            text: 'Adjusted with the BPS Construction Cost Index {year}, which compares construction costs in each area with Tuban.',
-          },
-          parts: {
-            title: 'Renovation',
-            text: 'Partial renovation uses each part’s share of a house, following Ministry of Public Works guidance. Full renovation is about 90% of a new house, with the widest range.',
-          },
-          range: {
-            title: 'A range, not one number',
-            text: 'Without drawings and a survey, a gap of 20 to 40 percent from the final figure is still normal. That is why the result is always a range.',
-          },
-        },
-        specTitle: 'Reference specification for each finishing level',
-        specHead: 'Part',
-        spec: [
-          [
-            'Foundation and structure',
-            'River stone and footings, reinforced concrete',
-            'River stone and footings, reinforced concrete',
-            'Reinforced concrete to structural design',
-          ],
-          [
-            'Walls',
-            'AAC blocks, render, standard paint',
-            'AAC blocks, render, tougher paint',
-            'AAC or red brick, special finishes',
-          ],
-          ['Floors', '40×40 ceramic tiles', '60×60 granite tiles', '80×80 granite tiles or similar'],
-          [
-            'Roof and ceiling',
-            'Light steel, concrete tiles, gypsum',
-            'Light steel, ceramic tiles, gypsum',
-            'Ceramic or bitumen roofing, layered ceiling',
-          ],
-          ['Doors and windows', 'Standard frames', 'Aluminium frames', 'High-end aluminium, uPVC, or selected timber'],
-          ['Sanitary ware', 'Local SNI-certified brands', 'Mid-range brands', 'High-end brands'],
-        ],
-        sourcesTitle: 'Official data sources',
-        sources: {
-          ikk: 'BPS, Construction Cost Index by Province and Regency/City {year}',
-          ihpb: 'BPS (as reported by Databoks), building material price index, October 2026: up 9.59% year on year',
-          permen: 'Public Works Ministerial Regulation 45/2007: floor coefficients and work component shares',
-          kepmen: 'Public Works Ministerial Decree 943/2024: cost formula for state buildings',
-        },
-      },
-      scope: {
-        label: 'How to read the result',
-        title: 'What Is Counted, and What Is Not',
-        included: {
-          title: 'Included',
-          items: [
-            'Foundation, structure, walls, and roof',
-            'Finishing at the chosen level: floors, ceilings, paint, doors, and windows',
-            'Electrical, clean water, and sanitation inside the building',
-            'Materials and labour for the work above',
-          ],
-        },
-        excluded: {
-          title: 'Not Included',
-          items: [
-            'Land price and permit costs (PBG, SLF)',
-            'Architectural and interior design, furniture, and furnishings',
-            'PLN electricity and PDAM water connections, or a drilled well',
-            'Fence, carport, garden, pool, and other outdoor work',
-            'Deep foundations if the soil requires them, fill, and site preparation',
-            'Hidden damage found during renovation, material price increases, and design changes',
-          ],
-        },
-        why: {
-          title: 'Why a Quotation Can Differ',
-          text: 'After the site survey our team prepares a detailed estimate (RAB). The soil, the design, and the material specifications you choose set the final number. Consultation and site survey are free.',
-        },
-      },
-    },
   },
   home: {
     hero: {
@@ -690,13 +484,6 @@ export const en: Dict = {
         },
       ],
       more: 'Get to know Bangun Asa',
-    },
-    calcTeaser: {
-      label: 'Calculator',
-      title: 'What Will Your Dream Home Cost?',
-      text: 'Estimate the cost of building or renovating a house in one minute. Free, no sign-up, and the method is open. If it fits, request a detailed estimate (RAB).',
-      cta: 'Try the calculator',
-      screen: { area: 'Floor area', floors: 'Number of floors', cost: 'Your house cost' },
     },
     legalStrip: {
       label: 'Legal status',

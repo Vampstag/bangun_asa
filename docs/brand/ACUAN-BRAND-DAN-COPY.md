@@ -119,13 +119,13 @@ Yang masih terbuka ada di bagian 4a.
 - **"10 tahun" dan "berdiri 2024"** dipakai persis seperti di brief (paragraf cerita ke-3 dan alasan ke-6), jadi kontradiksi kecilnya ikut terbawa. Rumusan di deskripsi Google dan beranda sengaja memakai "dipercaya 200+ klien" tanpa menyebut 10 tahun. Minta klien menentukan rumusan resminya.
 - **Tautan Drive dan Canva** di brief (Tagline Corporate Identity, Portofolio Tim) belum terbaca.
 - **Model 3D "renovasi total" dan "bangunan komersial"** masih ada di kode (`src/scripts/models`) tapi tidak dipakai lagi, karena layanan tinggal dua.
-- **Suara copy** baru diselaraskan di bagian yang punya teks langsung di brief (hero, pengantar, alasan, layanan, cerita, wilayah). Bagian lain (FAQ, ajakan, kalkulator, proses) masih memakai "Anda" dan nada percakapan.
+- **Suara copy** baru diselaraskan di bagian yang punya teks langsung di brief (hero, pengantar, alasan, layanan, cerita, wilayah). Bagian lain (FAQ, ajakan, proses) masih memakai "Anda" dan nada percakapan.
 
 ## 5. Ada di situs tapi tidak ada di brief
 
 Pastikan masih berlaku dan asalnya jelas (kemungkinan dari situs lama atau dokumen klien lain): konsultasi dan survei gratis · masa garansi (retensi) ·
 proses delapan langkah (Client's Journey, "Proses Mudah untuk Mewujudkan Hunian Impian") · RAB · daftar kota (Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, Malang) · sertifikat tenaga ahli · sembilan nama tim ·
-CS Assa (saat ini nonaktif) · tarif dan rumus kalkulator.
+CS Assa (saat ini nonaktif).
 
 ## 6. Cara memakai dokumen ini
 

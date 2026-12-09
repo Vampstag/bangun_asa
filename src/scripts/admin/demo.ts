@@ -14,7 +14,7 @@ type Map1 = Record<string, number>;
 const contentModules = import.meta.glob('../../data/content/*.json', { eager: true, import: 'default' });
 const files = new Map<string, { content: unknown; sha: string }>();
 const drafts = new Map<string, { content: unknown; user: string; time: string; sha: string }>();
-const names = ['copy.json', 'projects.json', 'testimonials.json', 'settings.json', 'calculator.json', 'tracking.json'];
+const names = ['copy.json', 'projects.json', 'testimonials.json', 'settings.json', 'tracking.json'];
 
 const hash = (s: string) => {
   let h = 2166136261;
@@ -64,7 +64,7 @@ const camps: [string, string][] = [
   ['instagram|bio|', 'instagram'],
   ['facebook|cpc|renovasi_total', 'facebook'],
 ];
-const pagesList = ['/', '/projects', '/services', '/about', '/calculator', '/en'];
+const pagesList = ['/', '/projects', '/services', '/about', '/en'];
 const add = (o: Dim, k: string, f: string, v = 1) => {
   o[k] ??= {};
   o[k][f] = (o[k][f] || 0) + v;
@@ -186,7 +186,6 @@ function build(): Row[] {
       if (rnd() < rate * 0.8) evs.push(['whatsapp_click', 'wa']);
       if (rnd() < rate * 0.12) evs.push(['phone_click', 'ph']);
       if (rnd() < rate * 0.18) evs.push(['form_submit', 'fm']);
-      if (rnd() < 0.11) evs.push(['calculator_use', 'ca']);
       for (const [name, f] of evs) {
         inc(d.ev, name);
         add(d.chan, ch, f);

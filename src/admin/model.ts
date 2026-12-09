@@ -5,7 +5,7 @@
  * Dua jenis bagian:
  *   copy  teks situs per bahasa. Disimpan sebagai pasangan "jalur": nilai di copy.json dan ditimpakan ke kamus
  *         bawaan (src/i18n/id.ts dan en.ts) oleh src/i18n/index.ts. Jalur = lokasi teks di kamus, mis. "home.hero.title".
- *   data  berkas JSON biasa di src/data/content/ (proyek, testimoni, kontak, kalkulator, pelacakan).
+ *   data  berkas JSON biasa di src/data/content/ (proyek, testimoni, kontak, pelacakan).
  */
 
 export interface Option {
@@ -184,15 +184,6 @@ export const SECTIONS: Section[] = [
         desc: 'Angkanya sendiri dihitung otomatis di situs; di sini hanya keterangannya.',
         fields: [
           list('home.stats', 'Keterangan angka', 'keterangan', '{text}', [area('text', 'Keterangan')], { fixed: true }),
-        ],
-      },
-      {
-        title: 'Kalkulator (cuplikan)',
-        fields: [
-          text('home.calcTeaser.label', 'Label'),
-          text('home.calcTeaser.title', 'Judul'),
-          area('home.calcTeaser.text', 'Penjelasan'),
-          text('home.calcTeaser.cta', 'Tombol'),
         ],
       },
       {
@@ -769,160 +760,6 @@ export const SECTIONS: Section[] = [
             hint: 'Tautan lengkap, mis. https://www.instagram.com/bangun_asa',
           },
           { t: 'url', k: 'tiktok', label: 'TikTok', hint: 'Tautan lengkap, mis. https://www.tiktok.com/@bangun_asa' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'kalkulator',
-    label: 'Kalkulator',
-    nav: 'data',
-    kind: 'data',
-    file: 'calculator.json',
-    preview: '/calculator',
-    desc: 'Tarif yang dipakai kalkulator biaya. Angka awal dari riset harga pasar, bukan tarif Bangun Asa. Cocokkan dengan RAB proyek sendiri, lalu centang konfirmasi agar kalkulator tampil di menu dan beranda.',
-    groups: [
-      {
-        title: 'Status',
-        fields: [
-          {
-            t: 'bool',
-            k: 'confirmed',
-            label: 'Tarif sudah dikonfirmasi tim',
-            hint: 'Selama tidak dicentang, kalkulator disembunyikan dari menu dan beranda.',
-          },
-          {
-            t: 'text',
-            k: 'data_date',
-            label: 'Bulan data harga',
-            hint: 'Format tahun-bulan, contoh 2026-11. Ganti tiap kali tarif diperbarui.',
-            pattern: '^20[0-9]{2}-(0[1-9]|1[0-2])$',
-            patternMsg: 'Format tahun-bulan, contoh 2026-11.',
-          },
-        ],
-      },
-      {
-        title: 'Tarif per m² (di Tuban)',
-        desc: 'Rupiah per m², satu lantai, bahan dan upah.',
-        fields: [
-          num('rate_standard', 'Standar', { min: 500000, max: 50000000, step: 50000, int: true }),
-          num('rate_mid', 'Menengah', { min: 500000, max: 50000000, step: 50000, int: true }),
-          num('rate_premium', 'Premium', { min: 500000, max: 50000000, step: 50000, int: true }),
-          num('factor_full', 'Faktor renovasi total', {
-            min: 0.2,
-            max: 1.5,
-            step: 0.05,
-            hint: '0.9 berarti 90% dari biaya rumah baru.',
-          }),
-        ],
-      },
-      {
-        title: 'Lebar kisaran',
-        desc: '0.2 berarti 20% dari perkiraan tengah.',
-        fields: [
-          {
-            t: 'obj',
-            k: 'ranges',
-            label: 'Per jenis pekerjaan',
-            of: (['new:Rumah baru', 'partial:Renovasi sebagian', 'full:Renovasi total'] as const).map((s) => {
-              const [k, l] = s.split(':');
-              return {
-                t: 'obj' as const,
-                k,
-                label: l,
-                of: [
-                  num('low', 'Selisih bawah', { min: 0, max: 0.6, step: 0.01 }),
-                  num('high', 'Selisih atas', { min: 0, max: 0.8, step: 0.01 }),
-                ],
-              };
-            }),
-          },
-          {
-            t: 'obj',
-            k: 'floors',
-            label: 'Koefisien jumlah lantai',
-            of: [
-              num('1', '1 lantai', { step: 0.01 }),
-              num('2', '2 lantai', { step: 0.01 }),
-              num('3', '3 lantai', { step: 0.01 }),
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Daerah proyek (Indeks Kemahalan Konstruksi BPS)',
-        desc: 'Salin dari publikasi BPS. Semua angka harus dari tahun yang sama.',
-        fields: [
-          num('ikk_year', 'Tahun data IKK', { min: 2024, max: 2100, int: true }),
-          num('ikk_base', 'IKK Tuban (pembanding)', { min: 0, max: 200, step: 0.01 }),
-          list(
-            'regions',
-            'Daerah',
-            'daerah',
-            '{name} · {ikk}',
-            [
-              {
-                t: 'text',
-                k: 'key',
-                label: 'Kode',
-                hint: 'Huruf kecil tanpa spasi.',
-                req: true,
-                pattern: '^[a-z0-9-]{2,30}$',
-                patternMsg: 'Huruf kecil, angka, atau tanda hubung.',
-              },
-              text('name', 'Nama daerah'),
-              num('ikk', 'IKK', { min: 50, max: 400, step: 0.01 }),
-            ],
-            { min: 1 },
-          ),
-        ],
-      },
-      {
-        title: 'Porsi komponen pekerjaan rumah',
-        desc: 'Nilai tengah pedoman Permen PU 45/2007. Jumlahnya sekitar 100.',
-        fields: [
-          {
-            t: 'obj',
-            k: 'components',
-            label: 'Persen per komponen',
-            of: [
-              num('foundation', 'Pondasi', { min: 0, max: 100, step: 0.5 }),
-              num('structure', 'Struktur', { min: 0, max: 100, step: 0.5 }),
-              num('floor', 'Lantai', { min: 0, max: 100, step: 0.5 }),
-              num('wall', 'Dinding', { min: 0, max: 100, step: 0.5 }),
-              num('ceiling', 'Plafon', { min: 0, max: 100, step: 0.5 }),
-              num('roof', 'Atap', { min: 0, max: 100, step: 0.5 }),
-              num('utility', 'Listrik dan air', { min: 0, max: 100, step: 0.5 }),
-              num('finishing', 'Finishing', { min: 0, max: 100, step: 0.5 }),
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Durasi rumah baru',
-        desc: 'Minggu = (dasar + tambahan per m² × luas) × faktor lantai.',
-        fields: [
-          {
-            t: 'obj',
-            k: 'duration',
-            label: 'Perhitungan durasi',
-            of: [
-              num('base', 'Dasar (minggu)', { min: 0, max: 100, step: 0.5 }),
-              num('perM2', 'Tambahan minggu per m²', { min: 0, max: 2, step: 0.01 }),
-              {
-                t: 'obj',
-                k: 'floors',
-                label: 'Faktor lantai',
-                of: [
-                  num('1', '1 lantai', { step: 0.01 }),
-                  num('2', '2 lantai', { step: 0.01 }),
-                  num('3', '3 lantai', { step: 0.01 }),
-                ],
-              },
-              num('low', 'Selisih bawah', { min: 0, max: 0.5, step: 0.01 }),
-              num('high', 'Selisih atas', { min: 0, max: 0.8, step: 0.01 }),
-            ],
-          },
         ],
       },
     ],

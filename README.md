@@ -32,7 +32,7 @@ Butuh Node 22.23.4 atau lebih baru.
 - Bahasa baru: tambah kamus, tambahkan di `astro.config.mjs` (`i18n.locales`), buat folder halaman di `src/pages/<kode>/`.
 
 ## Dashboard konten (CMS) dan deploy otomatis
-- Dashboard: `/admin/` (buatan sendiri, gratis, login username dan password). Editor non-IT mengubah **teks halaman** (Beranda, Layanan, Tentang, dan lainnya), **proyek**, **testimoni**, **kontak/sosial**, **kalkulator**, dan **pelacakan iklan**, melihat **statistik pengunjung**, pratinjau, dan memulihkan versi lama, tanpa menyentuh kode. Datanya: `src/data/content/*.json`; kolom yang bisa diedit: `src/admin/model.ts`; API PHP: `public/admin/api/`; foto unggahan: `src/assets/uploads/`.
+- Dashboard: `/admin/` (buatan sendiri, gratis, login username dan password). Editor non-IT mengubah **teks halaman** (Beranda, Layanan, Tentang, dan lainnya), **proyek**, **testimoni**, **kontak/sosial**, dan **pelacakan iklan**, melihat **statistik pengunjung**, pratinjau, dan memulihkan versi lama, tanpa menyentuh kode. Datanya: `src/data/content/*.json`; kolom yang bisa diedit: `src/admin/model.ts`; API PHP: `public/admin/api/`; foto unggahan: `src/assets/uploads/`.
 - Simpan di dashboard = commit ke GitHub, lalu GitHub Actions (`.github/workflows/deploy.yml`) menjalankan `npm run verify` dan mengunggah ke cPanel lewat FTP.
 - Setup lengkap (repo, FTP, serah terima dari situs PHP lama): `docs/teknis/SETUP-CMS-DAN-DEPLOY.md`. Memasang dan menguji admin: `docs/teknis/PANDUAN-ADMIN-DEPLOY.md`. Panduan untuk editor: `docs/klien/PANDUAN-EDITOR.md`.
 - Uji admin di komputer sendiri: `npm run admin:dev` (API PHP, butuh PHP 7.4+) bersama `npm run dev`.
@@ -72,7 +72,6 @@ src/
   components/           bagian bersama: Header, Footer, Cta, PageHero, SectionHead, WhatsAppButton, ...
     home/               section beranda
     pages/              isi halaman dalam (Tentang, Layanan, Proyek, Privasi, 404)
-    tools/              kalkulator estimasi
   data/                 site.ts (fakta bisnis, helper bahasa), home.ts (struktur beranda), content/*.json (isi yang diedit lewat dashboard)
   dev-toolbar/          alat bantu Astro Dev Toolbar (grid, tampilan responsif)
   i18n/                 id.ts, en.ts (seluruh teks), index.ts (t)

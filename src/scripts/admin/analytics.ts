@@ -341,7 +341,6 @@ export function renderAnalytics(root: HTMLElement): () => void {
     // tahapan pengunjung
     const steps = [
       { label: 'Sesi', v: cur.sessions },
-      { label: 'Memakai kalkulator', v: n(cur.ev.calculator_use) },
       { label: 'Klik WhatsApp atau telepon', v: n(cur.ev.whatsapp_click) + n(cur.ev.phone_click) },
       { label: 'Formulir terkirim', v: n(cur.ev.form_submit) },
     ];

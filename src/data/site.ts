@@ -9,7 +9,6 @@
 import type { Lang } from '../i18n';
 import { t } from '../i18n';
 import settings from './content/settings.json';
-import { CALC_ENABLED } from './calculator';
 
 /**
  * Nomor yang diketik manusia ("0851 3851 6234") diubah ke format internasional ("+6285138516234")
@@ -126,9 +125,4 @@ export function isCurrent(to: string, current: string): boolean {
 /** Tautan WhatsApp dengan pesan terisi (default: pesan sapaan sesuai bahasa). */
 export function whatsappUrl(lang: Lang, text?: string, number: string = SITE.contact.whatsapp): string {
   return `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text ?? t(lang).whatsappText)}`;
-}
-
-/** Item menu yang boleh tampil. Kalkulator disembunyikan di produksi sampai tarifnya dikonfirmasi (lihat calculator.json). */
-export function visibleNav<T extends { href: string }>(nav: T[]): T[] {
-  return nav.filter((n) => CALC_ENABLED || n.href !== '/calculator');
 }

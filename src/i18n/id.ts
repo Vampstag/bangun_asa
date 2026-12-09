@@ -18,7 +18,6 @@ export const id = {
     { label: 'Beranda', href: '/' },
     { label: 'Proyek', href: '/projects' },
     { label: 'Layanan', href: '/services' },
-    { label: 'Hitung Biaya', href: '/calculator' },
     { label: 'Tentang Kami', href: '/about' },
   ],
   navCta: { label: 'Konsultasi Gratis', href: '/#kontak' },
@@ -89,10 +88,6 @@ export const id = {
       sosial: 'Media sosial',
       proses: 'Proses',
       tim: 'Tim',
-      hitung: 'Kalkulator',
-      kalkulator: 'Kalkulator',
-      catatan: 'Cara membaca',
-      dasar: 'Dasar hitungan',
       faq: 'FAQ',
       kontak: 'Kontak',
       proyek: 'Proyek',
@@ -381,206 +376,6 @@ export const id = {
         },
       ],
     },
-    calculator: {
-      label: 'Kalkulator',
-      meta: {
-        title: 'Kalkulator Estimasi Biaya',
-        description:
-          'Hitung perkiraan biaya membangun atau merenovasi rumah di Tuban dan sekitarnya, berdasarkan harga pasar, koefisien lantai resmi, dan indeks biaya BPS.',
-      },
-      title: 'Berapa Biaya|Rumah Impian Anda?',
-      lead: 'Hitung perkiraan biaya dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya terbuka. Hasilnya gambaran awal untuk merencanakan anggaran, bukan penawaran.',
-      draft:
-        'Tarif hasil riset harga pasar, belum dikonfirmasi tim Bangun Asa. Karena itu halaman ini belum ditampilkan di menu situs.',
-      aria: 'Kalkulator estimasi biaya',
-      modes: {
-        area: 'Saya tahu luas bangunan',
-        budget: 'Saya tahu anggaran',
-      },
-      fields: {
-        type: 'Jenis pekerjaan',
-        area: 'Luas bangunan',
-        areaHint: 'Total luas semua lantai yang dibangun atau direnovasi, dalam m².',
-        budget: 'Anggaran Anda',
-        budgetHint: 'Dalam juta rupiah.',
-        floors: 'Jumlah lantai',
-        finish: 'Tingkat finishing',
-        region: 'Lokasi proyek',
-        parts: 'Bagian yang direnovasi',
-        partsHint: 'Pilih semua yang akan dikerjakan.',
-      },
-      parts: {
-        foundation: 'Pondasi',
-        structure: 'Struktur (kolom, balok)',
-        floor: 'Lantai',
-        wall: 'Dinding',
-        ceiling: 'Plafon',
-        roof: 'Atap',
-        utility: 'Listrik dan air',
-        finishing: 'Cat, pintu, jendela',
-      },
-      types: {
-        new: 'Rumah baru',
-        partial: 'Renovasi sebagian',
-        full: 'Renovasi total',
-        commercial: 'Ruko dan bangunan komersial',
-      },
-      typeHints: {
-        new: 'Dari lahan kosong hingga siap huni',
-        partial: 'Pilih bagian yang dikerjakan',
-        full: 'Perombakan menyeluruh denah dan struktur',
-        commercial: 'Dihitung khusus per proyek',
-      },
-      floors: {
-        1: '1 lantai',
-        2: '2 lantai',
-        3: '3 lantai',
-      },
-      finishes: {
-        standard: 'Standar',
-        mid: 'Menengah',
-        premium: 'Premium',
-      },
-      finishHints: {
-        standard: 'Keramik 40×40, genteng beton, plafon gipsum',
-        mid: 'Granit 60×60, kusen aluminium, cat lebih tahan',
-        premium: 'Granit 80×80, plafon bertingkat, sanitair kelas atas',
-      },
-      regionOther: 'Kabupaten atau kota lain',
-      regionNote: 'Selisih harga antardaerah memakai Indeks Kemahalan Konstruksi BPS {year}.',
-      regionOtherNote: 'Dihitung setara Tuban dulu, lalu disesuaikan saat survei. Ongkos angkut belum termasuk.',
-      units: {
-        juta: 'juta',
-        miliar: 'miliar',
-        minggu: 'minggu',
-        bulan: 'bulan',
-      },
-      result: {
-        costTitle: 'Perkiraan Biaya',
-        areaTitle: 'Luas yang Realistis',
-        middle: 'Perkiraan tengah',
-        duration: 'Perkiraan durasi',
-        durationSurvey: 'Ditentukan setelah survei',
-        perM2: 'Sekitar {rate} per m²',
-        withBudget: 'Dengan anggaran {budget}',
-        customTitle: 'Bangunan Komersial',
-        customBig: 'Dihitung per Proyek',
-        customSub:
-          'Ruko, kantor, kafe, dan gudang sangat beragam, jadi tidak kami tebak dengan angka rata-rata. Kirim detailnya, tim kami yang hitungkan.',
-        noParts: 'Pilih minimal satu bagian yang direnovasi.',
-        tooLow:
-          'Anggaran ini belum cukup untuk bangunan layak pada pilihan di atas. Coba kurangi luas, ubah jenis pekerjaan, atau turunkan finishing.',
-        breakdownTitle: 'Gambaran Pembagian Biaya',
-        dataDate: 'Data harga: {month}',
-        disclaimer:
-          'Perkiraan awal, bukan penawaran. Kisarannya lebar karena belum ada gambar dan survei. Angka pasti keluar lewat rincian biaya (RAB) setelah survei lokasi. Siapkan juga dana cadangan 10–15%.',
-      },
-      actions: {
-        whatsapp: 'Kirim hasil lewat WhatsApp',
-        form: 'Lanjut isi form penawaran',
-      },
-      waMessage:
-        'Halo {brand}, saya sudah mencoba kalkulator estimasi di situs.\n\nJenis: {type}{partsLine}\n{sizeLabel}: {size}\nLantai: {floors}\nFinishing: {finish}\nLokasi: {region}\nPerkiraan: {cost}\nDurasi: {duration}\n\nSaya ingin konsultasi dan minta RAB detail.',
-      partsLine: '\nBagian: {parts}',
-      sizeLabels: {
-        area: 'Luas',
-        budget: 'Anggaran',
-      },
-      formNote:
-        'Dari kalkulator: {type}, {floors}, finishing {finish}.{partsNote} Perkiraan {cost}, durasi {duration}.',
-      partsNote: ' Bagian: {parts}.',
-      basis: {
-        label: 'Dasar perhitungan',
-        title: 'Dari Mana Angka Ini?',
-        intro: 'Cara hitungnya kami buka, supaya Anda bisa menilainya sendiri.',
-        steps: {
-          research: {
-            title: 'Harga dasar per m² di Tuban',
-            text: 'Nilai tengah beberapa daftar harga borongan (bahan dan upah), data November 2025 sampai September 2026. Harga lama disesuaikan dengan kenaikan harga bahan bangunan.',
-          },
-          confirmed: {
-            title: 'Harga dasar per m² di Tuban',
-            text: 'Tarif dasar ditetapkan tim Bangun Asa dan diperbarui mengikuti harga bahan dan upah.',
-          },
-          floors: {
-            title: 'Jumlah lantai',
-            text: 'Harga per m² dikalikan 1,090 untuk 2 lantai dan 1,120 untuk 3 lantai, mengikuti koefisien resmi bangunan gedung negara.',
-          },
-          region: {
-            title: 'Lokasi proyek',
-            text: 'Disesuaikan dengan Indeks Kemahalan Konstruksi BPS {year}, yaitu perbandingan biaya konstruksi tiap daerah terhadap Tuban.',
-          },
-          parts: {
-            title: 'Renovasi',
-            text: 'Renovasi sebagian dihitung dari porsi tiap bagian rumah menurut pedoman Kementerian PU. Renovasi total sekitar 90% biaya rumah baru, dengan kisaran paling lebar.',
-          },
-          range: {
-            title: 'Kisaran, bukan satu angka',
-            text: 'Tanpa gambar dan survei, selisih 20 sampai 40 persen dari angka akhir masih wajar. Karena itu hasilnya selalu berupa kisaran.',
-          },
-        },
-        specTitle: 'Spesifikasi acuan tiap finishing',
-        specHead: 'Bagian',
-        spec: [
-          [
-            'Pondasi dan struktur',
-            'Batu kali dan footplat, beton bertulang',
-            'Batu kali dan footplat, beton bertulang',
-            'Beton bertulang, mengikuti hitungan struktur',
-          ],
-          [
-            'Dinding',
-            'Bata ringan, plester, cat standar',
-            'Bata ringan, plester, cat lebih tahan',
-            'Bata ringan atau bata merah, finishing khusus',
-          ],
-          ['Lantai', 'Keramik 40×40', 'Granit 60×60', 'Granit 80×80 atau setara'],
-          [
-            'Atap dan plafon',
-            'Baja ringan, genteng beton, gipsum',
-            'Baja ringan, genteng keramik, gipsum',
-            'Genteng keramik atau bitumen, plafon bertingkat',
-          ],
-          ['Pintu dan jendela', 'Kusen standar', 'Kusen aluminium', 'Aluminium kelas atas, UPVC, atau kayu pilihan'],
-          ['Sanitasi', 'Merek lokal ber-SNI', 'Merek kelas menengah', 'Merek kelas atas'],
-        ],
-        sourcesTitle: 'Sumber data resmi',
-        sources: {
-          ikk: 'BPS, Indeks Kemahalan Konstruksi Provinsi dan Kabupaten/Kota {year}',
-          ihpb: 'BPS (dikutip Databoks), Indeks harga bahan bangunan Oktober 2026: naik 9,59% setahun',
-          permen: 'Permen PU 45/2007: koefisien jumlah lantai dan porsi komponen pekerjaan',
-          kepmen: 'Kepmen PUPR 943/2024: rumus biaya bangunan gedung negara',
-        },
-      },
-      scope: {
-        label: 'Cara membaca hasil',
-        title: 'Apa yang Dihitung, dan Apa yang Belum',
-        included: {
-          title: 'Sudah Termasuk',
-          items: [
-            'Pondasi, struktur, dinding, dan atap',
-            'Finishing sesuai tingkat yang dipilih: lantai, plafon, cat, pintu, dan jendela',
-            'Instalasi listrik, air bersih, dan sanitasi di dalam bangunan',
-            'Material dan upah pekerja untuk pekerjaan di atas',
-          ],
-        },
-        excluded: {
-          title: 'Belum Termasuk',
-          items: [
-            'Harga tanah dan biaya perizinan (PBG, SLF)',
-            'Desain arsitektur dan interior, furnitur, dan perabot',
-            'Sambungan listrik PLN, air PDAM, atau sumur bor',
-            'Pagar, carport, taman, kolam, dan pekerjaan luar lainnya',
-            'Pondasi dalam bila tanahnya memerlukan, urugan, dan pematangan lahan',
-            'Kerusakan tersembunyi yang baru terlihat saat renovasi, kenaikan harga material, dan perubahan desain',
-          ],
-        },
-        why: {
-          title: 'Kenapa Penawaran Bisa Berbeda',
-          text: 'Setelah survei lokasi, tim kami menyusun rincian biaya (RAB) lengkap. Kondisi tanah, desain, dan spesifikasi material yang Anda pilih menentukan angka akhirnya. Konsultasi dan survei lapangan gratis.',
-        },
-      },
-    },
   },
   home: {
     hero: {
@@ -683,13 +478,6 @@ export const id = {
         },
       ],
       more: 'Kenali Bangun Asa lebih dekat',
-    },
-    calcTeaser: {
-      label: 'Kalkulator',
-      title: 'Berapa Biaya Rumah Impian Anda?',
-      text: 'Hitung perkiraan biaya membangun atau merenovasi rumah dalam satu menit. Gratis, tanpa daftar, dan dasar hitungannya terbuka. Kalau sudah cocok, minta rincian biaya (RAB) lengkap.',
-      cta: 'Coba kalkulator',
-      screen: { area: 'Luas bangunan', floors: 'Jumlah lantai', cost: 'Biaya rumah Anda' },
     },
     legalStrip: {
       label: 'Legalitas',

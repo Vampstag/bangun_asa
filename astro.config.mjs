@@ -1,13 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import fs from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import devToolbarApps from './src/dev-toolbar/integration.mjs';
-
-// Tarif kalkulator sudah dikonfirmasi? (src/data/content/calculator.json)
-const calcConfirmed =
-  JSON.parse(fs.readFileSync(new URL('./src/data/content/calculator.json', import.meta.url), 'utf8')).confirmed ===
-  true;
 
 // https://astro.build/config
 export default defineConfig({
@@ -36,8 +30,7 @@ export default defineConfig({
     devToolbarApps(),
     // Sitemap menyertakan alternatif bahasa (hreflang) untuk tiap halaman.
     sitemap({
-      // Halaman kalkulator ber-noindex selama tarifnya belum dikonfirmasi, jadi tidak boleh ada di sitemap.
-      filter: (page) => !page.includes('/admin') && (calcConfirmed || !page.includes('/calculator')),
+      filter: (page) => !page.includes('/admin'),
       i18n: { defaultLocale: 'id', locales: { id: 'id-ID', en: 'en-US' } },
     }),
   ],

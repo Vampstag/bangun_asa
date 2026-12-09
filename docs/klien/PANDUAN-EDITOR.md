@@ -13,7 +13,7 @@ Tidak perlu paham pemrograman. Semua dilakukan di browser, lewat **bangunasa.com
 - **Ringkasan**: angka utama (pengunjung, halaman dilihat, lead, konversi), grafik, sumber teratas, dan daftar hal yang perlu dilengkapi. Titik hijau di kanan atas berarti situs sudah tayang.
 - **Analitik**: statistik lengkap, lihat bagian Analitik di bawah.
 - **Halaman**: teks di Beranda, Layanan, Tentang Kami, Halaman Proyek, Kontak dan formulir, serta judul dan deskripsi untuk Google.
-- **Data**: Proyek, Testimoni, Kontak dan sosial, Kalkulator, Pelacakan iklan.
+- **Data**: Proyek, Testimoni, Kontak dan sosial, Pelacakan iklan.
 - **Riwayat perubahan**: semua penerbitan sebelumnya, bisa dipulihkan.
 - **Akun**: ganti password dan keluar.
 
@@ -109,7 +109,6 @@ Menu **Pelacakan iklan**: isi ID yang dipakai, yang lain boleh kosong (**Google 
 | `whatsapp_click` | tombol atau tautan WhatsApp diketuk | Contact |
 | `phone_click` | tombol Telepon atau nomor diketuk | Contact |
 | `form_submit` | formulir penawaran dikirim | SubmitForm / Lead |
-| `calculator_use` | kalkulator mulai dipakai | hanya GA4 |
 | `social_click`, `directions_click` | Instagram, TikTok, atau peta diketuk | hanya GA4 |
 
 Tiap kejadian membawa `placement` (posisi tombol, mis. `hero`, `bilah_bawah_hp`, `footer`) dan, untuk WhatsApp, nama CS. Di GA4, daftarkan `placement` dan `cs` sebagai *custom dimension*; `generate_lead` bisa ditandai sebagai konversi. Nama, lokasi, dan isi pesan pengunjung **tidak** dikirim. Pixel ini memasang cookie pihak ketiga, jadi situs memintakan izin dulu (lihat bagian di bawah).
@@ -120,13 +119,6 @@ Tiap kejadian membawa `placement` (posisi tombol, mis. `hero`, `bilah_bawah_hp`,
 - **Bilah izin cookie** hanya muncul bila ada ID pixel yang diisi di menu **Pelacakan iklan**. Pixel Google, TikTok, dan Meta **baru dimuat setelah pengunjung menekan Terima**; bila menolak, tidak ada yang dimuat. Pengunjung bisa mengubah pilihannya lewat tautan **Pengaturan cookie** di footer.
 - Kalau semua kolom pixel dikosongkan, bilahnya tidak muncul sama sekali. Statistik di menu **Analitik** tidak memakai cookie, jadi tidak butuh izin dan tetap berjalan.
 - Konsekuensinya: pengunjung yang menolak (atau belum memilih) tidak terhitung di Google Analytics, TikTok, dan Meta, jadi angka di sana akan lebih kecil dari **Analitik** di admin. Itu normal.
-
-## Tarif kalkulator estimasi
-
-Menu **Kalkulator** berisi harga rumah baru per m² di Tuban (standar, menengah, premium), faktor renovasi total, lebar kisaran, koefisien jumlah lantai, daftar daerah beserta indeks biaya BPS, porsi komponen untuk renovasi sebagian, dan rumus durasi. **Angka awalnya hasil riset harga pasar, bukan tarif Bangun Asa.** Cocokkan dulu dengan proyek yang sudah selesai (caranya di [DASAR-KALKULATOR.md](DASAR-KALKULATOR.md)), lalu aktifkan **Tarif sudah dikonfirmasi tim** dan terbitkan. Selama belum aktif, kalkulator tidak tampil di menu dan beranda. Ringkasan akan mengingatkan selama masih belum dikonfirmasi.
-
-- **Tiap 3 bulan:** cek harga per m², lalu ganti **Bulan data harga**.
-- **Tiap Oktober:** perbarui indeks daerah dari publikasi BPS terbaru. Semua daerah, termasuk Tuban, harus dari tahun yang sama.
 
 ## Yang tidak bisa diubah dari admin
 

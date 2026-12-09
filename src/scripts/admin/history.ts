@@ -8,7 +8,6 @@ const FILES: { name: string; label: string }[] = [
   { name: 'projects.json', label: 'Proyek' },
   { name: 'testimonials.json', label: 'Testimoni' },
   { name: 'settings.json', label: 'Kontak dan sosial' },
-  { name: 'calculator.json', label: 'Kalkulator' },
   { name: 'tracking.json', label: 'Pelacakan iklan' },
 ];
 

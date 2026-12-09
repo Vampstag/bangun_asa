@@ -5,7 +5,7 @@
  * Tiap pengunjung baru mendapat satu CS dan tetap ke CS yang sama selama 30 hari, supaya satu calon klien tidak pindah-pindah
  * admin. Tautan yang memang menuju orang tertentu (daftar CS di menu dan footer) ditandai data-wa-fixed dan tidak diubah.
  *
- * Pelacakan: setiap klik WhatsApp, telepon, kirim form, kalkulator, sosial, dan peta dikirim ke GA4, TikTok Pixel, dan
+ * Pelacakan: setiap klik WhatsApp, telepon, kirim form, sosial, dan peta dikirim ke GA4, TikTok Pixel, dan
  * Meta Pixel bila ID-nya diisi (dashboard, "Pelacakan iklan dan statistik"). Isian pribadi (nama, lokasi) tidak dikirim.
  */
 import { hitEvent, hitView } from './hit';
@@ -124,16 +124,7 @@ document.addEventListener(
   { capture: true },
 );
 
-// kalkulator: cukup dicatat sekali per kunjungan halaman, saat pertama kali diubah
-let calcSeen = false;
-document.addEventListener('change', (e) => {
-  if (calcSeen || !(e.target as Element).closest?.('[data-calc]')) return;
-  calcSeen = true;
-  track('calculator_use');
-});
-
 document.addEventListener('astro:page-load', () => {
-  calcSeen = false;
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"], a[href^="tel:"]')) route(a);
   const w = window as Tags;
   hitView();

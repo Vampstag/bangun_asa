@@ -11,12 +11,11 @@
  * pada semua tampilan dan klik di sesi itu, sehingga lead bisa dikembalikan ke sumbernya.
  */
 
-/** Kolom penghitung per baris tabel: s sesi, v tampilan, wa/ph/fm/ca klik, b pantulan, d+dn durasi, c50/c90 gulir. */
+/** Kolom penghitung per baris tabel: s sesi, v tampilan, wa/ph/fm klik, b pantulan, d+dn durasi, c50/c90 gulir. */
 const BA_EVENT_FIELD = [
     'whatsapp_click' => 'wa',
     'phone_click' => 'ph',
     'form_submit' => 'fm',
-    'calculator_use' => 'ca',
 ];
 const BA_DIMS = ['pages', 'land', 'chan', 'camp'];
 

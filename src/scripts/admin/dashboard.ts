@@ -21,17 +21,11 @@ interface Todo {
 
 async function todos(): Promise<Todo[]> {
   const out: Todo[] = [];
-  const [calc, track, testi, proj, set] = await Promise.allSettled(
-    ['calculator.json', 'tracking.json', 'testimonials.json', 'projects.json', 'settings.json'].map((f) => loadFile(f)),
+  const [track, testi, proj, set] = await Promise.allSettled(
+    ['tracking.json', 'testimonials.json', 'projects.json', 'settings.json'].map((f) => loadFile(f)),
   );
   const cur = (r: PromiseSettledResult<{ current: unknown }>) =>
     r.status === 'fulfilled' ? (r.value.current as Record<string, unknown>) : null;
-  const c = cur(calc);
-  if (c && c.confirmed !== true)
-    out.push({
-      text: 'Tarif kalkulator belum dikonfirmasi, jadi kalkulator masih disembunyikan dari situs.',
-      to: '#/e/kalkulator',
-    });
   const t = cur(track);
   if (t && !t.ga4_id) out.push({ text: 'ID Google Analytics belum diisi.', to: '#/e/pelacakan' });
   if (t && !t.meta_pixel_id && !t.tiktok_pixel_id)

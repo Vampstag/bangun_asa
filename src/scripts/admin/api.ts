@@ -85,14 +85,13 @@ export interface HistoryItem {
   date: string;
   message: string;
 }
-/** Penghitung per baris tabel: s sesi, v tampilan, wa/ph/fm/ca klik, b pantulan, d+dn durasi, c50/c90 gulir. */
+/** Penghitung per baris tabel: s sesi, v tampilan, wa/ph/fm klik, b pantulan, d+dn durasi, c50/c90 gulir. */
 export interface Counters {
   s?: number;
   v?: number;
   wa?: number;
   ph?: number;
   fm?: number;
-  ca?: number;
   b?: number;
   d?: number;
   dn?: number;

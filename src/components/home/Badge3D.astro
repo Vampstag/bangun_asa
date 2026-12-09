@@ -1,6 +1,6 @@
 ---
 /**
- * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), kalkulator ("calc"), atau logo Bangun Asa di halaman Tentang ("logo"). Versi 3D-nya digambar Three.js (src/scripts/badge/),
+ * Ikon 3D: perisai legalitas ("shield"), kunci rumah ("key"), atau logo Bangun Asa di halaman Tentang ("logo"). Versi 3D-nya digambar Three.js (src/scripts/badge/),
  * diunduh saat ikon mendekati layar. Gambar SVG diam di bawah ini hanya cadangan: tanpa JavaScript, tanpa WebGL, atau
  * bila unduhan gagal. Hiasan saja.
  */
@@ -8,20 +8,17 @@ import { Image } from 'astro:assets';
 import logoLight from '../../assets/brand/logo-light.png';
 
 interface Props {
-  kind: 'shield' | 'key' | 'calc' | 'logo';
+  kind: 'shield' | 'key' | 'logo';
   /** nama untuk pembaca layar; tanpa ini ikon dianggap hiasan */
   label?: string;
   class?: string;
-  /** teks layar kalkulator */
-  screen?: { area: string; floors: string; cost: string };
 }
-const { kind, class: extra, screen, label } = Astro.props;
+const { kind, class: extra, label } = Astro.props;
 ---
 
 <span
   class:list={['b3d', `b3d--${kind}`, extra]}
   data-badge={kind}
-  data-screen={screen && JSON.stringify(screen)}
   data-touch-look={kind === 'logo' ? '' : undefined}
   role={label ? 'img' : undefined}
   aria-label={label}
@@ -30,26 +27,6 @@ const { kind, class: extra, screen, label } = Astro.props;
   {kind !== 'key' && kind !== 'logo' && <i class="b3d__shadow" />}
   {kind === 'logo' ? (
     <Image class="b3d__flat" src={logoLight} alt="" width={900} loading="eager" />
-  ) : kind === 'calc' ? (
-    <svg class="b3d__flat" viewBox="0 0 100 130">
-      <rect x="16" y="5" width="68" height="102" rx="12" fill="#262322" stroke="#d80d22" stroke-width="3" />
-      <rect x="23" y="13" width="54" height="24" rx="4" fill="#f7f6f3" />
-      <text x="72" y="31" text-anchor="end" font-size="14" font-weight="700" fill="#d80d22">
-        Rp ?
-      </text>
-      {[0, 1, 2, 3, 4].map((r) =>
-        [0, 1, 2, 3].map((c) => (
-          <rect
-            x={23 + c * 14.2}
-            y={43 + r * 12}
-            width="11.6"
-            height="9"
-            rx="3"
-            fill={r === 4 && c === 3 ? '#e50f26' : c === 3 ? '#524d4a' : '#f4f1ea'}
-          />
-        )),
-      )}
-    </svg>
   ) : kind === 'shield' ? (
     <svg class="b3d__flat" viewBox="0 0 100 112">
       <path d="M50 4 92 20v32c0 28-18 46-42 56C26 98 8 80 8 52V20Z" fill="#e50f26" />
@@ -80,7 +57,7 @@ const { kind, class: extra, screen, label } = Astro.props;
 
 <script>
   import type { Badge } from '../../scripts/badge';
-  import { isLite, isVideo3d } from '../../scripts/perf';
+  import { isLite } from '../../scripts/perf';
 
   const live = new Set<Badge>();
   let observers: IntersectionObserver[] = [];
@@ -102,13 +79,9 @@ const { kind, class: extra, screen, label } = Astro.props;
     });
 
   const mount = (host: HTMLElement) => {
-    // HP lemah dan HP biasa: ikon datar (gambar SVG cadangan), tanpa WebGL. Logo besar di halaman Tentang juga datar di layar
-    // sentuh dan layar sempit (membangunnya memakan sekitar satu detik kerja prosesor di HP menengah).
-    if (
-      isLite() ||
-      isVideo3d() ||
-      (host.dataset.badge === 'logo' && matchMedia('(max-width: 900px), (pointer: coarse)').matches)
-    ) {
+    // HP lemah: ikon datar (gambar SVG cadangan), tanpa WebGL. Logo besar di halaman Tentang juga datar di HP dan layar sentuh
+    // (membangunnya memakan sekitar satu detik kerja prosesor di HP menengah).
+    if (isLite() || (host.dataset.badge === 'logo' && matchMedia('(max-width: 900px), (pointer: coarse)').matches)) {
       host.classList.add('is-flat');
       return;
     }
@@ -190,18 +163,6 @@ const { kind, class: extra, screen, label } = Astro.props;
     --h: 1;
     --bleed: 16%;
   }
-  /* kalkulator: visual besar satu bagian, bukan ikon kecil */
-  .b3d--calc {
-    --bleed: 0px;
-    width: 100%;
-    height: clamp(340px, 40vw, 580px);
-  }
-  .b3d--calc .b3d__shadow {
-    left: 34%;
-    right: 34%;
-    bottom: 3%;
-    height: 22px;
-  }
   /* logo di halaman Tentang: panggung lebar; geser jari mendatar memutarnya, geser tegak tetap menggulir */
   .b3d--logo {
     --bleed: 0px;
@@ -270,10 +231,6 @@ const { kind, class: extra, screen, label } = Astro.props;
     .b3d--logo {
       width: 100%;
       height: clamp(180px, 52vw, 300px);
-    }
-    .b3d--calc {
-      width: 100%;
-      height: clamp(320px, 100vw, 420px);
     }
     .b3d__shadow {
       bottom: -9px;

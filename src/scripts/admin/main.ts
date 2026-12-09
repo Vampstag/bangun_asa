@@ -9,7 +9,7 @@ import type { Section } from '../../admin/model';
 import { errorMessage, forgetFiles, loaded, loadFile, model, sectionDirty } from './store';
 
 const app = document.getElementById('app') as HTMLElement;
-const FILES = ['copy.json', 'projects.json', 'testimonials.json', 'settings.json', 'calculator.json', 'tracking.json'];
+const FILES = ['copy.json', 'projects.json', 'testimonials.json', 'settings.json', 'tracking.json'];
 
 /* ---------- masuk ---------- */
 function renderLogin(note = ''): Promise<User> {

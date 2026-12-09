@@ -57,7 +57,7 @@ dan Astro memuat ulang. Riwayat lokal disimpan di `.dev-admin/data/history/`. St
 
 ## 3. Statistik pengunjung
 
-- `src/scripts/hit.ts` mengirim tampilan halaman, klik (WhatsApp, telepon, formulir, kalkulator, peta, sosial), serta lama tinggal dan kedalaman gulir ke `hit.php` lewat `sendBeacon`.
+- `src/scripts/hit.ts` mengirim tampilan halaman, klik (WhatsApp, telepon, formulir, peta, sosial), serta lama tinggal dan kedalaman gulir ke `hit.php` lewat `sendBeacon`.
 - **Atribusi sumber**: sumber sesi dikenali dari `utm_source`, lalu kode klik iklan (`ttclid`, `fbclid`, `gclid`), lalu referrer, lalu aplikasi pembuka (browser di dalam Instagram/TikTok/Facebook), selain itu "langsung". Parameter `utm_medium` dan `utm_campaign` membentuk tabel Kampanye. Asal ini hanya diingat di memori halaman selama pengunjung berpindah halaman di situs; **tidak ada yang disimpan di browser**, jadi memuat ulang halaman dihitung sesi baru dan tab yang dibuka lewat tautan internal tanpa referrer jatuh ke "Langsung".
 - **Tanpa cookie, tanpa menyimpan IP.** Pengunjung unik dihitung dari sidik satu arah (garam + tanggal + IP + browser) yang berganti tiap hari. Isian pribadi (nama, lokasi, isi pesan) tidak pernah dikirim; dari formulir hanya jenis proyek yang dipilih.
 - Bot dikenali dari user-agent dan tidak dihitung. Kunjungan dari admin yang sedang masuk juga tidak dihitung.

@@ -12,7 +12,7 @@ Editor login di bangunasa.com/admin  →  Terbitkan  →  API PHP membuat commit
 - Dashboard admin buatan sendiri: halaman Astro di `src/pages/admin/` dan API PHP kecil di `public/admin/api/`. Login dengan username dan password,
   tampilan sesuai merek, gratis. **Cara memasang, menguji, dan mengamankannya: [PANDUAN-ADMIN-DEPLOY.md](PANDUAN-ADMIN-DEPLOY.md).**
 - Isi yang bisa diedit tersimpan sebagai file JSON di `src/data/content/`: `copy.json` (teks halaman per bahasa, ditimpakan ke kamus bawaan di `src/i18n`),
-  `projects.json`, `testimonials.json`, `settings.json` (alamat, nomor CS, sosial), `calculator.json`, dan `tracking.json`.
+  `projects.json`, `testimonials.json`, `settings.json` (alamat, nomor CS, sosial), dan `tracking.json`.
 - Foto unggahan masuk ke `src/assets/uploads/` dan dioptimasi otomatis saat build.
 - Situs tetap statis; yang berjalan sebagai PHP hanya `/admin/api/`. Hak mengubah konten = punya akun admin; token GitHub yang memegang hak tulis ke repo hanya ada di server.
 - Kalau konten yang disimpan merusak situs (mis. JSON rusak), langkah `npm run verify` di GitHub Actions gagal dan **tidak ada yang terunggah**; situs yang sedang tayang tetap aman.
@@ -102,26 +102,6 @@ disetujui TikTok dan token login pemilik akun yang kedaluwarsa.
   `extractInPage` perlu diperbarui.
 - Manual: `npm run sync:tiktok` (tambah `-- --dry` untuk hanya melihat hasil, `-- --force` untuk menulis ulang walau tidak ada video baru, `-- --from-file=data.json` untuk uji tanpa browser dan internet).
   Skrip hanya membaca data publik, tanpa kunci atau akun.
-
-## 7. Kalkulator estimasi biaya
-
-Halaman `/calculator` (`/en/calculator`) berisi kalkulator interaktif tanpa server: jenis pekerjaan, luas bangunan atau anggaran, jumlah lantai,
-tingkat finishing, lokasi (per kabupaten/kota), dan untuk renovasi sebagian, bagian yang dikerjakan. Hasilnya **kisaran biaya** dan gambaran
-pembagian biaya; **durasi hanya untuk rumah baru**; **ruko dan bangunan komersial sengaja tidak diberi angka** (diarahkan ke WhatsApp).
-Hasil bisa dikirim ke WhatsApp atau mengisi form penawaran. Di bawah kalkulator ada bagian "Dari mana angka ini?". Rumus ada di
-`src/data/calculator.ts`, angkanya di `src/data/content/calculator.json` (semua bisa diedit dari dashboard), dan sumber setiap angka
-di [DASAR-KALKULATOR.md](DASAR-KALKULATOR.md).
-
-**Tarif WAJIB dikonfirmasi sebelum tayang.** Angka awal adalah hasil riset harga pasar, bukan tarif Bangun Asa. Karena itu selama
-`confirmed` bernilai `false`:
-
-- di build produksi, kalkulator tidak muncul di menu, footer, navigasi samping, dan beranda, tidak masuk sitemap, dan halamannya ber-`noindex`;
-- halamannya tetap bisa dibuka lewat alamat langsung dan menampilkan catatan bahwa tarifnya belum dikonfirmasi;
-- saat pengembangan (`npm run dev`) kalkulator tetap tampil supaya bisa dicoba.
-
-Langkah menayangkan: tim Bangun Asa mengikuti bagian kalibrasi di DASAR-KALKULATOR.md, mengisi tarif di dashboard, lalu mencentang
-**Tarif sudah dikonfirmasi tim**. Setelah deploy, kalkulator otomatis muncul di menu dan beranda, dan penjelasan "harga dasar" di
-halaman berganti menjadi tarif yang ditetapkan tim. Teks spesifikasi tiap finishing ada di `src/i18n` (`calculator.basis.spec`).
 
 ## Keamanan
 
