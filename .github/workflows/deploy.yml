@@ -21,7 +21,8 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Unggahan FTP pertama (sekitar 550 berkas, 40 MB) memakan 20 menit lebih; deploy berikutnya hanya mengunggah yang berubah.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
