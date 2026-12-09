@@ -121,7 +121,6 @@ const jsonLd = {
         const conn = nav.connection || {};
         let lite;
         let forced = false;
-        let pinned = '';
         try {
           const q = location.search;
           if (/[?&]lite(=|&|$)/.test(q)) sessionStorage.setItem('ba-perf', 'lite');
@@ -130,7 +129,6 @@ const jsonLd = {
           if (saved) {
             lite = saved === 'lite';
             forced = true;
-            pinned = saved;
           }
         } catch {
           /* penyimpanan diblokir: pakai penilaian di bawah */
@@ -145,13 +143,7 @@ const jsonLd = {
           );
         }
         window.__baLite = lite;
-        // Model 3D di HP memakai video rekaman model yang sama, bukan WebGL, meski HP-nya kuat: membangun satu model
-        // memakan 0,5 sampai 4 detik prosesor HP dan terasa sebagai gulir yang tersendat. "?full" memaksa WebGL di HP (untuk uji).
-        const phone = matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
-        const apply = () => {
-          root.dataset.perf = window.__baLite ? 'lite' : 'full';
-          root.dataset.m3d = window.__baLite || (phone && pinned !== 'full') ? 'video' : 'webgl';
-        };
+        const apply = () => (root.dataset.perf = window.__baLite ? 'lite' : 'full');
         apply();
         document.addEventListener('astro:after-swap', apply);
         if (lite || forced || window.__baProbe) return;

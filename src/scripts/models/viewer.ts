@@ -55,20 +55,21 @@ export function createRenderer(canvas: HTMLCanvasElement): T.WebGLRenderer | nul
   const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
   let renderer: T.WebGLRenderer;
   try {
-    // HP: tanpa antialias dan resolusi dibatasi (layar rapat piksel sudah cukup halus), supaya ringan bagi GPU kecil
+    // HP biasa memakai kualitas yang sama dengan desktop (antialias, resolusi sampai 2x, bayangan; peta bayangan lebih kecil).
+    // HP lemah tidak sampai sini: mereka memakai mode ringan (perf.ts) tanpa WebGL.
     renderer = new T.WebGLRenderer({
       canvas,
-      antialias: !coarse,
+      antialias: true,
       alpha: true,
       powerPreference: coarse ? 'default' : 'high-performance',
     });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.localClippingEnabled = true;
-  renderer.shadowMap.enabled = !coarse;
+  renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   return renderer;
 }
@@ -112,8 +113,8 @@ export function mount(el: HTMLElement, opts: MountOpts = {}): Mounted | null {
   scene.add(new T.HemisphereLight(0xffffff, 0xd9d2c6, 1.15));
   const sun = new T.DirectionalLight(0xffffff, 2.3);
   sun.position.set(9, 16, 11);
-  sun.castShadow = !coarse;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   const sc = sun.shadow.camera;
   sc.left = -14;
   sc.right = 14;
