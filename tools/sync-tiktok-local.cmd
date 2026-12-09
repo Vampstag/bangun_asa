@@ -1,6 +1,6 @@
 @echo off
 rem Cadangan bila GitHub diblokir TikTok: sinkron video dari komputer sendiri, lalu commit dan push bila ada video baru.
-rem Push memicu deploy otomatis seperti biasa. Jadwalkan lewat Task Scheduler (lihat docs/SETUP-CMS-DAN-DEPLOY.md bagian 6).
+rem Push memicu deploy otomatis seperti biasa. Jadwalkan lewat Task Scheduler (lihat docs/teknis/SETUP-CMS-DAN-DEPLOY.md bagian 6).
 cd /d "%~dp0.."
 call npm run sync:tiktok
 if errorlevel 1 exit /b 1

@@ -1,6 +1,6 @@
 # Admin Bangun Asa: pasang, uji, dan amankan
 
-Untuk developer. Panduan editor non-IT ada di [PANDUAN-EDITOR.md](PANDUAN-EDITOR.md). Deploy situs (FTP, GitHub Actions) ada di [SETUP-CMS-DAN-DEPLOY.md](SETUP-CMS-DAN-DEPLOY.md).
+Untuk developer. Panduan editor non-IT ada di [PANDUAN-EDITOR.md](../klien/PANDUAN-EDITOR.md). Deploy situs (FTP, GitHub Actions) ada di [SETUP-CMS-DAN-DEPLOY.md](SETUP-CMS-DAN-DEPLOY.md).
 
 ## Cara kerjanya
 
@@ -33,7 +33,7 @@ Editor login di bangunasa.com/admin (username + password, tanpa akun GitHub)
    Hasilnya `pbkdf2$sha256$…`. Password tidak disimpan di mana pun.
 3. **Berkas konfigurasi di luar folder web.** Di cPanel → File Manager, buat folder `bangunasa-private` **di samping** `public_html`
    (bukan di dalamnya), lalu buat `bangunasa-private/admin-config.php` dari contoh di
-   [public/admin/api/config.sample.php](../public/admin/api/config.sample.php): isi `users`, `github.token`, dan `salt` (teks acak panjang).
+   [public/admin/api/config.sample.php](../../public/admin/api/config.sample.php): isi `users`, `github.token`, dan `salt` (teks acak panjang).
    Berkas ini tidak ada di repo dan tidak ikut ter-deploy.
 4. **PHP**: cPanel → *Select PHP Version* → 7.4 atau lebih baru, ekstensi `curl` aktif (bawaan di hampir semua hosting).
 5. **Folder data** (statistik, draf, log) dibuat otomatis di `bangunasa-data` di samping `public_html`. Kalau hosting tidak mengizinkan

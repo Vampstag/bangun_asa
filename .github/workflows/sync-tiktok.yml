@@ -1,6 +1,6 @@
 # Otomatis: tiap beberapa jam cek akun TikTok. Kalau ada video baru, thumbnail dan data disimpan ke repo,
 # lalu situs di-deploy ulang. Kalau tidak ada yang baru, tidak ada commit dan tidak ada deploy.
-# Penjelasan dan fallback: docs/SETUP-CMS-DAN-DEPLOY.md bagian 6.
+# Penjelasan dan fallback: docs/teknis/SETUP-CMS-DAN-DEPLOY.md bagian 6.
 
 name: Sinkron video TikTok
 

@@ -34,7 +34,7 @@ Butuh Node 22.23.4 atau lebih baru.
 ## Dashboard konten (CMS) dan deploy otomatis
 - Dashboard: `/admin/` (buatan sendiri, gratis, login username dan password). Editor non-IT mengubah **teks halaman** (Beranda, Layanan, Tentang, dan lainnya), **proyek**, **testimoni**, **kontak/sosial**, **kalkulator**, dan **pelacakan iklan**, melihat **statistik pengunjung**, pratinjau, dan memulihkan versi lama, tanpa menyentuh kode. Datanya: `src/data/content/*.json`; kolom yang bisa diedit: `src/admin/model.ts`; API PHP: `public/admin/api/`; foto unggahan: `src/assets/uploads/`.
 - Simpan di dashboard = commit ke GitHub, lalu GitHub Actions (`.github/workflows/deploy.yml`) menjalankan `npm run verify` dan mengunggah ke cPanel lewat FTP.
-- Setup lengkap (repo, FTP, serah terima dari situs PHP lama): `docs/SETUP-CMS-DAN-DEPLOY.md`. Memasang dan menguji admin: `docs/PANDUAN-ADMIN-DEPLOY.md`. Panduan untuk editor: `docs/PANDUAN-EDITOR.md`.
+- Setup lengkap (repo, FTP, serah terima dari situs PHP lama): `docs/teknis/SETUP-CMS-DAN-DEPLOY.md`. Memasang dan menguji admin: `docs/teknis/PANDUAN-ADMIN-DEPLOY.md`. Panduan untuk editor: `docs/klien/PANDUAN-EDITOR.md`.
 - Uji admin di komputer sendiri: `npm run admin:dev` (API PHP, butuh PHP 7.4+) bersama `npm run dev`.
 - `public/.htaccess`: aturan Apache untuk cPanel, termasuk pengalihan alamat PHP lama.
 
@@ -57,16 +57,29 @@ Section homepage ada di `src/components/home/`. Tiap section membaca datanya dar
 
 ## Struktur
 ```
+(akar)
+  src/                  kode situs, rincian di bawah
+  public/               berkas yang dilayani apa adanya: .htaccess, robots.txt, ikon, video/, admin/api/ (API PHP dashboard)
+  tools/                skrip bantu: kata sandi admin, aset merek, sinkron TikTok, admin lokal
+  docs/                 dokumentasi, mulai dari docs/README.md (klien/, teknis/, brand/, sumber-klien/)
+  .github/workflows/    deploy ke cPanel, pratinjau GitHub Pages, sinkron TikTok
+  Jalankan Web.bat      klik dua kali: menjalankan situs di komputer dan membukanya di browser
+
 src/
-  assets/img/     foto
-  components/     Header, Footer, Cta, PageHero, SectionHead, Lines
-    home/         section homepage
-  data/           site.ts (fakta bisnis, helper bahasa), home.ts (gambar + struktur homepage)
-  i18n/           id.ts, en.ts (seluruh teks), index.ts (t)
-  layouts/        Layout.astro (head, SEO dasar, font, skrip gerak)
-  pages/          satu file = satu halaman
-  scripts/        motion.ts (smooth scroll, reveal, parallax)
-  styles/         global.css
+  admin/                model.ts: kolom yang bisa diedit di dashboard /admin/
+  assets/               brand/ (logo), models/ (poster model 3D), proof/ (bukti serah terima dan karya),
+                        real/ (foto proyek, denah, sertifikat), social/ (cuplikan TikTok), uploads/ (foto unggahan dashboard)
+  components/           bagian bersama: Header, Footer, Cta, PageHero, SectionHead, WhatsAppButton, ...
+    home/               section beranda
+    pages/              isi halaman dalam (Tentang, Layanan, Proyek, Privasi, 404)
+    tools/              kalkulator estimasi
+  data/                 site.ts (fakta bisnis, helper bahasa), home.ts (struktur beranda), content/*.json (isi yang diedit lewat dashboard)
+  dev-toolbar/          alat bantu Astro Dev Toolbar (grid, tampilan responsif)
+  i18n/                 id.ts, en.ts (seluruh teks), index.ts (t)
+  layouts/              Layout.astro (head, SEO dasar, font, mode ringan, layar pembuka)
+  pages/                satu file = satu halaman: Indonesia di akar, Inggris di en/, dashboard di admin/
+  scripts/              motion.ts (gulir, animasi), perf.ts (mode ringan), badge/ dan models/ (3D), admin/ (dashboard)
+  styles/               global.css (situs), admin.css (dashboard)
 ```
 
 ## Alat bantu pengembangan
@@ -101,7 +114,7 @@ Audit penuh dengan axe-core menemukan dan memperbaiki: ARIA tab yang salah, `ari
 ## Merek, aset, dan sumber data
 - **Warna:** navy `#1e3a5f` dan merah `#c62828` (diambil dari logo dan situs lama). Token ada di `:root` pada `src/styles/global.css`.
 - **Logo:** dua varian di `src/assets/brand/` (terang/gelap). Bila logo diganti, jalankan `node tools/build-brand-assets.cjs <folder-sumber>`. Skrip itu juga membuat favicon dan gambar OG.
-- **Foto asli:** `src/assets/real/` (proyek, tim, sertifikat) berasal dari situs lama bangunasa.com.
+- **Foto asli:** `src/assets/real/` (proyek, denah, sertifikat) berasal dari situs lama bangunasa.com.
 - **Data asli** dari situs lama: nama badan usaha, NIB, AHU, alamat, nomor CS, Instagram, TikTok, proses kerja (dipecah jadi 6 langkah tunggal), FAQ, tim, testimoni, koordinat peta.
 - **Tidak dibawa** dari situs lama (bukan milik Bangun Asa atau tidak terverifikasi): foto genteng/atap bawaan template, badge BBB/Google, grafik garansi Owens Corning/GAF, dan entri portofolio contoh.
 

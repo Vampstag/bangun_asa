@@ -1,4 +1,4 @@
-# Acuan brand dan copy (dari "Brief Isi Website Bangun Asa.pdf")
+# Acuan brand dan copy (dari `docs/sumber-klien/brief-isi-website.pdf`)
 
 Ringkasan brief dari klien (4 halaman) yang jadi **acuan utama** gaya copy, isi informasi, dan cerita merek. File aslinya ada di
 akar proyek (tidak ikut ke GitHub, lihat `.gitignore`). Bila isi situs dan brief berbeda, brief yang menang kecuali klien memutuskan lain.
@@ -15,12 +15,12 @@ Analisis dibuat 29 November 2026; dibandingkan dengan `src/i18n/id.ts` dan data 
 - **Visual:** tanpa foto atau video stok bermodel asing atau bernuansa kebarat-baratan. Video hero memakai hanya rekaman lapangan (klip tangan di meja gambar,
   cetak biru berwatermark, dan tumpukan kayu sudah dibuang). Foto stok arsitektur `img/p2.webp` dihapus.
 - **Slot pembaruan data (menunggu suplai tim, Mbak Nana):** proyek terbaru termasuk rumah Bu Lintang (admin, Proyek), titik peta (admin, Kontak dan sosial, "Peta lokasi"),
-  dan nomor CS tambahan (admin, Kontak dan sosial). Lihat `PANDUAN-EDITOR.md`.
+  dan nomor CS tambahan (admin, Kontak dan sosial). Lihat `docs/klien/PANDUAN-EDITOR.md`.
 - **Dipertahankan:** tautan media sosial, video TikTok, dan semua tombol rujukan penawaran (CTA).
 
 ### Portofolio (7 Desember 2026)
 
-Sumber foto adalah folder `WEB BANGUN ASA/` di akar proyek (5 GB, **tidak ikut ke GitHub**, ada di `.gitignore`; isinya juga memuat bukti pembayaran
+Sumber foto adalah folder `docs/sumber-klien/portofolio-mentah/` (5 GB, **tidak ikut ke GitHub**, ada di `.gitignore`; isinya juga memuat bukti pembayaran
 dan gambar kerja klien). Satu folder per klien. Daftar proyek di `src/data/content/projects.json` memakai 11 klien, satu foto sampul 4:5 per proyek
 (`src/assets/uploads/<nama>-<kota>.webp`, dipangkas supaya watermark alamat dari kamera lapangan tidak tampil). **Nama klien ditampilkan langsung dengan sapaan**
 (Rumah Bu Lintang), mengikuti dokumen Client's Journey. Ukuran diambil dari denah lantai 1 pada gambar kerja (lebar x panjang keseluruhan, termasuk teras dan carport),

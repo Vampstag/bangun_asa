@@ -1,6 +1,6 @@
 # Setup dashboard konten (CMS) dan deploy otomatis ke cPanel
 
-Untuk developer. Panduan untuk editor non-IT ada di [PANDUAN-EDITOR.md](PANDUAN-EDITOR.md).
+Untuk developer. Panduan untuk editor non-IT ada di [PANDUAN-EDITOR.md](../klien/PANDUAN-EDITOR.md).
 
 ## Cara kerjanya
 

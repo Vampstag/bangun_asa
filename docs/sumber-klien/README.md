@@ -13,6 +13,8 @@ file di sini yang ingin ditayangkan di situs: untuk itu pakai `public/` atau `sr
 | `logo-bangun-asa.png` | Logo | Rujukan |
 | `hero-video-sumber-asli.mp4` | Video hero revisi (terpasang): 1920x1080, 36,8 detik, 50 fps, 43 MB | Sumber untuk `public/video/hero-hd.mp4` dan `hero-sd.mp4` |
 | `hero-video-sumber-v1.mp4` | Video hero versi pertama (sudah tidak dipakai) | Cadangan |
+| `brief-isi-website.pdf` | Brief isi website dari klien: tagline, 200+ proyek, 2 layanan, kantor Malang. Memuat nomor dan tautan Drive | Acuan semua copy (ringkasannya: `docs/brand/ACUAN-BRAND-DAN-COPY.md`) |
+| `portofolio-mentah/` | Foto, video, gambar kerja, dan bukti pembayaran per klien (5 GB). Satu folder per klien | Sumber foto proyek yang dipasang di `src/assets/` (11 proyek terpasang) |
 
 ## Video hero
 `public/video/hero-hd.mp4` (1920x1080, ±3 Mbps, 14,0 MB, untuk layar lebar) dan `hero-sd.mp4` (1280x720, ±1,5 Mbps, 7,0 MB, untuk

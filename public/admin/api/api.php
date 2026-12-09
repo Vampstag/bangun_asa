@@ -5,7 +5,7 @@
  *   GET  me · file · history · media · media-list · stats · activity · status
  *   POST login · logout · password · draft · discard · publish · restore · upload
  *
- * Semua POST (kecuali login) wajib membawa header X-CSRF dari "me". Panduan: docs/PANDUAN-ADMIN-DEPLOY.md
+ * Semua POST (kecuali login) wajib membawa header X-CSRF dari "me". Panduan: docs/teknis/PANDUAN-ADMIN-DEPLOY.md
  */
 require __DIR__ . '/lib/core.php';
 require __DIR__ . '/lib/storage.php';

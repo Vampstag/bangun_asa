@@ -18,7 +18,7 @@ function ba_cut(string $s, int $n): string
     return preg_match('/^.{0,' . $n . '}/su', $s, $m) ? $m[0] : substr($s, 0, $n);
 }
 
-/** Kunci konfigurasi. Berkas konfigurasi ada di luar repo dan TIDAK ikut ter-deploy (lihat docs/PANDUAN-ADMIN-DEPLOY.md). */
+/** Kunci konfigurasi. Berkas konfigurasi ada di luar repo dan TIDAK ikut ter-deploy (lihat docs/teknis/PANDUAN-ADMIN-DEPLOY.md). */
 function ba_config(): array
 {
     static $cfg = null;

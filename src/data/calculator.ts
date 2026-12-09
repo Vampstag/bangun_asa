@@ -1,6 +1,6 @@
 /**
  * Logika kalkulator estimasi biaya dan durasi. Dipakai di server (keadaan awal) dan di browser dengan fungsi yang sama.
- * Angka ada di src/data/content/calculator.json (diedit lewat dashboard). Dasar dan sumbernya: docs/DASAR-KALKULATOR.md.
+ * Angka ada di src/data/content/calculator.json (diedit lewat dashboard). Dasar dan sumbernya: docs/teknis/DASAR-KALKULATOR.md.
  *
  * Rumus (mengikuti pola resmi biaya bangunan gedung: luas x koefisien lantai x harga satuan per m2 daerah):
  *   biaya per m2 = harga dasar finishing (Tuban) x koefisien jumlah lantai x (IKK daerah / IKK Tuban) x faktor pekerjaan

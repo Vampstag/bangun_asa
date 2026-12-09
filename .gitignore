@@ -28,13 +28,8 @@ pnpm-debug.log*
 # konfigurasi admin di server tidak pernah masuk repo
 public/admin/api/config.php
 
-# Dokumen sumber dari klien (compro, katalog, referensi, video asli): besar, berisi nama dan nomor klien. Jangan ikut ke GitHub.
-# Hanya README-nya yang ikut, supaya orang tahu isi folder ini.
+# Semua bahan sumber dari klien ada di docs/sumber-klien/ (compro, katalog, brief, video asli, dan portofolio mentah 5 GB).
+# Besar dan berisi nama, nomor, serta bukti pembayaran klien: jangan ikut ke GitHub. Hanya README-nya yang ikut,
+# supaya orang tahu isi folder ini. Ringkasan brief ada di docs/brand/ACUAN-BRAND-DAN-COPY.md.
 docs/sumber-klien/*
 !docs/sumber-klien/README.md
-
-# Brief isi dari klien (berisi nomor dan tautan Drive); ringkasannya ada di docs/ACUAN-BRAND-DAN-COPY.md
-Brief Isi Website*.pdf
-
-# Bahan mentah portofolio dari klien (5 GB: foto, video, gambar kerja, bukti pembayaran). Jangan ikut ke GitHub.
-WEB BANGUN ASA/

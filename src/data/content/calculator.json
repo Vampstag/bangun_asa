@@ -1,5 +1,5 @@
 {
-  "_info": "Tarif kalkulator estimasi biaya. Diedit lewat dashboard (Kalkulator estimasi). Angka awal berasal dari RISET HARGA PASAR dan data resmi (lihat docs/DASAR-KALKULATOR.md), BUKAN tarif Bangun Asa. Tim Bangun Asa wajib mencocokkannya dengan RAB proyek sendiri, lalu mencentang 'confirmed'. Selama confirmed = false, kalkulator tidak muncul di menu produksi dan halamannya diberi tanda.",
+  "_info": "Tarif kalkulator estimasi biaya. Diedit lewat dashboard (Kalkulator estimasi). Angka awal berasal dari RISET HARGA PASAR dan data resmi (lihat docs/teknis/DASAR-KALKULATOR.md), BUKAN tarif Bangun Asa. Tim Bangun Asa wajib mencocokkannya dengan RAB proyek sendiri, lalu mencentang 'confirmed'. Selama confirmed = false, kalkulator tidak muncul di menu produksi dan halamannya diberi tanda.",
   "confirmed": false,
   "data_date": "2026-11",
   "rate_standard": 3900000,

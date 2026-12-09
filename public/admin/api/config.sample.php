@@ -4,7 +4,7 @@
  *
  * Salin ke LUAR folder web: /home/AKUN/bangunasa-private/admin-config.php  (satu tingkat di atas public_html),
  * lalu isi. Berkas itu tidak ikut ter-deploy dan tidak ada di repo.
- * Langkah lengkap: docs/PANDUAN-ADMIN-DEPLOY.md
+ * Langkah lengkap: docs/teknis/PANDUAN-ADMIN-DEPLOY.md
  */
 return [
     // Akun editor. Buat hash dengan:  node tools/admin-password.cjs

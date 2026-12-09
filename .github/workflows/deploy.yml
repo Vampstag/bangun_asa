@@ -1,7 +1,7 @@
 # Setiap perubahan di cabang main (termasuk yang disimpan lewat dashboard /admin/) otomatis:
 #   1. dicek (tipe, lint, format) dan dibangun; kalau gagal, TIDAK ada yang diunggah (situs lama tetap aman)
 #   2. diunggah ke cPanel lewat FTP
-# Setup rahasia dan variabel: docs/SETUP-CMS-DAN-DEPLOY.md
+# Setup rahasia dan variabel: docs/teknis/SETUP-CMS-DAN-DEPLOY.md
 
 name: Build dan deploy ke cPanel
 
