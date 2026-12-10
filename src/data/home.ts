@@ -121,7 +121,6 @@ export function getHome(lang?: string) {
       // rumah lain dari halaman Portofolio dokumen Client's Journey (belum punya halaman rincian): kartu mengarah ke bagian bukti
       ...[proyek5, karyaAbuOranye, karyaPelanaAbu, karyaCoklat].map((image, i) => ({
         ...h.work.showcase[i],
-        facts: '',
         image,
         href: '/projects#bukti',
       })),

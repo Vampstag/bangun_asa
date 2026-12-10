@@ -19,7 +19,7 @@ import data from './content/testimonials.json';
 import { resolveImage } from './media';
 
 /** Jumlah testimoni maksimal yang tampil di section. */
-export const FEATURED_MAX = 8;
+export const FEATURED_MAX = 20;
 
 export interface Testimonial {
   name: string;

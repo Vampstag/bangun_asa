@@ -2,8 +2,9 @@
  * Prospek dari situs: (1) sistem giliran nomor CS dan (2) pelacakan klik.
  *
  * Giliran (mode "giliran" di dashboard): situs ini statis (tanpa server), jadi pembagiannya acak merata, bukan 1-2-1-2 ketat.
- * Tiap pengunjung baru mendapat satu CS dan tetap ke CS yang sama selama 30 hari, supaya satu calon klien tidak pindah-pindah
- * admin. Tautan yang memang menuju orang tertentu (daftar CS di menu dan footer) ditandai data-wa-fixed dan tidak diubah.
+ * Tiap pengunjung baru mendapat satu CS utama dan tetap ke CS yang sama selama 30 hari. Tombol di bagian ajakan kontak dan
+ * testimoni sengaja menuju CS lain (lihat csFor). Tautan yang memang menuju orang tertentu (daftar CS di menu dan footer)
+ * ditandai data-wa-fixed dan tidak diubah.
  *
  * Pelacakan: setiap klik WhatsApp, telepon, kirim form, sosial, dan peta dikirim ke GA4, TikTok Pixel, dan
  * Meta Pixel bila ID-nya diisi (dashboard, "Pelacakan iklan dan statistik"). Isian pribadi (nama, lokasi) tidak dikirim.
@@ -62,11 +63,24 @@ export function assignedCs(): Cs | null {
   return (memo = pick);
 }
 
+/**
+ * CS untuk satu tombol. Tombol tanpa data-cs-slot menuju CS pengunjung ini; data-cs-slot="1" dan "2" menuju CS
+ * berikutnya dalam daftar. Jadi tiga tombol di beranda menyambung ke tiga CS berbeda (permintaan klien), dan
+ * karena titik awalnya diacak per pengunjung, tiap CS tetap kebagian rata.
+ */
+function csFor(a: HTMLElement): Cs | null {
+  const mine = assignedCs();
+  const list = contact()?.cs;
+  if (!mine || !list?.length) return null;
+  const at = list.findIndex((p) => p.tel === mine.tel);
+  return list[(at + (Number(a.dataset.csSlot) || 0)) % list.length];
+}
+
 /** Arahkan tautan WhatsApp/telepon umum ke CS giliran. */
 function route(a: HTMLAnchorElement) {
   if (contact()?.mode !== 'giliran' || a.closest('[data-wa-fixed]')) return;
   const href = a.getAttribute('href') ?? '';
-  const cs = assignedCs();
+  const cs = csFor(a);
   if (!cs) return;
   if (href.startsWith('https://wa.me/')) a.setAttribute('href', href.replace(/wa\.me\/\d+/, `wa.me/${digits(cs.tel)}`));
   else if (href.startsWith('tel:')) a.setAttribute('href', `tel:${cs.tel}`);

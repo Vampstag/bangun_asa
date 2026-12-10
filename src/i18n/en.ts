@@ -539,21 +539,25 @@ export const en: Dict = {
         {
           title: 'Two-Storey House, Turquoise Facade',
           meta: 'Completed build',
+          facts: '',
           alt: 'Two-storey house with a turquoise facade and open terrace built by Bangun Asa Konstruksi',
         },
         {
           title: 'Two-Storey House, Grey and Orange',
           meta: 'Completed build',
+          facts: '',
           alt: 'Grey and orange two-storey house with a glass canopy built by Bangun Asa Konstruksi',
         },
         {
           title: 'Grey Gable-Roof House',
           meta: 'Completed build',
+          facts: '',
           alt: 'Single-storey grey gable-roof house with an entry staircase built by Bangun Asa Konstruksi',
         },
         {
           title: 'Brown and Grey Panel House',
           meta: 'Completed build',
+          facts: '',
           alt: 'Single-storey house with brown and grey facade panels built by Bangun Asa Konstruksi',
         },
       ],

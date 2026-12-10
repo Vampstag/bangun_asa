@@ -534,21 +534,25 @@ export const id = {
         {
           title: 'Rumah Dua Lantai Fasad Tosca',
           meta: 'Hasil bangun',
+          facts: '',
           alt: 'Rumah dua lantai dengan fasad tosca dan teras terbuka hasil bangun Bangun Asa Konstruksi',
         },
         {
           title: 'Rumah Dua Lantai Abu dan Oranye',
           meta: 'Hasil bangun',
+          facts: '',
           alt: 'Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi',
         },
         {
           title: 'Rumah Atap Pelana Abu-abu',
           meta: 'Hasil bangun',
+          facts: '',
           alt: 'Rumah satu lantai beratap pelana berwarna abu-abu dengan tangga masuk hasil bangun Bangun Asa Konstruksi',
         },
         {
           title: 'Rumah Panel Coklat dan Abu',
           meta: 'Hasil bangun',
+          facts: '',
           alt: 'Rumah satu lantai dengan panel fasad coklat dan abu-abu hasil bangun Bangun Asa Konstruksi',
         },
       ],

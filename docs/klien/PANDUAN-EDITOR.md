@@ -51,7 +51,7 @@ Menu **Riwayat perubahan** → pilih jenis isi → **Pulihkan** pada versi yang 
 Aturan penting:
 
 - Hanya masukkan testimoni **asli**, dan pastikan pengirimnya setuju **namanya** (dan **fotonya**, kalau dipasang) ditampilkan. Tulis nama klien dengan sapaan, mis. Pak Resa atau Bu Bertha.
-- Yang tampil di situs maksimal **8 testimoni teratas**. Taruh yang terbaik di paling atas.
+- Yang tampil di situs maksimal **20 testimoni teratas**. Taruh yang terbaik di paling atas.
 
 ## Foto serah terima dan bagian beranda yang tidak bisa diganti fotonya
 
@@ -76,7 +76,7 @@ Kolom **Foto dokumentasi** di menu Testimoni masih ada, tetapi dianjurkan dikoso
 
 Menu **Kontak dan sosial**. Berubah di seluruh situs sekaligus: header, menu, footer, tombol WhatsApp, dan formulir. Tulis nomor seperti biasa (mis. `0851 3851 6234`).
 
-- **Menambah nomor CS:** di daftar **Nomor customer service**, klik **Tambah nomor**, isi nama (mis. CS Assa) dan nomornya, lalu nyalakan **Aktif menerima chat**. Jumlahnya tidak dibatasi; pembagian giliran otomatis ikut menyesuaikan.
+- **Menambah nomor CS:** di daftar **Nomor customer service**, klik **Tambah nomor**, isi nama (mis. CS Vanda) dan nomornya, lalu nyalakan **Aktif menerima chat**. Jumlahnya tidak dibatasi; pembagian giliran otomatis ikut menyesuaikan.
 - **Memperbarui titik peta:** di bagian **Peta lokasi**, isi **Titik peta** (di Google Maps klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya) dan **Tautan profil Google Maps**. Peta di footer, tombol petunjuk arah, dan data Google ikut berubah.
 
 ### Sistem giliran WhatsApp

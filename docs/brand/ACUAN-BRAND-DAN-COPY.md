@@ -45,6 +45,8 @@ Tidak dipakai: **Bu Iis (Kuningan, Jawa Barat)** karena di luar wilayah layanan 
 Sebagian besar foto masih tahap pengerjaan; ganti dengan foto serah terima saat tersedia (folder "Serah Terima Bangunan" berisi foto yang memperlihatkan wajah klien,
 jadi perlu izin dulu sebelum tayang).
 
+**Revisi klien 10 Desember 2026:** testimoni Pak Yopi dihapus atas permintaan klien, dan enam testimoni baru dari `Testimoni Klien.docx` dipasang (Pak Alif Lamongan, Bu Riyanti, Pak Ahsan, Pak Arma, Pak Edy, Pak Dadang), total 13. Testimoni Bu Iis ada di dokumen itu tetapi belum dipasang (Kuningan, di luar wilayah layanan; menunggu keputusan). Struktur tim dicocokkan dengan bagan baru (`IMG_6955.PNG`): 14 nama sama. Empat kartu fasad "Hasil bangun" kini punya kolom ukuran dan waktu, menunggu data dari klien.
+
 Testimoni di beranda diambil dari dokumen resmi "Client's Journey" (halaman "10+ Tahun Pengalaman"): delapan testimoni, ditulis dengan nama klien dan kota seperti di dokumen itu.
 Testimoni Bu Iis (Kuningan) tidak dipakai karena di luar wilayah layanan. Testimoni tampil tanpa foto. Foto serah terima dikumpulkan terpisah di bawah slider testimoni (bagian "Lebih dari 200 Rumah Telah Kami Serahterimakan") sebagai bukti, juga di halaman Proyek. Di halaman Proyek ada bagian
 "Lebih dari 200 rumah telah kami serahterimakan" dengan foto hasil bangun dan serah terima dari halaman Portofolio dokumen yang sama; foto serah terima
@@ -76,7 +78,7 @@ pekerjaan yang terlihat di foto; tim perlu memeriksanya sebelum tayang.
 - **Dua layanan:** (1) Pembangunan Unit Baru (rumah tinggal, ruko, kantor, gudang, kafe, restoran, komersial lainnya); (2) Jasa Renovasi (rumah
   tinggal dan komersial, **sebagian maupun total**).
 - **Legalitas:** PT BANGUN ASA KONSTRUKSI · NIB 1106260081441 · AHU-A095587.AH.01.30.Tahun 2026.
-- **Kontak:** CS Nana 0851 3851 6234, CS Eka 0878 5672 7642 · Head Office: Perum Bale Agung Latsari No B3, Kec Tuban, Kab Tuban, Jawa Timur 62310 ·
+- **Kontak:** CS Nana 0851 3851 6234, CS Eka 0878 5672 7642, CS Vanda 0851 9625 0151 (ditambahkan lewat revisi 10 Desember 2026) · Head Office: Perum Bale Agung Latsari No B3, Kec Tuban, Kab Tuban, Jawa Timur 62310 ·
   **Office: Jl Merdeka Selatan No 5, Kauman, Kec Klojen, Kota Malang 65119** · Instagram dan TikTok @bangun_asa.
 - **Tautan yang disebut tapi belum terbaca** (Drive dan Canva): "Tagline Corporate Identity" dan "Portofolio Tim". Butuh akses untuk membukanya.
 
@@ -124,8 +126,7 @@ Yang masih terbuka ada di bagian 4a.
 ## 5. Ada di situs tapi tidak ada di brief
 
 Pastikan masih berlaku dan asalnya jelas (kemungkinan dari situs lama atau dokumen klien lain): konsultasi dan survei gratis · masa garansi (retensi) ·
-proses delapan langkah (Client's Journey, "Proses Mudah untuk Mewujudkan Hunian Impian") · RAB · daftar kota (Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, Malang) · sertifikat tenaga ahli · sembilan nama tim ·
-CS Assa (saat ini nonaktif).
+proses delapan langkah (Client's Journey, "Proses Mudah untuk Mewujudkan Hunian Impian") · RAB · daftar kota (Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, Malang) · sertifikat tenaga ahli · sembilan nama tim.
 
 ## 6. Cara memakai dokumen ini
 

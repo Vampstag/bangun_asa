@@ -248,7 +248,12 @@ export const SECTIONS: Section[] = [
             '{title}',
             [
               text('title', 'Judul kartu'),
-              text('meta', 'Keterangan singkat', 'Contoh: Hasil bangun.'),
+              text('meta', 'Keterangan singkat', 'Contoh: Pembangunan baru · Malang.'),
+              text(
+                'facts',
+                'Ukuran dan waktu',
+                'Contoh: 6,5 × 10,5 m · Mar–Okt 2026. Kosongkan bila belum ada datanya.',
+              ),
               text('alt', 'Deskripsi foto', 'Untuk pembaca layar dan Google.'),
             ],
             { fixed: true, hint: 'Jumlah dan fotonya tetap; hanya teksnya yang bisa diubah.' },
