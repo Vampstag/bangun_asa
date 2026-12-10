@@ -75,17 +75,14 @@ Kolom **Foto dokumentasi** di menu Testimoni masih ada, tetapi dianjurkan dikoso
 
 Menu **Kontak dan sosial**. Berubah di seluruh situs sekaligus: header, menu, footer, tombol WhatsApp, dan formulir. Tulis nomor seperti biasa (mis. `0851 3851 6234`).
 
-- **Menambah nomor CS:** di daftar **Nomor customer service**, klik **Tambah nomor**, isi nama (mis. CS Vanda) dan nomornya, lalu nyalakan **Aktif menerima chat**. Jumlahnya tidak dibatasi; pembagian giliran otomatis ikut menyesuaikan.
-- **Memperbarui titik peta:** di bagian **Peta lokasi**, isi **Titik peta** (di Google Maps klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya) dan **Tautan profil Google Maps**. Peta di footer, tombol petunjuk arah, dan data Google ikut berubah.
+- **Menambah nomor CS:** di daftar **Nomor customer service**, klik **Tambah nomor**, isi nama (mis. CS Vanda) dan nomornya, lalu nyalakan **Aktif menerima chat**. Jumlahnya tidak dibatasi.
+- **Memperbarui titik peta:** di bagian **Peta lokasi**, ada isian untuk kantor Tuban dan kantor Malang: **titik peta** (di Google Maps klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya) dan **tautan Google Maps**. Isian kantor Malang boleh kosong; peta akan mencari dari alamatnya.
 
-### Sistem giliran WhatsApp
+### Cara kerja tombol WhatsApp
 
-- **Giliran otomatis** (bawaan): pengunjung cukup sekali ketuk. Tiap pengunjung baru mendapat satu CS secara acak merata, dan tetap ke CS yang sama selama 30 hari. Tombol Telepon, formulir penawaran, dan kalkulator mengikuti CS yang sama.
-- **Pengunjung memilih sendiri**: tombol membuka daftar CS.
-- **Aktif menerima chat** (per nomor): matikan saat CS cuti, nyalakan lagi saat masuk. Nomor nonaktif tidak tampil dan tidak mendapat giliran. Minimal satu nomor harus aktif.
-- Daftar CS di menu dan footer selalu mengarah ke orang yang namanya diketuk.
-
-Pembagiannya **rata secara rata-rata**, bukan bergantian ketat satu-satu. Dengan sedikit pengunjung, jumlah chat tiap CS bisa berbeda; makin banyak pengunjung, makin seimbang. Di Ringkasan, panel **Chat WhatsApp per CS** menunjukkan pembagian yang sebenarnya.
+- Setiap tombol WhatsApp dan formulir penawaran menampilkan pilihan CS. Pengunjung memilih, lalu WhatsApp terbuka dengan pesan yang sudah terisi.
+- **Aktif menerima chat** (per nomor): matikan saat CS cuti, nyalakan lagi saat masuk. Nomor nonaktif tidak tampil di pilihan. Minimal satu nomor harus aktif.
+- Di Ringkasan, panel **Chat WhatsApp per CS** menunjukkan CS mana yang paling sering dipilih.
 
 ## Analitik
 

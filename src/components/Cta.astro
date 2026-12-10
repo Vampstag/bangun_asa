@@ -1,5 +1,5 @@
 ---
-import { SITE, whatsappUrl, langOf } from '../data/site';
+import { whatsappUrl, langOf } from '../data/site';
 import { t } from '../i18n';
 import Lines from './Lines.astro';
 import Badge3D from './home/Badge3D.astro';
@@ -17,7 +17,6 @@ const d = t(lang);
 const { label = d.cta.label, title = d.cta.title, houseKey = false } = Astro.props;
 // Jika ada isi di dalam <Cta>…</Cta> (mis. form), ia tampil di kolom kanan.
 const hasSlot = Astro.slots.has('default');
-const main = SITE.contact.phones[0];
 ---
 
 <section class:list={['cta', { 'cta--form': hasSlot }]} id="kontak" data-theme="dark">
@@ -30,8 +29,8 @@ const main = SITE.contact.phones[0];
       <h2 class="cta__title" data-reveal>
         <Lines text={title} />
       </h2>
-      <a class="cta__mail" href={whatsappUrl(lang)} target="_blank" rel="noopener" data-cs-slot="1" data-reveal>
-        {d.cta.whatsapp} {SITE.contact.waMode === 'pilih' && main.display} <i aria-hidden="true"></i>
+      <a class="cta__mail" href={whatsappUrl(lang)} target="_blank" rel="noopener" data-reveal>
+        {d.cta.whatsapp} <i aria-hidden="true"></i>
       </a>
       <p class="cta__note" data-reveal>
         {d.cta.note}

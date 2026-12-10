@@ -35,7 +35,7 @@ const idUrl = abs(lang === 'id' ? here : altLangUrl(here));
 const enUrl = abs(lang === 'en' ? here : altLangUrl(here));
 
 // Data terstruktur untuk Google (pencarian lokal): jenis usaha, alamat, kontak, dan lokasi.
-const [lat, lng] = SITE.contact.map.destination.split(',').map(Number);
+const headOffice = SITE.contact.offices[0]!;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
@@ -68,8 +68,8 @@ const jsonLd = {
       addressCountry: 'ID',
     },
   ],
-  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
-  hasMap: SITE.contact.map.openUrl,
+  geo: { '@type': 'GeoCoordinates', latitude: headOffice.lat, longitude: headOffice.lon },
+  hasMap: headOffice.openUrl,
   areaServed: d.meta.areaServed,
   sameAs: SITE.social.map((s) => s.href),
 };
@@ -216,13 +216,12 @@ const jsonLd = {
     <slot />
     <WhatsAppButton />
     <Consent />
-    <!-- Daftar CS aktif untuk sistem giliran (src/scripts/leads.ts). -->
+    <!-- Daftar CS aktif, untuk mencatat CS mana yang dipilih (src/scripts/leads.ts). -->
     <script
       type="application/json"
       id="ba-contact"
       is:inline
       set:html={JSON.stringify({
-        mode: SITE.contact.waMode,
         cs: SITE.contact.phones.map((p) => ({ name: p.name, tel: p.tel })),
       })}
     />

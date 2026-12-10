@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { SITE, href, isCurrent, langOf, whatsappUrl } from '../data/site';
 import { t } from '../i18n';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 import logo from '../assets/brand/logo.png';
 import logoLight from '../assets/brand/logo-light.png';
 import LangSwitch from './LangSwitch.astro';
@@ -106,15 +107,7 @@ const menu = [...nav, { label: d.ui.menuContact, href: contactHref }];
               rel="noopener"
               aria-label={`${d.menu.chatWith} ${p.name}`}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linejoin="round"
-                ></path>
-              </svg>
+              <WhatsAppIcon />
             </a>
             <a class="cs__btn" href={`tel:${p.tel}`} aria-label={`${d.menu.callTo} ${p.name}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -135,7 +128,7 @@ const menu = [...nav, { label: d.ui.menuContact, href: contactHref }];
       <div class="menu__foot" style="--i:2">
         <a
           class="menu__icon"
-          href={SITE.contact.map.openUrl}
+          href={SITE.contact.offices[0]!.openUrl}
           target="_blank"
           rel="noopener"
           aria-label={d.menu.directions}

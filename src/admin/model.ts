@@ -303,7 +303,6 @@ export const SECTIONS: Section[] = [
         fields: [
           text('pages.projects.proof.title', 'Judul besar'),
           area('pages.projects.proof.handoverText', 'Kalimat di bawah judul'),
-          area('pages.projects.proof.text', 'Pengantar di halaman Proyek'),
         ],
       },
       {
@@ -681,17 +680,8 @@ export const SECTIONS: Section[] = [
     groups: [
       {
         title: 'WhatsApp dan nomor customer service',
+        desc: 'Setiap tombol WhatsApp di situs meminta pengunjung memilih salah satu CS yang aktif.',
         fields: [
-          {
-            t: 'select',
-            k: 'wa_mode',
-            label: 'Cara kerja tombol WhatsApp',
-            hint: 'Giliran: tiap pengunjung baru mendapat satu CS secara acak merata dan tetap ke CS yang sama selama 30 hari. Tombol WhatsApp melayang di pojok selalu menampilkan pilihan semua CS aktif.',
-            options: [
-              { v: 'giliran', l: 'Giliran otomatis ke CS yang aktif' },
-              { v: 'pilih', l: 'Pengunjung memilih CS sendiri' },
-            ],
-          },
           list(
             'phones',
             'Nomor customer service',
@@ -712,7 +702,7 @@ export const SECTIONS: Section[] = [
                 t: 'bool',
                 k: 'active',
                 label: 'Aktif menerima chat',
-                hint: 'Matikan saat CS cuti. Nomor nonaktif tidak tampil dan tidak mendapat giliran.',
+                hint: 'Matikan saat CS cuti. Nomor nonaktif tidak tampil di pilihan.',
               },
             ],
             { min: 1 },
@@ -725,7 +715,7 @@ export const SECTIONS: Section[] = [
           {
             t: 'text',
             k: 'map_coords',
-            label: 'Titik peta (lintang,bujur)',
+            label: 'Kantor Tuban: titik peta (lintang,bujur)',
             hint: 'Di Google Maps, klik kanan pada lokasi, lalu klik angka koordinat paling atas untuk menyalinnya. Contoh: -6.8835457,112.0428209',
             pattern: '^ *-?[0-9]{1,3}([.][0-9]+)? *, *-?[0-9]{1,3}([.][0-9]+)? *$',
             patternMsg: 'Tulis dua angka dipisah koma, contoh -6.8835457,112.0428209.',
@@ -733,8 +723,22 @@ export const SECTIONS: Section[] = [
           {
             t: 'url',
             k: 'map_url',
-            label: 'Tautan profil Google Maps',
+            label: 'Kantor Tuban: tautan Google Maps',
             hint: 'Tombol "Buka di Google Maps" memakai tautan ini. Contoh: https://maps.app.goo.gl/...',
+          },
+          {
+            t: 'text',
+            k: 'office_coords',
+            label: 'Kantor Malang: titik peta (lintang,bujur)',
+            hint: 'Boleh dikosongkan; peta akan mencari dari alamatnya. Isi bila titiknya meleset.',
+            pattern: '^ *(-?[0-9]{1,3}([.][0-9]+)? *, *-?[0-9]{1,3}([.][0-9]+)?)? *$',
+            patternMsg: 'Tulis dua angka dipisah koma, contoh -7.9826,112.6308.',
+          },
+          {
+            t: 'url',
+            k: 'office_map_url',
+            label: 'Kantor Malang: tautan Google Maps',
+            hint: 'Boleh dikosongkan.',
           },
         ],
       },

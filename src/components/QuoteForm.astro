@@ -61,7 +61,7 @@ const msg = JSON.stringify({ ...f.message, intro: f.message.intro.replace('{bran
 </form>
 
 <script>
-  import { assignedCs, track } from '../scripts/leads';
+  import { chooseCs, track } from '../scripts/leads';
 
   // Kartu dengan data-prefill (Audience) mengisi "jenis proyek" di form sebelum halaman bergulir ke sana.
   // Skrip modul ini berjalan sekali, jadi pendengar klik tidak menumpuk setelah transisi halaman.
@@ -90,10 +90,10 @@ const msg = JSON.stringify({ ...f.message, intro: f.message.intro.replace('{bran
         val('pesan') && `${m.details}: ${val('pesan')}`,
       ].filter(Boolean);
       const text = `${m.intro}\n\n${details.join('\n')}`;
-      const number = assignedCs()?.tel.replace(/\D/g, '') || form.dataset.wa;
       // hanya jenis proyek yang ikut dicatat; nama dan lokasi tidak dikirim ke layanan pelacakan
       track('form_submit', { placement: 'form', project: val('jenis') });
-      window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      if (!chooseCs(url, 'form')) window.open(url, '_blank', 'noopener');
     });
   });
 </script>

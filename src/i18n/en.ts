@@ -28,6 +28,7 @@ export const en: Dict = {
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     chooseCs: 'Choose who to chat with',
+    closeCs: 'Close',
     swipe: 'Swipe to see more',
     swipePrev: 'Previous',
     swipeNext: 'Next',
@@ -136,6 +137,10 @@ export const en: Dict = {
     directions: 'Directions',
   },
   map: {
+    choose: 'Choose an office',
+    globe: '3D globe',
+    globeAlt: 'Globe showing the Bangun Asa offices in Tuban and Malang, East Java',
+    globeHint: 'Drag to spin, tap a point to see the office',
     directions: 'Directions',
     open: 'Open in Google Maps',
     title: 'Location Map',
@@ -226,12 +231,8 @@ export const en: Dict = {
       },
       proof: {
         title: 'More Than 200 Homes Handed Over',
-        text: 'Both renovations and builds from the ground up. Here are some of the moments we handed homes over to their owners.',
         handoverText:
           'A few moments when our team handed the finished home over to its owners, from renovations and from-scratch builds alike.',
-        handoverTitle: 'Handover',
-        handoverAlt: 'The Bangun Asa team handing a home over to its owner',
-        zoom: 'Enlarge photo',
       },
       detail: {
         back: 'All projects',
@@ -340,7 +341,7 @@ export const en: Dict = {
             'Visit statistics. We count visits with our own system: pages opened, where you came from (e.g. Instagram or Google), screen size, device and browser type, reading time, and buttons tapped (WhatsApp, phone, form). This system uses no cookies, stores no IP addresses, and does not identify you personally.',
             'When you contact us. The quote form does not send what you type to our server. It opens WhatsApp with a pre-filled message, which is only sent if you press send in WhatsApp. What you tell us through WhatsApp, phone, or in person is used to reply and prepare a quote.',
             'Location map. The map at the bottom of the page loads directly from Google Maps as you scroll to it, so Google may receive technical data about your visit (IP address and browser) and set cookies under its own policy. The directions button opens Google Maps only when you click it.',
-            'Storage on your device. The site briefly remembers the customer service number assigned to you (30 days, so you are not passed between agents) and, if set, your cookie choice. Neither contains personal data.',
+            'Storage on your device. If you make a cookie choice, the site saves it on your device. It contains no personal data.',
           ],
         },
         {

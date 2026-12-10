@@ -69,7 +69,7 @@ const items = await Promise.all(
     <SwipeNav target="geser-testimoni" total={QUOTE.items.length} />
     <div class="quote__share">
       <p>{QUOTE.share}</p>
-      <a class="arrow-link" href={whatsappUrl(lang, QUOTE.shareText)} target="_blank" rel="noopener" data-cs-slot="2">
+      <a class="arrow-link" href={whatsappUrl(lang, QUOTE.shareText)} target="_blank" rel="noopener">
         {QUOTE.shareCta} <i aria-hidden="true" />
       </a>
     </div>

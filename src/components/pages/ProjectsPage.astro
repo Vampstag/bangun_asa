@@ -11,8 +11,7 @@ import Cta from '../Cta.astro';
 import QuoteForm from '../QuoteForm.astro';
 import PageHeroH from './PageHeroH.astro';
 import ProjectExplorer from './ProjectExplorer.astro';
-import ProjectProof from './ProjectProof.astro';
-import Lightbox from '../Lightbox.astro';
+import HandoverWall from '../home/HandoverWall.astro';
 import { langOf } from '../../data/site';
 import { getPages } from '../../data/pages';
 import { t } from '../../i18n';
@@ -33,12 +32,11 @@ const { projects: P } = getPages(lang);
     />
 
     <ProjectExplorer />
-    <ProjectProof />
+    <HandoverWall />
     <Cta>
       <QuoteForm />
     </Cta>
   </main>
   <Footer />
   <SideNav page="projects" />
-  <Lightbox />
 </Layout>

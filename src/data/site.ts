@@ -25,7 +25,7 @@ export function toTel(display: string): string {
 interface RawPhone {
   name?: string;
   display?: string;
-  /** false = sedang tidak menerima chat (cuti, dll.): tidak tampil dan tidak dapat giliran */
+  /** false = sedang tidak menerima chat (cuti, dll.): tidak tampil */
   active?: boolean;
 }
 
@@ -39,19 +39,42 @@ const phones = (active.length ? active : complete.slice(0, 1)).map((p) => ({
   tel: toTel(p.display!),
 }));
 
-/** 'giliran' = sekali ketuk, pengunjung dibagi rata ke CS aktif. 'pilih' = pengunjung memilih sendiri. */
-const waMode: 'giliran' | 'pilih' = (settings as { wa_mode?: string }).wa_mode === 'pilih' ? 'pilih' : 'giliran';
-
-/** Titik peta: koordinat "lintang,bujur" (klik kanan di Google Maps lalu salin angkanya) dan tautan profil Google Maps. */
+/**
+ * Peta tiap kantor. Titik = koordinat "lintang,bujur" (klik kanan di Google Maps lalu salin angkanya). Kantor Malang tanpa
+ * koordinat dicari Google dari alamatnya; pin di globe memakai pusat kota (cukup untuk skala globe).
+ */
 const FALLBACK_POINT = '-6.8835457,112.0428209';
-const rawCoords = ((settings as { map_coords?: string }).map_coords ?? '').replace(/\s+/g, '');
-const coords = /^-?\d{1,3}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(rawCoords) ? rawCoords : FALLBACK_POINT;
-const rawUrl = ((settings as { map_url?: string }).map_url ?? '').trim();
-const mapPoint = {
-  embedUrl: `https://www.google.com/maps?q=${coords}&z=17&t=h&output=embed`, // t=h: satelit dengan label jalan
-  openUrl: /^https:\/\//.test(rawUrl) ? rawUrl : `https://www.google.com/maps/search/?api=1&query=${coords}`,
-  destination: coords,
+const MALANG_CENTER = '-7.9826,112.6308';
+const extra = settings as {
+  map_coords?: string;
+  map_url?: string;
+  office_address?: string;
+  office_coords?: string;
+  office_map_url?: string;
 };
+const point = (raw = '') => {
+  const v = raw.replace(/\s+/g, '');
+  return /^-?\d{1,3}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(v) ? v : '';
+};
+function office(address: string, coords: string, url = '', pin = coords) {
+  const query = encodeURIComponent(coords || address);
+  const [lat = 0, lon = 0] = pin.split(',').map(Number);
+  return {
+    address,
+    lat,
+    lon,
+    embedUrl: `https://www.google.com/maps?q=${query}&z=17&t=h&output=embed`, // t=h: satelit dengan label jalan
+    openUrl: /^https:\/\//.test(url.trim()) ? url.trim() : `https://www.google.com/maps/search/?api=1&query=${query}`,
+    dirUrl: `https://www.google.com/maps/dir/?api=1&destination=${query}`,
+  };
+}
+const secondAddress = (extra.office_address ?? '').trim();
+const secondCoords = point(extra.office_coords);
+/** Urutannya tetap: kantor pusat (Tuban) lalu kantor Malang (bila alamatnya diisi). */
+const offices = [
+  office(settings.address.trim(), point(extra.map_coords) || FALLBACK_POINT, extra.map_url),
+  ...(secondAddress ? [office(secondAddress, secondCoords, extra.office_map_url, secondCoords || MALANG_CENTER)] : []),
+];
 
 export const SITE = {
   brand: 'Bangun Asa Konstruksi',
@@ -60,14 +83,13 @@ export const SITE = {
     // Diedit lewat CMS: src/data/content/settings.json
     address: settings.address.trim(),
     /** Kantor kedua (Malang). Kosong bila tidak diisi di admin. */
-    office: ((settings as { office_address?: string }).office_address ?? '').trim(),
+    office: secondAddress,
     /** Nomor customer service. Nomor pertama jadi nomor WhatsApp utama (tombol, form, tautan). */
     phones,
-    waMode,
     /** Nomor WhatsApp utama: tanpa "+" dan tanpa spasi (dari nomor CS pertama). */
     whatsapp: (phones[0]?.tel ?? '').replace('+', ''),
-    /** Peta di footer dan menu. Titik dan tautannya diedit di admin (Kontak dan sosial, "Peta lokasi"). */
-    map: mapPoint,
+    /** Peta di footer. Titik dan tautannya diedit di admin (Kontak dan sosial, "Peta lokasi"). */
+    offices,
   },
   social: [
     { label: 'Instagram', href: settings.instagram.trim() },

@@ -28,6 +28,7 @@ export const id = {
     menuOpen: 'Buka menu',
     menuClose: 'Tutup menu',
     chooseCs: 'Pilih admin yang mau Anda chat',
+    closeCs: 'Tutup',
     swipe: 'Geser untuk melihat lainnya',
     swipePrev: 'Sebelumnya',
     swipeNext: 'Berikutnya',
@@ -130,6 +131,10 @@ export const id = {
     directions: 'Petunjuk arah',
   },
   map: {
+    choose: 'Pilih kantor',
+    globe: 'Globe 3D',
+    globeAlt: 'Globe yang menunjukkan letak kantor Bangun Asa di Tuban dan Malang, Jawa Timur',
+    globeHint: 'Geser untuk memutar, ketuk titik untuk melihat kantor',
     directions: 'Petunjuk arah',
     open: 'Buka di Google Maps',
     title: 'Peta Lokasi',
@@ -220,12 +225,8 @@ export const id = {
       },
       proof: {
         title: 'Lebih dari 200 Rumah Telah Kami Serahterimakan',
-        text: 'Baik dari pekerjaan renovasi maupun pembangunan dari awal. Berikut sebagian momen saat kami menyerahkan unit kepada pemiliknya.',
-        handoverTitle: 'Serah terima unit',
         handoverText:
           'Beberapa momen saat tim kami menyerahkan rumah kepada pemiliknya, baik dari pekerjaan renovasi maupun pembangunan dari awal.',
-        handoverAlt: 'Serah terima unit rumah dari tim Bangun Asa kepada pemiliknya',
-        zoom: 'Perbesar foto',
       },
       detail: {
         back: 'Semua proyek',
@@ -334,7 +335,7 @@ export const id = {
             'Statistik kunjungan. Kami menghitung kunjungan dengan sistem sendiri: halaman yang dibuka, dari mana Anda datang (mis. Instagram atau Google), ukuran layar, jenis perangkat dan browser, lama membaca, dan tombol yang diketuk (WhatsApp, telepon, formulir). Sistem ini tidak memakai cookie, tidak menyimpan alamat IP, dan tidak mengenali Anda secara pribadi.',
             'Saat Anda menghubungi kami. Formulir penawaran tidak mengirim isiannya ke server kami. Formulir itu membuka WhatsApp dengan pesan yang sudah terisi, dan pesan baru terkirim bila Anda menekan kirim di WhatsApp. Data yang Anda sampaikan lewat WhatsApp, telepon, atau tatap muka kami pakai untuk menjawab dan menyusun penawaran.',
             'Peta lokasi. Peta di bagian bawah halaman dimuat langsung dari Google Maps saat Anda menggulir ke sana, sehingga Google dapat menerima data teknis kunjungan Anda (alamat IP dan browser) dan memasang cookie menurut kebijakannya. Tombol petunjuk arah hanya membuka Google Maps bila Anda mengekliknya.',
-            'Penyimpanan di perangkat Anda. Situs menyimpan sebentar nomor customer service yang ditugaskan kepada Anda (30 hari, supaya Anda tidak berpindah-pindah admin) dan, bila ada, pilihan cookie Anda. Tidak ada data pribadi di dalamnya.',
+            'Penyimpanan di perangkat Anda. Bila Anda membuat pilihan cookie, situs menyimpannya di perangkat Anda. Tidak ada data pribadi di dalamnya.',
           ],
         },
         {

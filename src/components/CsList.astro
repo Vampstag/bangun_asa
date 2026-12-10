@@ -1,0 +1,31 @@
+---
+/** Daftar CS aktif untuk dipilih. Dipakai popup tombol melayang dan jendela pilih CS (WhatsAppButton.astro). */
+import { SITE, whatsappUrl, langOf } from '../data/site';
+import { t } from '../i18n';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const lang = langOf(Astro.url.pathname);
+const d = t(lang);
+---
+
+{SITE.contact.phones.map((p) => (
+  <a
+    class="wa-pop__item"
+    href={whatsappUrl(lang, undefined, p.tel)}
+    data-wa-num={p.tel.replace(/\D/g, '')}
+    target="_blank"
+    rel="noopener"
+    aria-label={`${d.menu.chatWith} ${p.name}`}
+  >
+    <span class="wa-pop__av" aria-hidden="true">
+      {p.name.replace(/^CS\s+/, '').charAt(0)}
+    </span>
+    <span class="wa-pop__who">
+      <b>{p.name}</b>
+      <small>{p.display}</small>
+    </span>
+    <span class="wa-pop__go" aria-hidden="true">
+      <WhatsAppIcon />
+    </span>
+  </a>
+))}

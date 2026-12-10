@@ -695,15 +695,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* explicit placement: in dev, Astro injects a <script> as the last child, which would steal :last-child */
 .ftr__loc > .map { grid-column: 4 / 13; min-width: 0; }
 .ftr__loc { margin-bottom: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line-d); }
+.map__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.map__tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px;
+  border: 1px solid var(--line-d); color: rgba(247, 246, 243, .8); font-size: .95rem; font-weight: 500; cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.map__tab:hover { color: #fff; border-color: rgba(247, 246, 243, .5); }
+.map__tab[aria-pressed="true"] { background: #f7f6f3; border-color: #f7f6f3; color: #121212; }
+.map__tab svg { width: 18px; height: 18px; }
+.map__tab--globe { margin-left: auto; }
+@media (max-width: 640px) { .map__tab { padding: 0 13px; font-size: .86rem; } }
+.map__globe {
+  position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 45%, #1f1c1b, #100f0e 75%);
+  opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility 0s .7s;
+}
+.map__globe.is-on { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+.map__globe canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.map__globe canvas:active { cursor: grabbing; }
+.map__hint {
+  position: absolute; left: 16px; right: 16px; bottom: 12px; text-align: center; font-size: .82rem;
+  color: rgba(247, 246, 243, .7); pointer-events: none; opacity: 0; transition: opacity .3s;
+}
+.map__globe.is-explore .map__hint { opacity: 1; }
 .map__frame {
-  position: relative; height: clamp(260px, 32vw, 420px); overflow: hidden; border-radius: var(--r-card); background-color: #1b1918;
+  position: relative; height: clamp(320px, 36vw, 480px); overflow: hidden; border-radius: var(--r-card); background-color: #1b1918;
   background-image: linear-gradient(rgba(247, 246, 243, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(247, 246, 243, .05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 .map__frame iframe {
   position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
 }
-.map__meta { display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; margin-top: 20px; color: rgba(247, 246, 243, .78); }
+.map__meta { margin-top: 20px; color: rgba(247, 246, 243, .78); }
+.map__info { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; }
+.map__info[hidden] { display: none; }
+.map__addr { max-width: 52ch; }
 .map__links { display: flex; gap: 24px; flex-wrap: wrap; }
 .map__links a { padding-bottom: 2px; border-bottom: 1px solid rgba(247, 246, 243, .3); transition: border-color .3s, color .3s; }
 .map__links a:hover { color: #fff; border-color: var(--red-hi); }
@@ -871,6 +897,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .wa-pop__go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); transition: background .25s, color .25s, border-color .25s; }
 .wa-pop__go svg { width: 18px; height: 18px; }
 .wa-pop__item:hover .wa-pop__go, .wa-pop__item:focus-visible .wa-pop__go { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+/* jendela pilih CS: muncul dari tombol atau form WhatsApp mana pun */
+.wa-dlg { width: min(360px, calc(100vw - 28px)); margin: auto; padding: 0; border: 0; border-radius: 26px; background: #fff; color: var(--ink); }
+.wa-dlg::backdrop { background: rgba(10, 8, 8, .6); }
+.wa-dlg__box { display: grid; gap: 2px; padding: 8px; }
+.wa-dlg__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wa-dlg__x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.wa-dlg__x:hover { background: var(--bg-2); }
+@media (max-width: 900px) { .wa-dlg { margin-bottom: calc(14px + env(safe-area-inset-bottom)); } }
 
 /* ---------- reveal initial states (JS only) ---------- */
 .js [data-reveal], .js [data-hero] { opacity: 0; transform: translateY(20px); }

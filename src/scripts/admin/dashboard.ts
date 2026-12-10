@@ -42,7 +42,7 @@ async function todos(): Promise<Todo[]> {
   const active = Array.isArray(st?.phones) ? (st?.phones as { active?: boolean }[]).filter((p) => p.active).length : 0;
   if (st && active < 2)
     out.push({
-      text: 'Hanya satu nomor CS yang aktif, jadi sistem giliran tidak membagi chat.',
+      text: 'Hanya satu nomor CS yang aktif, jadi pengunjung tidak punya pilihan.',
       to: '#/e/kontak-sosial',
     });
   return out;
