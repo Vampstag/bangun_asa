@@ -51,7 +51,12 @@ const tiles: {
 ];
 const layout = tiles.flatMap((t) => {
   const image = img(t.n);
-  return image ? [{ ...t, d: +(t.e - t.s).toFixed(3), image }] : [];
+  if (!image) return [];
+  // foto yang lebih lebar dari bingkainya terpotong samping, jadi diminta lebih besar supaya tetap tajam
+  const [w = 1, h = 1] = t.ar.split('/').map(Number);
+  const k = Math.max(1, image.width / image.height / (w / h));
+  const sizes = `(min-width: 901px) ${Math.ceil(13 * k)}vw, ${Math.ceil(34 * k)}vw`;
+  return [{ ...t, d: +(t.e - t.s).toFixed(3), image, sizes }];
 });
 ---
 
@@ -69,7 +74,7 @@ const layout = tiles.flatMap((t) => {
             data-l={t.l}
             style={`--x:${t.x}%;--w:${t.w};--mx:${t.mx}%;--mw:${t.mw};--ar:${t.ar}`}
           >
-            <Image src={t.image} alt="" widths={[240, 400]} sizes="(min-width: 901px) 13vw, 34vw" loading="lazy" />
+            <Image src={t.image} alt="" widths={[240, 400, 640]} sizes={t.sizes} loading="lazy" />
           </div>
         ))}
       </div>

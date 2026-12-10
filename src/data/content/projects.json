@@ -582,9 +582,50 @@
       "length": 12.8,
       "start": "2026-04",
       "end": "2026-07",
-      "desc_id": "Rumah satu lantai di Kuningan dengan atap pelana, fasad abu-abu, dan tangga masuk di bagian depan.",
-      "desc_en": "A single-storey house in Kuningan with a gable roof, a grey facade, and entry steps at the front.",
-      "photos": []
+      "desc_id": "Rumah satu lantai di Kuningan dengan atap pelana, fasad abu-abu, dan tangga masuk karena lahannya lebih tinggi dari jalan. Isinya ruang tamu, dua kamar tidur, dapur, kamar mandi, teras, dan carport.",
+      "desc_en": "A single-storey house in Kuningan with a gable roof, a grey facade, and entry steps because the plot sits above the road. It has a living room, two bedrooms, a kitchen, a bathroom, a terrace, and a carport.",
+      "photos": [
+        {
+          "image": "/src/assets/uploads/iis-kuningan-2.webp",
+          "caption_id": "Pemasangan pondasi batu",
+          "caption_en": "Laying the stone foundation"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-1.webp",
+          "caption_id": "Perakitan besi di lokasi",
+          "caption_en": "Assembling the reinforcement on site"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-3.webp",
+          "caption_id": "Dinding bata ringan berdiri di atas pondasi",
+          "caption_en": "Lightweight brick walls standing on the foundation"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-4.webp",
+          "caption_id": "Plesteran dinding dan pemasangan rangka atap",
+          "caption_en": "Plastering the walls and fitting the roof frame"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-5.webp",
+          "caption_id": "Rangka atap pelana di bagian depan",
+          "caption_en": "The gable roof frame at the front"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-6.webp",
+          "caption_id": "Pembuatan tangga masuk",
+          "caption_en": "Building the entry steps"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-7.webp",
+          "caption_id": "Pembesian bingkai beton atap pelana",
+          "caption_en": "Reinforcing the concrete frame of the gable roof"
+        },
+        {
+          "image": "/src/assets/uploads/iis-kuningan-8.webp",
+          "caption_id": "Serah terima rumah",
+          "caption_en": "Handing over the house"
+        }
+      ]
     },
     {
       "title_id": "Rumah Pak Resa",
@@ -598,9 +639,20 @@
       "width": 6,
       "length": 8,
       "end": "2026-02",
-      "desc_id": "Rumah satu lantai di Tuban dengan panel fasad berwarna coklat dan abu-abu.",
-      "desc_en": "A single-storey house in Tuban with brown and grey facade panels.",
-      "photos": []
+      "desc_id": "Rumah satu lantai di Jenu, Tuban, dengan panel fasad coklat dan abu-abu. Isinya ruang keluarga, dua kamar tidur, dapur, kamar mandi, area cuci, dan teras. Atap memakai rangka baja ringan dengan genteng beton.",
+      "desc_en": "A single-storey house in Jenu, Tuban, with brown and grey facade panels. It has a family room, two bedrooms, a kitchen, a bathroom, a laundry area, and a terrace. The roof uses a light-steel frame with concrete tiles.",
+      "photos": [
+        {
+          "image": "/src/assets/uploads/resa-tuban-1.webp",
+          "caption_id": "Desain 3D sebelum dibangun",
+          "caption_en": "The 3D design before construction"
+        },
+        {
+          "image": "/src/assets/uploads/resa-tuban-2.webp",
+          "caption_id": "Serah terima kunci, Februari 2026",
+          "caption_en": "Handing over the keys, February 2026"
+        }
+      ]
     },
     {
       "title_id": "Rumah Pak Efendi",
@@ -624,9 +676,42 @@
       "alt_id": "Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi",
       "alt_en": "A two-storey grey and orange house with a glass canopy built by Bangun Asa Konstruksi",
       "featured": true,
-      "desc_id": "Rumah dua lantai di Blora dengan fasad abu-abu dan oranye serta kanopi kaca.",
-      "desc_en": "A two-storey house in Blora with a grey and orange facade and a glass canopy.",
-      "photos": []
+      "desc_id": "Rumah dua lantai di Blora dengan fasad abu-abu dan oranye serta kanopi kaca. Lantai bawah berisi ruang keluarga yang menyatu dengan dapur, kamar tidur, dan kamar mandi. Lantai atas berisi kamar tidur dan balkon.",
+      "desc_en": "A two-storey house in Blora with a grey and orange facade and a glass canopy. The ground floor has a living room joined with the kitchen, a bedroom, and a bathroom. Upstairs there is a bedroom and a balcony.",
+      "video": "/video/handik-desain-3d.mp4",
+      "design": true,
+      "photos": [
+        {
+          "image": "/src/assets/uploads/handik-desain-1.webp",
+          "caption_id": "Rancangan tampak depan.",
+          "caption_en": "Front view design."
+        },
+        {
+          "image": "/src/assets/uploads/handik-desain-2.webp",
+          "caption_id": "Ruang keluarga yang menyatu dengan dapur.",
+          "caption_en": "Living room joined with the kitchen."
+        },
+        {
+          "image": "/src/assets/uploads/handik-desain-3.webp",
+          "caption_id": "Kamar mandi dan tangga ke lantai atas.",
+          "caption_en": "Bathroom and stairs to the upper floor."
+        },
+        {
+          "image": "/src/assets/uploads/handik-desain-4.webp",
+          "caption_id": "Kamar tidur lantai bawah.",
+          "caption_en": "Ground-floor bedroom."
+        },
+        {
+          "image": "/src/assets/uploads/handik-desain-5.webp",
+          "caption_id": "Kamar tidur lantai atas.",
+          "caption_en": "Upstairs bedroom."
+        },
+        {
+          "image": "/src/assets/uploads/handik-desain-6.webp",
+          "caption_id": "Balkon lantai atas.",
+          "caption_en": "Upstairs balcony."
+        }
+      ]
     }
   ]
 }

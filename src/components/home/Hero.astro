@@ -1,6 +1,6 @@
 ---
 import fs from 'node:fs';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getHome } from '../../data/home';
 import { href, langOf, whatsappUrl } from '../../data/site';
 import Lines from '../Lines.astro';
@@ -12,24 +12,31 @@ const here = Astro.url.pathname;
 const base = import.meta.env.BASE_URL;
 
 // Video hanya dirender bila file-nya benar-benar ada di public/, jadi tidak ada 404 atau markup mati.
-// Dua versi: HD (1080p) untuk layar lebar, SD (720p) untuk HP dan koneksi lambat. Skrip di bawah memilih salah satunya.
+// Tiga versi: HD (1080p) untuk layar lebar, SD (720p) untuk layar kecil mendatar dan koneksi lambat, dan tegak untuk HP.
+// Skrip di bawah memilih salah satunya.
 const exists = (p: string) => fs.existsSync(new URL(`../../../public/${p}`, import.meta.url));
 const hd = exists(HERO.video.hd) ? `${base}${HERO.video.hd}` : undefined;
 const sd = exists(HERO.video.sd) ? `${base}${HERO.video.sd}` : undefined;
+const tall = exists(HERO.video.tall) ? `${base}${HERO.video.tall}` : undefined;
 const hasVideo = Boolean(hd || sd);
+// Foto untuk layar tegak dipotong dari tengah di server, supaya yang diperbesar hanya bagian yang terlihat.
+const tallImage = await getImage({ src: HERO.image, width: 530, height: 941, fit: 'cover' });
 ---
 
 <section class="hero" data-theme="dark">
   <div class="hero__media">
     <!-- Foto: cadangan, dan tampil sampai video siap diputar. -->
-    <Image
-      src={HERO.image}
-      alt={HERO.alt}
-      loading="eager"
-      fetchpriority="high"
-      widths={[900, 1600, 2400]}
-      sizes="100vw"
-    />
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset={tallImage.src} />
+      <Image
+        src={HERO.image}
+        alt={HERO.alt}
+        loading="eager"
+        fetchpriority="high"
+        widths={[900, 1600, 2400]}
+        sizes="100vw"
+      />
+    </picture>
     {hasVideo && (
       <video
         class="hero__video"
@@ -43,6 +50,7 @@ const hasVideo = Boolean(hd || sd);
         disableRemotePlayback
         data-hd={hd}
         data-sd={sd}
+        data-tall={tall}
       />
     )}
   </div>
@@ -95,10 +103,13 @@ const hasVideo = Boolean(hd || sd);
       video.load();
       video.remove();
     });
-    // Pilih versi: HD hanya untuk layar lebar dengan koneksi yang cukup; selain itu SD (lebih kecil, cukup tajam di layar kecil).
+    // Pilih versi: layar tegak memakai video tegak (ukurannya setara SD, jauh lebih tajam di HP);
+    // HD hanya untuk layar lebar dengan koneksi yang cukup; selain itu SD.
     const slow = /(^|-)(2g|3g)$/.test(conn?.effectiveType ?? '');
     const wide = matchMedia('(min-width: 1000px)').matches;
-    const src = wide && !slow ? video.dataset.hd || video.dataset.sd : video.dataset.sd || video.dataset.hd;
+    const upright = matchMedia('(max-aspect-ratio: 3/4)').matches ? video.dataset.tall : undefined;
+    const src =
+      upright || (wide && !slow ? video.dataset.hd || video.dataset.sd : video.dataset.sd || video.dataset.hd);
     if (!src) {
       video.remove();
       return;

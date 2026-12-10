@@ -52,14 +52,7 @@ const src = exists(HERO.video.sd)
         </div>
       </div>
       <figure class="nf__media" aria-hidden="true">
-        <Image
-          src={photo}
-          alt=""
-          widths={[700, 1100, 1500]}
-          sizes="(max-width: 900px) 100vw, 46vw"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <Image src={photo} alt="" widths={[700, 1100, 1500]} sizes="100vw" loading="eager" fetchpriority="high" />
         {src && (
           <video
             class="nf__video"

@@ -41,10 +41,9 @@ const phones = (active.length ? active : complete.slice(0, 1)).map((p) => ({
 
 /**
  * Peta tiap kantor. Titik = koordinat "lintang,bujur" (klik kanan di Google Maps lalu salin angkanya). Kantor Malang tanpa
- * koordinat dicari Google dari alamatnya; pin di globe memakai pusat kota (cukup untuk skala globe).
+ * koordinat dicari Google dari alamatnya.
  */
 const FALLBACK_POINT = '-6.8835457,112.0428209';
-const MALANG_CENTER = '-7.9826,112.6308';
 const extra = settings as {
   map_coords?: string;
   map_url?: string;
@@ -56,9 +55,9 @@ const point = (raw = '') => {
   const v = raw.replace(/\s+/g, '');
   return /^-?\d{1,3}(\.\d+)?,-?\d{1,3}(\.\d+)?$/.test(v) ? v : '';
 };
-function office(address: string, coords: string, url = '', pin = coords) {
+function office(address: string, coords: string, url = '') {
   const query = encodeURIComponent(coords || address);
-  const [lat = 0, lon = 0] = pin.split(',').map(Number);
+  const [lat = 0, lon = 0] = coords.split(',').map(Number);
   return {
     address,
     lat,
@@ -73,7 +72,7 @@ const secondCoords = point(extra.office_coords);
 /** Urutannya tetap: kantor pusat (Tuban) lalu kantor Malang (bila alamatnya diisi). */
 const offices = [
   office(settings.address.trim(), point(extra.map_coords) || FALLBACK_POINT, extra.map_url),
-  ...(secondAddress ? [office(secondAddress, secondCoords, extra.office_map_url, secondCoords || MALANG_CENTER)] : []),
+  ...(secondAddress ? [office(secondAddress, secondCoords, extra.office_map_url)] : []),
 ];
 
 export const SITE = {

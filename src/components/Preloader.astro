@@ -64,7 +64,13 @@ import PreloaderScreen from './PreloaderScreen.astro';
       if ((loaded && t >= time.min) || t >= time.max) {
         done = true;
         bar(1, 300);
-        setTimeout(() => el.classList.add('is-out'), time.roll);
+        setTimeout(() => {
+          el.classList.add('is-out');
+          // dua frame kemudian animasi huruf keluar sudah berjalan: waktu yang pas untuk menyiapkan halaman
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => document.dispatchEvent(new Event('ba:intro-prepare'))),
+          );
+        }, time.roll);
         setTimeout(leave, time.leave);
       } else setTimeout(check, 100);
     };
@@ -118,7 +124,10 @@ import PreloaderScreen from './PreloaderScreen.astro';
     timers.forEach((t) => window.clearTimeout(t));
     timers = [];
     bar(1, 220);
-    later(() => el.classList.add('is-out'), 80);
+    later(() => {
+      el.classList.add('is-out');
+      requestAnimationFrame(() => requestAnimationFrame(() => document.dispatchEvent(new Event('ba:intro-prepare'))));
+    }, 80);
     later(() => {
       root().classList.remove('is-loading');
       root().classList.add('was-intro');
@@ -192,9 +201,11 @@ import PreloaderScreen from './PreloaderScreen.astro';
     text-rendering: optimizeLegibility;
     color: #fff;
   }
+  /* semua gerak memakai transform: dikerjakan kartu grafis, tetap mulus walau prosesor sibuk memuat halaman */
   .pre__sheet {
     position: absolute;
     inset: 0;
+    will-change: transform;
   }
   .pre__sheet--red {
     background: var(--pre-red);
@@ -232,29 +243,47 @@ import PreloaderScreen from './PreloaderScreen.astro';
       opacity 0.3s ease,
       translate 0.4s var(--ease);
   }
-  .pre__mark img {
+  /* dua salinan simbol, masing-masing hanya memperlihatkan separuh. Tirainya (.pre__rise) naik sementara gambarnya
+     bergerak berlawanan, jadi gambar tampak diam dan tersingkap dari bawah */
+  .pre__half {
     position: absolute;
     top: 0;
     left: 0;
+    height: 100%;
+    clip-path: inset(0 50% 0 0);
+  }
+  .pre__half + .pre__half {
+    clip-path: inset(0 0 0 50%);
+  }
+  .pre__rise {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    transform: translateY(101%);
+  }
+  .pre__rise img {
+    display: block;
     width: auto;
     height: 100%;
     max-width: none;
-    clip-path: inset(100% 50% 0 0);
+    transform: translateY(-101%);
   }
-  .pre__mark img + img {
-    clip-path: inset(100% 0 0 50%);
+  .pre.is-go .pre__rise,
+  .pre.is-go .pre__rise img {
+    animation: pre-settle 0.75s cubic-bezier(0.65, 0, 0.25, 1) 0.15s forwards;
   }
-  .pre.is-go .pre__mark img {
-    animation: pre-roof-l 0.75s cubic-bezier(0.65, 0, 0.25, 1) 0.15s forwards;
+  .pre.is-go .pre__half + .pre__half .pre__rise,
+  .pre.is-go .pre__half + .pre__half img {
+    animation-delay: 0.45s;
   }
-  .pre.is-go .pre__mark img + img {
-    animation: pre-roof-r 0.75s cubic-bezier(0.65, 0, 0.25, 1) 0.45s forwards;
+  .pre.pre--short.is-go .pre__rise,
+  .pre.pre--short.is-go .pre__rise img {
+    animation-duration: 0.46s;
+    animation-delay: 0.2s;
   }
-  .pre.pre--short.is-go .pre__mark img {
-    animation: pre-roof-l 0.46s cubic-bezier(0.65, 0, 0.25, 1) 0.2s forwards;
-  }
-  .pre.pre--short.is-go .pre__mark img + img {
-    animation: pre-roof-r 0.46s cubic-bezier(0.65, 0, 0.25, 1) 0.36s forwards;
+  .pre.pre--short.is-go .pre__half + .pre__half .pre__rise,
+  .pre.pre--short.is-go .pre__half + .pre__half img {
+    animation-delay: 0.36s;
   }
   .pre.is-out .pre__mark {
     opacity: 0;
@@ -380,34 +409,38 @@ import PreloaderScreen from './PreloaderScreen.astro';
       margin-bottom: 0;
     }
   }
+  /* pindah halaman: pudar silang bawaan Astro dimatikan selama layar ini tampil; kalau tidak, gambar lama layar
+     menimpa yang baru dan tulisannya terlihat dobel */
+  html.is-loading::view-transition-old(root) {
+    display: none;
+  }
+  html.is-loading::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
   /* header ikut turun masuk setelah layar pembuka memudar */
   html.was-intro .hdr > * {
     animation: pre-header 0.9s var(--ease) 0.3s backwards;
   }
   @keyframes pre-rise {
     from {
-      clip-path: inset(100% 0 0 0);
+      transform: translateY(100%);
     }
     to {
-      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
     }
   }
   @keyframes pre-lift {
     from {
-      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
     }
     to {
-      clip-path: inset(0 0 100% 0);
-    }
-  }
-  @keyframes pre-roof-l {
-    to {
-      clip-path: inset(0 50% 0 0);
+      transform: translateY(-101%);
     }
   }
-  @keyframes pre-roof-r {
+  @keyframes pre-settle {
     to {
-      clip-path: inset(0 0 0 50%);
+      transform: translateY(0);
     }
   }
   @keyframes pre-in {

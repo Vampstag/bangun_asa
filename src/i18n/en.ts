@@ -138,10 +138,6 @@ export const en: Dict = {
   },
   map: {
     choose: 'Choose an office',
-    globe: '3D globe',
-    globeAlt: 'Globe showing the Bangun Asa offices in Tuban and Malang, East Java',
-    globeHint: 'Drag to spin, tap a point to see the office',
-    directions: 'Directions',
     open: 'Open in Google Maps',
     title: 'Location Map',
   },
@@ -246,6 +242,10 @@ export const en: Dict = {
         prev: 'Previous project',
         next: 'Next project',
         note: 'Photos are on-site documentation of the work.',
+        video: '3D design video',
+        design: '3D design images',
+        designNote:
+          'The main photo shows the finished house. The 3D images and video are its design, so colours and details may differ.',
       },
     },
     services: {

@@ -3,217 +3,91 @@ import { SITE, langOf } from '../data/site';
 import { t } from '../i18n';
 
 /**
- * Peta lokasi kantor di footer: pilihan kantor, citra satelit Google, dan globe 3D (src/scripts/globe.ts).
- * Saat peta pertama kali terlihat, globe berputar ke Indonesia, mendekat ke Jawa Timur, lalu berganti ke citra satelit.
- * Dengan "kurangi animasi" atau di HP lemah, citra satelit langsung tampil dan globe hanya muncul bila tombolnya ditekan.
- * Dimuat malas: permintaan ke Google dan data globe baru diambil saat footer mendekati layar (lihat kebijakan privasi).
+ * Peta lokasi kantor di footer: pilihan kantor dan citra satelit Google.
+ * Dimuat malas: permintaan ke Google baru dikirim saat footer mendekati layar (lihat kebijakan privasi),
+ * dan peta kantor kedua baru dimuat saat dipilih.
  */
 const d = t(langOf(Astro.url.pathname));
 const names = [d.footer.headOffice, d.footer.office];
-const offices = SITE.contact.offices.map((o, i) => ({ ...o, name: names[i]! }));
-// label pin = nama kota, diambil dari bagian setelah titik tengah ("Kantor pusat · Tuban")
-const pins = offices.map((o) => ({ lat: o.lat, lon: o.lon, label: o.name.split('·').pop()!.trim() }));
+// label tombol = nama kota, diambil dari bagian setelah titik tengah ("Kantor pusat · Tuban")
+const offices = SITE.contact.offices.map((o, i) => ({
+  ...o,
+  name: names[i]!,
+  city: names[i]!.split('·').pop()!.trim(),
+}));
 ---
 
-<div class="map" data-map data-pins={JSON.stringify(pins)}>
-  <div class="map__tabs" role="group" aria-label={d.map.choose}>
-    {offices.length > 1 &&
-      offices.map((o, i) => (
-        <button type="button" class="map__tab" data-map-tab={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-          {o.name}
-        </button>
-      ))}
-    <button type="button" class="map__tab map__tab--globe" data-map-globe aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"></path>
-      </svg>
-      {d.map.globe}
-    </button>
+<div class="map" data-map>
+  <div class="map__bar">
+    <div class="map__tabs" role="group" aria-label={d.map.choose}>
+      {offices.length > 1 &&
+        offices.map((o, i) => (
+          <button
+            type="button"
+            class="map__tab"
+            data-map-tab={i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            title={o.name}
+          >
+            {o.city}
+          </button>
+        ))}
+    </div>
+    {offices.map((o, i) => (
+      <a class="map__link" data-map-info={i} href={o.openUrl} target="_blank" rel="noopener" hidden={i > 0}>
+        {d.map.open} ↗
+      </a>
+    ))}
   </div>
 
   <div class="map__frame" data-map-frame>
     {offices.map((o, i) => (
       <iframe
+        class={i === 0 ? 'is-on' : undefined}
         data-map-view={i}
         src={i === 0 ? o.embedUrl : undefined}
         data-src={o.embedUrl}
         title={`${d.map.title}: ${o.name}`}
-        loading="lazy"
+        loading={i === 0 ? 'lazy' : undefined}
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
-        hidden={i > 0}
       />
     ))}
-    <div class="map__globe" data-map-stage>
-      <canvas role="img" aria-label={d.map.globeAlt}></canvas>
-      <p class="map__hint">{d.map.globeHint}</p>
-    </div>
-  </div>
-
-  <div class="map__meta">
-    {offices.map((o, i) => (
-      <div class="map__info" data-map-info={i} hidden={i > 0}>
-        <p class="map__addr">{o.address}</p>
-        <p class="map__links">
-          <a href={o.dirUrl} target="_blank" rel="noopener">
-            {d.map.directions}
-          </a>
-          <a href={o.openUrl} target="_blank" rel="noopener">
-            {d.map.open}
-          </a>
-        </p>
-      </div>
-    ))}
+    <!-- penutup bening: gulir halaman tidak memunculkan peringatan zoom Google; klik untuk menggeser peta -->
+    <div class="map__cover" data-map-cover aria-hidden="true"></div>
   </div>
 </div>
 
 <script>
-  import type { Pin, createGlobe } from '../scripts/globe';
-  type Globe = ReturnType<typeof createGlobe>;
-
-  const EARTH = { lon: 116, lat: -3, zoom: 1 };
-  const JAVA = { lon: 112.35, lat: -7.45, zoom: 24 };
-  const CLOSE = 80;
-  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-
   // Dipasang ulang setiap halaman dimuat (termasuk setelah transisi halaman Astro).
   document.addEventListener('astro:page-load', () => {
     const root = document.querySelector<HTMLElement>('[data-map]');
     if (!root) return;
-    const pins = JSON.parse(root.dataset.pins ?? '[]') as Pin[];
     const frame = root.querySelector<HTMLElement>('[data-map-frame]')!;
-    const stage = root.querySelector<HTMLElement>('[data-map-stage]')!;
-    const canvas = stage.querySelector('canvas')!;
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-map-tab]')];
-    const globeButton = root.querySelector<HTMLButtonElement>('[data-map-globe]')!;
     const views = [...root.querySelectorAll<HTMLIFrameElement>('[data-map-view]')];
     const infos = [...root.querySelectorAll<HTMLElement>('[data-map-info]')];
-    const calm = () =>
-      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.perf === 'lite';
-
     let selected = 0;
-    // setiap aksi baru menaikkan angka ini, sehingga rangkaian animasi yang lama berhenti
-    let turn = 0;
-    let loading: Promise<Globe> | null = null;
-    let globe: Globe | null = null;
-
-    const load = () =>
-      (loading ??= import('../scripts/globe').then((m) => {
-        globe = m.createGlobe(canvas, pins, { pin: (i) => void choose(i), drag: () => explore(true) });
-        watch.observe(frame);
-        return globe;
-      }));
-
-    const show = (on: boolean) => stage.classList.toggle('is-on', on);
-    /** Mode jelajah: globe tetap tampil dan bisa diputar. */
-    function explore(on: boolean) {
-      if (on) turn++;
-      globeButton.setAttribute('aria-pressed', String(on));
-      stage.classList.toggle('is-explore', on);
-    }
 
     function pick(i: number) {
       selected = i;
       tabs.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
       infos.forEach((el, n) => (el.hidden = n !== i));
-      views.forEach((el, n) => {
-        if (n === i && !el.getAttribute('src')) el.src = el.dataset.src!;
-        el.hidden = n !== i;
-      });
+      const view = views[i]!;
+      const reveal = () => {
+        if (selected === i) views.forEach((el, n) => el.classList.toggle('is-on', n === i));
+      };
+      if (view.getAttribute('src')) return reveal();
+      // peta lama tetap tampil sampai yang baru siap, supaya tidak ada kedipan kosong
+      view.addEventListener('load', reveal, { once: true });
+      setTimeout(reveal, 2500);
+      view.src = view.dataset.src!;
     }
 
-    const closeUp = (i: number) => ({ lon: pins[i]!.lon, lat: pins[i]!.lat, zoom: CLOSE });
+    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
 
-    /** Mendekat ke kantor terpilih, lalu memperlihatkan citra satelit. */
-    async function dive(g: Globe, mine: number) {
-      if (!(await g.fly(closeUp(selected), 900)) || mine !== turn) return;
-      show(false);
-      await wait(700);
-      if (mine === turn) g.run(false);
-    }
-
-    async function choose(i: number) {
-      const from = selected;
-      explore(false);
-      const mine = ++turn;
-      pick(i);
-      if (calm()) return show(false);
-      const g = await load();
-      if (mine !== turn) return;
-      const open = stage.classList.contains('is-on');
-      if (!open) g.jump(closeUp(from));
-      g.select(i);
-      show(true);
-      if (!(await g.fly(JAVA, open ? 1300 : 800)) || mine !== turn) return;
-      await dive(g, mine);
-    }
-
-    async function toggleGlobe() {
-      if (globeButton.getAttribute('aria-pressed') === 'true') {
-        explore(false);
-        turn++;
-        show(false);
-        globe?.run(false);
-        return;
-      }
-      explore(true);
-      const mine = turn;
-      const g = await load();
-      if (mine !== turn) return;
-      g.select(selected);
-      if (!stage.classList.contains('is-on')) g.jump(closeUp(selected));
-      show(true);
-      if (calm()) g.jump(EARTH);
-      else await g.fly(EARTH, 1600);
-    }
-
-    tabs.forEach((b, i) => b.addEventListener('click', () => void choose(i)));
-    globeButton.addEventListener('click', () => void toggleGlobe());
-
-    /* pembuka: siapkan globe sedikit sebelum peta terlihat, mainkan saat sudah terlihat */
-    let played = false;
-    const prepare = new IntersectionObserver(
-      async ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        prepare.disconnect();
-        if (calm() || turn) return;
-        const g = await load();
-        if (turn) return;
-        g.jump({ lon: 40, lat: 15, zoom: 0.85 });
-        show(true);
-      },
-      { rootMargin: '600px 0px' },
-    );
-    const watch = new IntersectionObserver(
-      async ([entry]) => {
-        if (!globe) return;
-        const seen = !!entry && entry.intersectionRatio >= 0.5;
-        // di luar layar, animasi dijeda
-        if (!entry?.isIntersecting) return globe.run(false);
-        if (stage.classList.contains('is-on') && played) globe.run(true);
-        if (!seen || played || turn) return;
-        played = true;
-        const mine = ++turn;
-        const g = globe;
-        if (!(await g.fly(EARTH, 1600)) || mine !== turn) return;
-        if (!(await g.fly(JAVA, 1900)) || mine !== turn) return;
-        await wait(900);
-        if (mine === turn) await dive(g, mine);
-      },
-      { threshold: [0, 0.5] },
-    );
-    prepare.observe(frame);
-
-    document.addEventListener(
-      'astro:before-swap',
-      () => {
-        turn++;
-        prepare.disconnect();
-        watch.disconnect();
-        globe?.destroy();
-      },
-      { once: true },
-    );
+    const cover = root.querySelector<HTMLElement>('[data-map-cover]')!;
+    cover.addEventListener('click', () => (cover.hidden = true));
+    frame.addEventListener('mouseleave', () => (cover.hidden = false));
   });
 </script>

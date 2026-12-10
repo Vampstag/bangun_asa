@@ -132,10 +132,6 @@ export const id = {
   },
   map: {
     choose: 'Pilih kantor',
-    globe: 'Globe 3D',
-    globeAlt: 'Globe yang menunjukkan letak kantor Bangun Asa di Tuban dan Malang, Jawa Timur',
-    globeHint: 'Geser untuk memutar, ketuk titik untuk melihat kantor',
-    directions: 'Petunjuk arah',
     open: 'Buka di Google Maps',
     title: 'Peta Lokasi',
   },
@@ -240,6 +236,10 @@ export const id = {
         prev: 'Proyek sebelumnya',
         next: 'Proyek berikutnya',
         note: 'Foto adalah dokumentasi pengerjaan di lapangan.',
+        video: 'Video desain 3D',
+        design: 'Gambar desain 3D',
+        designNote:
+          'Foto utama adalah rumah yang sudah dibangun. Gambar dan video 3D adalah rancangannya, jadi warna dan detail bisa berbeda.',
       },
     },
     services: {

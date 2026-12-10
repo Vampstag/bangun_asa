@@ -22,6 +22,8 @@ interface RawProject {
   desc_id?: string;
   desc_en?: string;
   featured?: boolean;
+  video?: string;
+  design?: boolean;
   photos?: { image?: string; caption_id?: string; caption_en?: string }[];
 }
 
@@ -40,6 +42,10 @@ export interface ArchiveProject {
   desc: string;
   /** Foto tambahan setelah foto utama, urut seperti di CMS. */
   photos: ProjectPhoto[];
+  /** Alamat video di folder public, mis. "/video/nama.mp4". Kosong bila tidak ada. */
+  video: string;
+  /** Foto tambahan dan videonya berupa rancangan 3D, bukan dokumentasi lapangan. */
+  design: boolean;
   /** Teks jenis dan kota seperti yang diisi di CMS, mis. "Renovasi · Tuban". */
   meta: string;
   type: ProjectType;
@@ -122,6 +128,8 @@ export function getProjects(lang?: string): ArchiveProject[] {
             const img = resolveImage(ph.image);
             return img ? [{ image: img, caption: ((isEn ? ph.caption_en : '') || ph.caption_id || '').trim() }] : [];
           }),
+          video: (p.video ?? '').trim(),
+          design: p.design === true,
           meta: ((isEn ? p.meta_en : '') || metaId).trim(),
           type,
           city: metaId.split('·')[1]?.trim() ?? '',

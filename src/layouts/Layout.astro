@@ -230,13 +230,29 @@ const jsonLd = {
       import '../scripts/consent';
     </script>
     <script>
-      import { mountMotion, unmountMotion } from '../scripts/motion';
+      import { mountMotion, playMotion, unmountMotion } from '../scripts/motion';
       // Satu kali didaftarkan; berjalan di muat awal dan di setiap transisi halaman.
-      // selama layar pembuka masih tampil, animasi halaman menunggu supaya terlihat saat layar memudar
+      // Selama layar pembuka masih tampil: halaman disiapkan saat huruf pembuka sedang keluar (kerja beratnya tidak
+      // terasa), lalu animasinya baru jalan saat layar tersapu.
       document.addEventListener('astro:page-load', () => {
-        if (document.documentElement.classList.contains('is-loading'))
-          document.addEventListener('ba:intro-done', () => mountMotion(), { once: true });
-        else mountMotion();
+        if (!document.documentElement.classList.contains('is-loading')) return mountMotion();
+        const wait = new AbortController();
+        let ready = false;
+        const prepare = () => {
+          if (ready) return;
+          ready = true;
+          mountMotion(true);
+        };
+        document.addEventListener('ba:intro-prepare', prepare, { signal: wait.signal });
+        document.addEventListener(
+          'ba:intro-done',
+          () => {
+            wait.abort();
+            prepare();
+            playMotion();
+          },
+          { signal: wait.signal },
+        );
       });
       document.addEventListener('astro:before-swap', unmountMotion);
     </script>

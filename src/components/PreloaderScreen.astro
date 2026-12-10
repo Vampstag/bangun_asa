@@ -25,8 +25,13 @@ const letters = words.map((word, w) =>
     <div class="pre__foot">
       <span class="pre__mark">
         {/* dua salinan simbol: sisi kiri dan kanan atap naik bergantian */}
-        <Image src={mark} alt="" width={320} loading="eager" />
-        <Image src={mark} alt="" width={320} loading="eager" />
+        {[0, 1].map(() => (
+          <span class="pre__half">
+            <span class="pre__rise">
+              <Image src={mark} alt="" width={320} loading="eager" />
+            </span>
+          </span>
+        ))}
       </span>
       <p class="pre__word">
         {letters.map((word) => (

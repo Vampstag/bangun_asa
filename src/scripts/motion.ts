@@ -52,9 +52,15 @@ function mountAccordion(root: HTMLElement): () => void {
 
 let teardown: (() => void) | null = null;
 
-export function mountMotion() {
+/** `hold`: semuanya disiapkan tetapi belum bergerak, sampai playMotion() dipanggil (dipakai layar pembuka). */
+export function mountMotion(hold = false) {
   teardown?.();
   teardown = initMotion();
+  gsap.globalTimeline.paused(hold);
+}
+
+export function playMotion() {
+  gsap.globalTimeline.resume();
 }
 
 export function unmountMotion() {

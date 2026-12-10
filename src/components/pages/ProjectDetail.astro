@@ -33,6 +33,14 @@ const typeLabel = p.type === 'new' ? f.new : f.renovation;
 const big = async (img: ImageMetadata) => (await getImage({ src: img, width: Math.min(img.width, 1600) })).src;
 const coverFull = await big(p.image);
 const photos = await Promise.all(p.photos.map(async (ph) => ({ ...ph, full: await big(ph.image) })));
+// gambar rancangan 3D melebar semua; bingkai tegak akan memotong separuhnya
+const wide = p.design && p.photos.every((ph) => ph.image.width > ph.image.height);
+// foto yang lebih lebar dari bingkainya terpotong samping, jadi diminta lebih besar supaya tetap tajam
+const gridSizes = (img: ImageMetadata) => {
+  const k = Math.max(1, img.width / img.height / (wide ? 16 / 9 : 4 / 5));
+  const vw = (n: number) => `${Math.ceil(n * k)}vw`;
+  return `(min-width: 1101px) ${vw(30)}, (min-width: 641px) ${vw(46)}, ${vw(92)}`;
+};
 
 const facts = [
   { k: f.type, v: typeLabel },
@@ -83,10 +91,27 @@ const ask = whatsappUrl(lang, d.askText.replace('{title}', p.title).replace('{ci
           </a>
         </div>
 
+        {p.video && (
+          <div class="pd__gallery">
+            <h2 class="pd__h">{d.video}</h2>
+            {/* preload="none": video baru diunduh saat diputar */}
+            <video
+              class="pd__video"
+              src={p.video}
+              poster={photos[0]?.full ?? coverFull}
+              aria-label={`${d.video}: ${p.title}`}
+              controls
+              muted
+              playsinline
+              preload="none"
+            />
+          </div>
+        )}
+
         {photos.length > 0 && (
           <div class="pd__gallery">
-            <h2 class="pd__h">{d.gallery}</h2>
-            <ul class="pd__grid">
+            <h2 class="pd__h">{p.design ? d.design : d.gallery}</h2>
+            <ul class:list={['pd__grid', { 'pd__grid--wide': wide }]}>
               {photos.map((ph) => (
                 <li>
                   <a
@@ -98,8 +123,8 @@ const ask = whatsappUrl(lang, d.askText.replace('{title}', p.title).replace('{ci
                     <Image
                       src={ph.image}
                       alt={ph.caption || p.title}
-                      widths={[420, 640, 900]}
-                      sizes="(min-width: 1101px) 30vw, (min-width: 641px) 46vw, 92vw"
+                      widths={[420, 640, 900, 1400]}
+                      sizes={gridSizes(ph.image)}
                       loading="lazy"
                     />
                   </a>
@@ -110,7 +135,7 @@ const ask = whatsappUrl(lang, d.askText.replace('{title}', p.title).replace('{ci
           </div>
         )}
 
-        <p class="pd__note">{d.note}</p>
+        <p class="pd__note">{p.design ? d.designNote : d.note}</p>
 
         {prev && next && (
           <nav class="pd__nav" aria-label={d.back}>
@@ -253,6 +278,18 @@ const ask = whatsappUrl(lang, d.askText.replace('{title}', p.title).replace('{ci
   }
   .pd__grid a:hover img {
     transform: scale(1.04);
+  }
+  .pd__grid--wide a {
+    aspect-ratio: 16 / 9;
+  }
+  .pd__video {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    margin-top: clamp(20px, 2.4vw, 32px);
+    border-radius: var(--r-card);
+    background: var(--bg-2);
   }
   .pd__grid p {
     margin-top: 12px;

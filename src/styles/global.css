@@ -695,44 +695,30 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* explicit placement: in dev, Astro injects a <script> as the last child, which would steal :last-child */
 .ftr__loc > .map { grid-column: 4 / 13; min-width: 0; }
 .ftr__loc { margin-bottom: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line-d); }
-.map__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.map__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.map__tabs { display: flex; gap: 4px; }
 .map__tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px;
-  border: 1px solid var(--line-d); color: rgba(247, 246, 243, .8); font-size: .95rem; font-weight: 500; cursor: pointer;
-  transition: background .3s, color .3s, border-color .3s;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 99px;
+  color: rgba(247, 246, 243, .66); font-size: .85rem; cursor: pointer; transition: background .3s, color .3s;
 }
-.map__tab:hover { color: #fff; border-color: rgba(247, 246, 243, .5); }
-.map__tab[aria-pressed="true"] { background: #f7f6f3; border-color: #f7f6f3; color: #121212; }
-.map__tab svg { width: 18px; height: 18px; }
-.map__tab--globe { margin-left: auto; }
-@media (max-width: 640px) { .map__tab { padding: 0 13px; font-size: .86rem; } }
-.map__globe {
-  position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 45%, #1f1c1b, #100f0e 75%);
-  opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility 0s .7s;
-}
-.map__globe.is-on { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
-.map__globe canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.map__globe canvas:active { cursor: grabbing; }
-.map__hint {
-  position: absolute; left: 16px; right: 16px; bottom: 12px; text-align: center; font-size: .82rem;
-  color: rgba(247, 246, 243, .7); pointer-events: none; opacity: 0; transition: opacity .3s;
-}
-.map__globe.is-explore .map__hint { opacity: 1; }
+.map__tab:hover { color: #fff; }
+.map__tab[aria-pressed="true"] { background: rgba(247, 246, 243, .13); color: #fff; }
+.map__link { font-size: .85rem; color: rgba(247, 246, 243, .66); transition: color .3s; }
+.map__link:hover { color: #fff; }
+.map__link[hidden], .map__cover[hidden] { display: none; }
+.map__cover { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
 .map__frame {
   position: relative; height: clamp(320px, 36vw, 480px); overflow: hidden; border-radius: var(--r-card); background-color: #1b1918;
   background-image: linear-gradient(rgba(247, 246, 243, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(247, 246, 243, .05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+/* 70px teratas dipotong supaya kartu info bawaan Google tidak tampil; atribusi Google di bawah tetap utuh */
 .map__frame iframe {
-  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  position: absolute; left: 0; top: -70px; width: 100%; height: calc(100% + 70px); border: 0;
+  /* ganti kantor: peta baru memudar masuk di atas peta lama */
+  opacity: 0; visibility: hidden; transition: opacity 0s .5s, visibility 0s .5s;
 }
-.map__meta { margin-top: 20px; color: rgba(247, 246, 243, .78); }
-.map__info { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; }
-.map__info[hidden] { display: none; }
-.map__addr { max-width: 52ch; }
-.map__links { display: flex; gap: 24px; flex-wrap: wrap; }
-.map__links a { padding-bottom: 2px; border-bottom: 1px solid rgba(247, 246, 243, .3); transition: border-color .3s, color .3s; }
-.map__links a:hover { color: #fff; border-color: var(--red-hi); }
+.map__frame iframe.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .5s var(--ease); }
 .ftr__credit a { color: rgba(247, 246, 243, .85); border-bottom: 1px solid rgba(247, 246, 243, .3); padding-bottom: 1px; transition: color .3s, border-color .3s; }
 .ftr__credit a:hover { border-color: var(--red-hi); }
 

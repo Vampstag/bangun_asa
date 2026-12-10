@@ -29,11 +29,11 @@ export function getHome(lang?: string) {
 
   const HERO = {
     /**
-     * Video latar, dua versi di public/video/: hero-hd.mp4 (1080p, layar lebar) dan hero-sd.mp4 (720p, HP dan koneksi
-     * lambat); salah satu cukup. Tanpa file, hero otomatis memakai foto di bawah. Foto juga jadi cadangan saat video
-     * belum siap, saat reduced-motion, dan saat mode hemat data.
+     * Video latar di public/video/: hero-hd.mp4 (1080p, layar lebar), hero-sd.mp4 (720p, koneksi lambat), dan
+     * hero-tegak.mp4 (608x1080, potongan tengah untuk HP). HD atau SD wajib salah satu. Tanpa file, hero otomatis
+     * memakai foto di bawah. Foto juga jadi cadangan saat video belum siap, saat reduced-motion, dan saat mode hemat data.
      */
-    video: { hd: 'video/hero-hd.mp4', sd: 'video/hero-sd.mp4' },
+    video: { hd: 'video/hero-hd.mp4', sd: 'video/hero-sd.mp4', tall: 'video/hero-tegak.mp4' },
     image: proyek3,
     alt: h.hero.alt,
     waCta: h.hero.waCta,

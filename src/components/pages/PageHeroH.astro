@@ -19,11 +19,13 @@ interface Props {
 }
 
 const { title, lead, image, alt = '', action } = Astro.props;
+// foto melebar di bingkai tinggi terpotong samping, jadi diminta lebih besar supaya tetap tajam
+const sizes = image.width / image.height > 1.5 ? '(max-width: 900px) 220vw, 112vw' : '62vw';
 ---
 
 <section class="hh">
   <div class="hh__media" aria-hidden={alt ? undefined : 'true'}>
-    <Image src={image} alt={alt} widths={[900, 1400, 2000]} sizes="62vw" loading="eager" fetchpriority="high" />
+    <Image src={image} alt={alt} widths={[900, 1400, 2000]} sizes={sizes} loading="eager" fetchpriority="high" />
   </div>
   <div class="wrap hh__in">
     <div>

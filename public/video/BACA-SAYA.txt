@@ -3,9 +3,11 @@ VIDEO HERO
 Taruh di folder ini (nama persis):
 
   hero-hd.mp4   1920x1080, untuk layar lebar (mulai 1000 px) dengan koneksi yang cukup
-  hero-sd.mp4   1280x720, untuk HP, tablet, dan koneksi lambat
+  hero-sd.mp4   1280x720, untuk tablet mendatar dan koneksi lambat
+  hero-tegak.mp4  608x1080, untuk HP (layar tegak). Potongan tengah dari sumber, perintahnya:
+                  filter "...,fps=25,crop=608:1080", -crf 26 -maxrate 1500k. Buat ulang setiap video hero diganti.
 
-Salah satu cukup (situs memakai yang ada). Begitu ada, halaman depan otomatis memakainya sebagai latar (refresh browser).
+HD atau SD wajib salah satu (situs memakai yang ada). Begitu ada, halaman depan otomatis memakainya sebagai latar (refresh browser).
 Tanpa file, hero memakai foto proyek. Tidak perlu mengubah kode.
 
 YANG TERPASANG SEKARANG

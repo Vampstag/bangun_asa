@@ -291,7 +291,8 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
 
   const still = () => render(model.rest(camera.aspect), 1);
   model.onAsset?.(() => {
-    if (opts.still && since >= 0) still();
+    // gambar siap sebelum animasi masuk: langsung digambar sekali (kanvas masih tak terlihat)
+    if (since < 0 || opts.still) still();
   });
 
   host.append(canvas);
@@ -302,6 +303,8 @@ export function createStage(host: HTMLElement, build: (kit: Kit) => Model, opts:
   });
   ro.observe(canvas);
   resize();
+  // pemanasan: shader disusun sekarang (kanvas masih tak terlihat), supaya tidak macet saat animasi masuk dimulai
+  render(model.rest(camera.aspect), 1);
 
   return {
     enter() {
