@@ -220,9 +220,7 @@ export const id = {
       },
       proof: {
         title: 'Lebih dari 200 Rumah Telah Kami Serahterimakan',
-        text: 'Baik dari pekerjaan renovasi maupun pembangunan dari awal. Berikut sebagian rumah hasil bangun kami dan momen serah terima unit kepada pemiliknya.',
-        builtTitle: 'Hasil bangun',
-        builtAlt: 'Rumah hasil bangun Bangun Asa Konstruksi',
+        text: 'Baik dari pekerjaan renovasi maupun pembangunan dari awal. Berikut sebagian momen saat kami menyerahkan unit kepada pemiliknya.',
         handoverTitle: 'Serah terima unit',
         handoverText:
           'Beberapa momen saat tim kami menyerahkan rumah kepada pemiliknya, baik dari pekerjaan renovasi maupun pembangunan dari awal.',
@@ -530,32 +528,6 @@ export const id = {
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Proyek berikutnya', title: 'Bisa Jadi Milik Anda' },
       /** Rumah di halaman Portofolio dokumen Client's Journey yang belum punya halaman rincian (urutan: tosca, abu dan oranye, atap pelana abu-abu, coklat). */
-      showcase: [
-        {
-          title: 'Rumah Pak Efendi',
-          meta: 'Pembangunan baru · Tuban',
-          facts: '',
-          alt: 'Rumah dua lantai dengan fasad tosca dan teras terbuka hasil bangun Bangun Asa Konstruksi',
-        },
-        {
-          title: 'Rumah Pak Handik',
-          meta: 'Pembangunan baru · Blora',
-          facts: '',
-          alt: 'Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi',
-        },
-        {
-          title: 'Rumah Bu Iis',
-          meta: 'Pembangunan baru · Kuningan',
-          facts: '6 × 12,8 m · Apr – Jul 2026',
-          alt: 'Rumah satu lantai beratap pelana berwarna abu-abu dengan tangga masuk hasil bangun Bangun Asa Konstruksi',
-        },
-        {
-          title: 'Rumah Pak Resa',
-          meta: 'Pembangunan baru · Tuban',
-          facts: '6 × 8 m · Serah terima Feb 2026',
-          alt: 'Rumah satu lantai dengan panel fasad coklat dan abu-abu hasil bangun Bangun Asa Konstruksi',
-        },
-      ],
     },
     process: {
       label: 'Cara kami bekerja',

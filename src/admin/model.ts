@@ -237,27 +237,10 @@ export const SECTIONS: Section[] = [
       },
       {
         title: 'Karya terpilih',
-        desc: 'Kartu pertama diambil dari proyek yang dicentang "Tampil di beranda" di menu Proyek (foto dan judulnya diatur di sana). Empat rumah hasil bangun di bawah ini tetap dan fotonya tidak bisa diganti dari dashboard.',
+        desc: 'Kartunya diambil dari proyek yang dicentang "Tampil di beranda" di menu Proyek (foto dan judulnya diatur di sana).',
         fields: [
           text('home.work.label', 'Label'),
           text('home.work.title', 'Judul'),
-          list(
-            'home.work.showcase',
-            'Rumah hasil bangun',
-            'rumah',
-            '{title}',
-            [
-              text('title', 'Judul kartu'),
-              text('meta', 'Keterangan singkat', 'Contoh: Pembangunan baru · Malang.'),
-              text(
-                'facts',
-                'Ukuran dan waktu',
-                'Contoh: 6,5 × 10,5 m · Mar–Okt 2026. Kosongkan bila belum ada datanya.',
-              ),
-              text('alt', 'Deskripsi foto', 'Untuk pembaca layar dan Google.'),
-            ],
-            { fixed: true, hint: 'Jumlah dan fotonya tetap; hanya teksnya yang bisa diubah.' },
-          ),
           text('home.work.end.label', 'Kartu terakhir: label'),
           text('home.work.end.title', 'Kartu terakhir: judul'),
         ],

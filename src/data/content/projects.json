@@ -568,6 +568,65 @@
           "caption_en": "Plastering work in the passage"
         }
       ]
+    },
+    {
+      "title_id": "Rumah Bu Iis",
+      "title_en": "Bu Iis's House",
+      "meta_id": "Pembangunan baru · Kuningan",
+      "meta_en": "New build · Kuningan",
+      "image": "/src/assets/uploads/iis-kuningan.webp",
+      "alt_id": "Rumah satu lantai beratap pelana berwarna abu-abu dengan tangga masuk hasil bangun Bangun Asa Konstruksi",
+      "alt_en": "A grey single-storey house with a gable roof and entry steps built by Bangun Asa Konstruksi",
+      "featured": true,
+      "width": 6,
+      "length": 12.8,
+      "start": "2026-04",
+      "end": "2026-07",
+      "desc_id": "Rumah satu lantai di Kuningan dengan atap pelana, fasad abu-abu, dan tangga masuk di bagian depan.",
+      "desc_en": "A single-storey house in Kuningan with a gable roof, a grey facade, and entry steps at the front.",
+      "photos": []
+    },
+    {
+      "title_id": "Rumah Pak Resa",
+      "title_en": "Pak Resa's House",
+      "meta_id": "Pembangunan baru · Tuban",
+      "meta_en": "New build · Tuban",
+      "image": "/src/assets/uploads/resa-tuban.webp",
+      "alt_id": "Rumah satu lantai dengan panel fasad coklat dan abu-abu hasil bangun Bangun Asa Konstruksi",
+      "alt_en": "A single-storey house with brown and grey facade panels built by Bangun Asa Konstruksi",
+      "featured": true,
+      "width": 6,
+      "length": 8,
+      "end": "2026-02",
+      "desc_id": "Rumah satu lantai di Tuban dengan panel fasad berwarna coklat dan abu-abu.",
+      "desc_en": "A single-storey house in Tuban with brown and grey facade panels.",
+      "photos": []
+    },
+    {
+      "title_id": "Rumah Pak Efendi",
+      "title_en": "Pak Efendi's House",
+      "meta_id": "Pembangunan baru · Tuban",
+      "meta_en": "New build · Tuban",
+      "image": "/src/assets/uploads/proyek-5.webp",
+      "alt_id": "Rumah dua lantai dengan fasad tosca dan teras terbuka hasil bangun Bangun Asa Konstruksi",
+      "alt_en": "A two-storey house with a teal facade and open terrace built by Bangun Asa Konstruksi",
+      "featured": true,
+      "desc_id": "Rumah dua lantai di Tuban dengan fasad tosca dan teras terbuka.",
+      "desc_en": "A two-storey house in Tuban with a teal facade and an open terrace.",
+      "photos": []
+    },
+    {
+      "title_id": "Rumah Pak Handik",
+      "title_en": "Pak Handik's House",
+      "meta_id": "Pembangunan baru · Blora",
+      "meta_en": "New build · Blora",
+      "image": "/src/assets/uploads/handik-blora.webp",
+      "alt_id": "Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi",
+      "alt_en": "A two-storey grey and orange house with a glass canopy built by Bangun Asa Konstruksi",
+      "featured": true,
+      "desc_id": "Rumah dua lantai di Blora dengan fasad abu-abu dan oranye serta kanopi kaca.",
+      "desc_en": "A two-storey house in Blora with a grey and orange facade and a glass canopy.",
+      "photos": []
     }
   ]
 }

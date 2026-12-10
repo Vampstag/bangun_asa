@@ -419,12 +419,12 @@ function initMotion(): () => void {
     });
   }
 
-  /* ---------- serah terima: foto kecil naik dari bawah ke atas selama gulir, judul besar tetap di tengah ---------- */
+  /* ---------- serah terima: kolom foto naik dari bawah ke atas selama gulir, judul diam ---------- */
   const wall = $('[data-wall]');
   if (wall && !calm) {
     // desktop dan HP sama (posisi foto beda lewat CSS). HP lemah, "kurangi animasi": kisi foto biasa tanpa skrip gulir
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const tiles = $$<HTMLElement>('[data-wall-tile]', wall);
+      const cols = $$<HTMLElement>('[data-wall-col]', wall);
       wall.setAttribute('data-wall-live', '');
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -436,19 +436,19 @@ function initMotion(): () => void {
           invalidateOnRefresh: true,
         },
       });
-      tiles.forEach((t) => {
+      cols.forEach((col) => {
+        const area = () => col.parentElement!.clientHeight;
         tl.fromTo(
-          t,
-          { y: () => innerHeight * Number(t.dataset.f || 1) + 24 },
-          { y: () => -t.offsetHeight - 24, duration: Number(t.dataset.d) },
-          Number(t.dataset.s),
+          col,
+          { y: () => area() * Number(col.dataset.from) },
+          { y: () => area() * Number(col.dataset.to) - col.offsetHeight, duration: 1 },
+          0,
         );
       });
-      tl.set({}, {}, 1); // panjang garis waktu tepat 1, jadi s dan d dibaca sebagai bagian dari panjang gulir
       // HP ternyata lemah: kembali ke kisi biasa
       const release = () => {
         wall.removeAttribute('data-wall-live');
-        gsap.set(tiles, { clearProps: 'transform' });
+        gsap.set(cols, { clearProps: 'transform' });
       };
       document.addEventListener('ba:lite', release, { ...listen, once: true });
       return release;

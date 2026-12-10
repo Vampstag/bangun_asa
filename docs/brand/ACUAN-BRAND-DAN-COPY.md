@@ -49,12 +49,12 @@ jadi perlu izin dulu sebelum tayang).
 
 Testimoni di beranda diambil dari dokumen resmi "Client's Journey" (halaman "10+ Tahun Pengalaman"): delapan testimoni, ditulis dengan nama klien dan kota seperti di dokumen itu.
 Testimoni tampil tanpa foto. Foto serah terima dikumpulkan terpisah di bawah slider testimoni (bagian "Lebih dari 200 Rumah Telah Kami Serahterimakan") sebagai bukti, juga di halaman Proyek. Di halaman Proyek ada bagian
-"Lebih dari 200 rumah telah kami serahterimakan" dengan foto hasil bangun dan serah terima dari halaman Portofolio dokumen yang sama; foto serah terima
-memperlihatkan wajah pemilik rumah, jadi pastikan izinnya sudah ada. Tiga rumah di foto "Hasil bangun" bukan dari 11 proyek di daftar.
+"Lebih dari 200 rumah telah kami serahterimakan" dengan foto serah terima dari halaman Portofolio dokumen yang sama; foto itu
+memperlihatkan wajah pemilik rumah, jadi pastikan izinnya sudah ada.
 
 Dari konfirmasi klien, foto serah terima di dokumen itu: baju hijau Bu Bertha, bapak berbaju putih Pak Resa (istrinya berbaju oranye adalah proyek kedua),
 Bu Murkati, Pak Edy, Pak Dadang, Bu Indah, dan Bu Iis (foto dengan mobil oranye, tidak ditampilkan). Foto Bu Bertha dan Pak Resa dipakai di bawah testimoni mereka.
-Karya terpilih di beranda hanya menampilkan proyek yang diberi centang "Tampil di beranda" di admin (foto utama rumah jadi yang estetis): Bu Lintang dan Pak Yoga, ditambah empat rumah dari "Portofolio Hasil Bangun" (diatur di `home.work.showcase`)
+Karya terpilih di beranda hanya menampilkan proyek yang diberi centang "Tampil di beranda" di admin (foto utama rumah jadi yang estetis): Bu Lintang, Pak Yoga, Bu Iis, Pak Resa, Pak Efendi, dan Pak Handik. Empat nama terakhir baru punya satu foto; ukuran dan waktu Pak Efendi serta Pak Handik belum ada datanya.
 
 Situs sengaja tidak menandai proyek sebagai selesai atau masih berjalan. Bukti yang ada hanya foto dan penjelasan; folder serah terima (STB) hanya ada untuk
 Pak Yoga, Pak Edy, Pak Suwarno, serta pintasan STB untuk Pak Khoerul, Pak Ahsan, dan Bu Riyanti Urutan di situs otomatis dari yang terbaru (bulan terakhir, lalu bulan mulai).

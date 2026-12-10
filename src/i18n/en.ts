@@ -226,9 +226,7 @@ export const en: Dict = {
       },
       proof: {
         title: 'More Than 200 Homes Handed Over',
-        text: 'Both renovations and builds from the ground up. Here are some of the homes we built and the moments we handed them over to their owners.',
-        builtTitle: 'Finished homes',
-        builtAlt: 'A finished home built by Bangun Asa Konstruksi',
+        text: 'Both renovations and builds from the ground up. Here are some of the moments we handed homes over to their owners.',
         handoverText:
           'A few moments when our team handed the finished home over to its owners, from renovations and from-scratch builds alike.',
         handoverTitle: 'Handover',
@@ -535,32 +533,6 @@ export const en: Dict = {
       title: 'The Track Record of Projects We Have Completed',
       /** Daftar proyek ada di src/data/content/projects.json (diedit lewat CMS). */
       end: { label: 'Your next project', title: 'Could Be Yours' },
-      showcase: [
-        {
-          title: "Pak Efendi's House",
-          meta: 'New build · Tuban',
-          facts: '',
-          alt: 'Two-storey house with a turquoise facade and open terrace built by Bangun Asa Konstruksi',
-        },
-        {
-          title: "Pak Handik's House",
-          meta: 'New build · Blora',
-          facts: '',
-          alt: 'Grey and orange two-storey house with a glass canopy built by Bangun Asa Konstruksi',
-        },
-        {
-          title: "Bu Iis's House",
-          meta: 'New build · Kuningan',
-          facts: '6 × 12.8 m · Apr – Jul 2026',
-          alt: 'Single-storey grey gable-roof house with an entry staircase built by Bangun Asa Konstruksi',
-        },
-        {
-          title: "Pak Resa's House",
-          meta: 'New build · Tuban',
-          facts: '6 × 8 m · Handed over Feb 2026',
-          alt: 'Single-storey house with brown and grey facade panels built by Bangun Asa Konstruksi',
-        },
-      ],
     },
     process: {
       label: 'How we work',

@@ -14,9 +14,6 @@ import proyek1 from '../assets/real/proyek-1.webp';
 import proyek2 from '../assets/real/proyek-2.webp';
 import proyek3 from '../assets/real/proyek-3.webp';
 import proyek5 from '../assets/uploads/proyek-5.webp';
-import karyaAbuOranye from '../assets/proof/karya-abu-oranye.webp';
-import karyaPelanaAbu from '../assets/proof/karya-pelana-abu.webp';
-import karyaCoklat from '../assets/proof/karya-coklat.webp';
 import sertifikat1 from '../assets/real/sertifikat-1.webp';
 import sertifikat2 from '../assets/real/sertifikat-2.webp';
 import sertifikat3 from '../assets/real/sertifikat-3.webp';
@@ -117,12 +114,6 @@ export function getHome(lang?: string) {
         alt: p.alt,
         image: p.image,
         href: `/projects/${p.slug}`,
-      })),
-      // rumah lain dari halaman Portofolio dokumen Client's Journey (belum punya halaman rincian): kartu mengarah ke bagian bukti
-      ...[proyek5, karyaAbuOranye, karyaPelanaAbu, karyaCoklat].map((image, i) => ({
-        ...h.work.showcase[i],
-        image,
-        href: '/projects#bukti',
       })),
     ],
     end: { ...h.work.end, href: CONTACT },

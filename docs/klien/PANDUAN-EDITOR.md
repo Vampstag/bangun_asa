@@ -53,11 +53,10 @@ Aturan penting:
 - Hanya masukkan testimoni **asli**, dan pastikan pengirimnya setuju **namanya** (dan **fotonya**, kalau dipasang) ditampilkan. Tulis nama klien dengan sapaan, mis. Pak Resa atau Bu Bertha.
 - Yang tampil di situs maksimal **20 testimoni teratas**. Taruh yang terbaik di paling atas.
 
-## Foto serah terima dan bagian beranda yang tidak bisa diganti fotonya
+## Foto serah terima
 
 Testimoni di situs tampil sebagai teks dan nama klien, tanpa foto. Foto serah terima dikumpulkan terpisah di bagian **Bukti serah terima** (beranda, tepat di bawah testimoni, dan halaman Proyek).
 Teksnya diedit di menu **Beranda** → **Bukti serah terima**, tetapi fotonya tetap dan hanya bisa diganti lewat pengembang (berkas di `src/assets/proof/`).
-Hal yang sama berlaku untuk empat rumah hasil bangun di **Karya terpilih** (judulnya bisa diubah, fotonya tidak).
 Kolom **Foto dokumentasi** di menu Testimoni masih ada, tetapi dianjurkan dikosongkan. Bila diisi, pakai hanya foto asli klien itu dan yang orang di dalamnya sudah mengizinkan; jangan pakai foto stok atau foto orang lain.
 
 ## Menambah atau mengubah proyek
