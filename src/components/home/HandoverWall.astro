@@ -1,9 +1,9 @@
 ---
 /**
- * Bukti serah terima di beranda, tepat di bawah testimoni. Foto-foto naik dari bawah ke atas dalam kolom selama pengunjung menggulir;
- * tiap kolom punya kecepatan sendiri (parallax). Foto tidak saling menimpa dan tidak menutupi judul.
- * Layar lebar: judul di tengah, dua kolom di kiri dan dua di kanan. HP: judul di atas, tiga kolom di bawahnya (kolom keempat disembunyikan).
- * Gerak diatur di src/scripts/motion.ts lewat [data-wall]. Tanpa animasi ("kurangi animasi", atau JS belum jalan) tampil sebagai kisi foto biasa.
+ * Bukti serah terima di beranda, tepat di bawah testimoni. Judul besar di tengah, foto-foto naik dari bawah ke atas dalam tiga lapis kedalaman
+ * selama pengunjung menggulir (panggung menempel, gerak diatur di src/scripts/motion.ts lewat [data-wall]). Sama di desktop dan HP;
+ * HP memakai posisi dan lebar sendiri (mx, mw) supaya foto cukup besar di layar sempit.
+ * Tanpa animasi (HP lemah, "kurangi animasi", atau JS belum jalan) tampil sebagai judul lalu kisi foto biasa.
  * Foto dari dokumen "Client's Journey", ada di src/assets/proof/. Hiasan saja (alt kosong): isi buktinya ada di judul.
  */
 import { Image } from 'astro:assets';
@@ -17,66 +17,59 @@ const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/proof/*.
 const img = (name: string) => files[`/src/assets/proof/${name}.webp`]?.default;
 
 /**
- * Sebelas foto dalam empat kolom. from: posisi atas kolom saat bagian ini mulai menempel; to: posisi bawah kolom saat selesai
- * (keduanya sebagai bagian dari tinggi area foto). Beda nilai antar kolom menghasilkan kecepatan yang berbeda.
+ * Sebelas foto di tiga lapis kedalaman, supaya terasa tiga dimensi:
+ *   b (belakang): kecil, di belakang teks, naik paling pelan;
+ *   m (tengah): sedang, di belakang teks, kecepatan sedang;
+ *   f (depan): besar, di depan teks, naik paling cepat.
+ * Beda kecepatan itu menciptakan efek parallax. Tiap foto sekali lewat (tanpa foto kembar), jadi tidak pernah berantakan.
+ * x dan w: posisi kiri (%) dan lebar (vw) di layar lebar; mx dan mw: yang sama untuk HP; ar: rasio; s dan e: awal dan akhir gerak (0 sampai 1 dari panjang gulir);
+ * f: tinggi awal sebagai bagian dari tinggi layar (kurang dari 1 berarti sudah terlihat sejak awal, jadi panggung tidak kosong).
  */
-const columns = [
-  {
-    from: 0.3,
-    to: 0.55,
-    tiles: [
-      { n: 'serah-3', ar: '4/5' },
-      { n: 'hasil-1', ar: '4/5' },
-      { n: 'serah-6', ar: '1/1' },
-    ],
-  },
-  {
-    from: 0.6,
-    to: 0.8,
-    tiles: [
-      { n: 'serah-1', ar: '4/5' },
-      { n: 'serah-8', ar: '1/1' },
-      { n: 'hasil-2', ar: '4/5' },
-    ],
-  },
-  {
-    from: 0.45,
-    to: 0.65,
-    tiles: [
-      { n: 'serah-5', ar: '4/5' },
-      { n: 'hasil-3', ar: '1/1' },
-      { n: 'serah-4', ar: '3/4' },
-    ],
-  },
-  {
-    from: 0.75,
-    to: 0.7,
-    tiles: [
-      { n: 'serah-7', ar: '3/4' },
-      { n: 'serah-2', ar: '4/5' },
-    ],
-  },
+const tiles: {
+  n: string;
+  l: 'b' | 'm' | 'f';
+  x: number;
+  w: number;
+  mx: number;
+  mw: number;
+  ar: string;
+  f: number;
+  s: number;
+  e: number;
+}[] = [
+  { n: 'serah-3', l: 'f', x: 2, w: 12.5, mx: 3, mw: 34, ar: '4/5', f: 0.75, s: 0, e: 0.33 },
+  { n: 'serah-1', l: 'm', x: 17, w: 9.5, mx: 62, mw: 26, ar: '4/5', f: 0.9, s: 0, e: 0.56 },
+  { n: 'hasil-1', l: 'b', x: 6, w: 7, mx: 10, mw: 20, ar: '4/5', f: 0.55, s: 0, e: 0.6 },
+  { n: 'serah-5', l: 'f', x: 85, w: 12.5, mx: 62, mw: 34, ar: '4/5', f: 0.9, s: 0, e: 0.37 },
+  { n: 'hasil-3', l: 'b', x: 33, w: 7, mx: 40, mw: 18, ar: '1/1', f: 0.8, s: 0, e: 0.8 },
+  { n: 'serah-7', l: 'm', x: 70, w: 9.5, mx: 4, mw: 26, ar: '3/4', f: 1, s: 0.08, e: 0.66 },
+  { n: 'hasil-2', l: 'b', x: 62, w: 7, mx: 74, mw: 20, ar: '4/5', f: 1, s: 0.05, e: 0.98 },
+  { n: 'serah-8', l: 'f', x: 30, w: 11, mx: 30, mw: 32, ar: '1/1', f: 1, s: 0.25, e: 0.64 },
+  { n: 'serah-6', l: 'm', x: 41, w: 9, mx: 52, mw: 26, ar: '1/1', f: 1, s: 0.3, e: 0.9 },
+  { n: 'serah-4', l: 'f', x: 57, w: 12, mx: 8, mw: 32, ar: '3/4', f: 1, s: 0.55, e: 0.95 },
+  { n: 'serah-2', l: 'm', x: 89, w: 9, mx: 66, mw: 26, ar: '4/5', f: 1, s: 0.4, e: 1 },
 ];
-const layout = columns.map((col) => ({
-  ...col,
-  tiles: col.tiles.flatMap((t) => {
-    const image = img(t.n);
-    return image ? [{ ...t, image }] : [];
-  }),
-}));
+const layout = tiles.flatMap((t) => {
+  const image = img(t.n);
+  return image ? [{ ...t, d: +(t.e - t.s).toFixed(3), image }] : [];
+});
 ---
 
-{layout.some((col) => col.tiles.length > 0) && (
+{layout.length > 0 && (
   <section class="wall" id="bukti" data-wall>
     <div class="wall__stage">
       <div class="wall__tiles" aria-hidden="true">
-        {layout.map((col) => (
-          <div class="wall__col" data-wall-col data-from={col.from} data-to={col.to}>
-            {col.tiles.map((t) => (
-              <div class="wall__tile" style={`--ar:${t.ar}`}>
-                <Image src={t.image} alt="" widths={[240, 400]} sizes="(min-width: 901px) 13vw, 34vw" loading="lazy" />
-              </div>
-            ))}
+        {layout.map((t) => (
+          <div
+            class="wall__tile"
+            data-wall-tile
+            data-s={t.s}
+            data-d={t.d}
+            data-f={t.f}
+            data-l={t.l}
+            style={`--x:${t.x}%;--w:${t.w};--mx:${t.mx}%;--mw:${t.mw};--ar:${t.ar}`}
+          >
+            <Image src={t.image} alt="" widths={[240, 400]} sizes="(min-width: 901px) 13vw, 34vw" loading="lazy" />
           </div>
         ))}
       </div>
@@ -134,9 +127,6 @@ const layout = columns.map((col) => ({
     gap: var(--gap-card);
     margin-top: clamp(32px, 4vw, 56px);
   }
-  .wall__col {
-    display: contents;
-  }
   .wall__tile {
     overflow: hidden;
     aspect-ratio: 4 / 5;
@@ -156,7 +146,10 @@ const layout = columns.map((col) => ({
     }
   }
 
-  /* Cadangan tanpa skrip gulir: foto muncul pelan saat masuk layar lewat CSS murni bila browser mendukung. */
+  /* Cadangan tanpa skrip gulir (HP lemah, kurangi animasi): foto naik pelan saat masuk layar lewat CSS murni bila browser mendukung. */
+  .wall__tile:nth-child(3n + 2) {
+    translate: 0 clamp(14px, 4vw, 32px);
+  }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .wall:not([data-wall-live]) .wall__tile {
@@ -168,16 +161,18 @@ const layout = columns.map((col) => ({
   }
   @keyframes wall-rise {
     from {
+      transform: translateY(36px);
       opacity: 0;
     }
     to {
+      transform: none;
       opacity: 1;
     }
   }
 
-  /* dengan animasi, layar lebar: panggung menempel, judul di tengah, dua kolom foto di tiap sisi */
+  /* dengan animasi (desktop dan HP): panggung menempel, foto naik dari bawah ke atas di sisi kiri dan kanan, judul tetap di tengah */
   .wall[data-wall-live] {
-    height: 240svh;
+    height: 340svh;
     padding-block: 0;
   }
   .wall[data-wall-live] .wall__stage {
@@ -195,74 +190,48 @@ const layout = columns.map((col) => ({
     margin: 0;
     pointer-events: none;
   }
-  .wall[data-wall-live] .wall__col {
+  .wall[data-wall-live] .wall__tile {
     position: absolute;
     top: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12svh;
-    width: 11vw;
-    will-change: transform;
-  }
-  .wall[data-wall-live] .wall__col:nth-child(1) {
-    left: 3%;
-  }
-  .wall[data-wall-live] .wall__col:nth-child(2) {
-    left: 16%;
-  }
-  .wall[data-wall-live] .wall__col:nth-child(3) {
-    right: 16%;
-  }
-  .wall[data-wall-live] .wall__col:nth-child(4) {
-    right: 3%;
-  }
-  .wall[data-wall-live] .wall__tile {
-    flex: none;
+    left: var(--x);
     aspect-ratio: var(--ar, 4 / 5);
+    width: calc(var(--w) * 1vw);
+    translate: none;
+    will-change: transform;
+    transform: translateY(110svh);
+  }
+  /* kedalaman: semua foto pekat, jarak terbaca dari ukuran, kecepatan, dan urutan tumpuk. Belakang dan tengah di bawah teks, depan di atas teks */
+  .wall[data-wall-live] .wall__tile[data-l='b'] {
+    z-index: 0;
+  }
+  .wall[data-wall-live] .wall__tile[data-l='m'] {
+    z-index: 1;
+  }
+  .wall[data-wall-live] .wall__tile[data-l='f'] {
+    z-index: 3;
+    box-shadow: 0 18px 40px -26px rgba(18, 18, 18, 0.35);
+  }
+  /* teks tetap terbaca saat foto pekat lewat di belakangnya */
+  .wall[data-wall-live] :is(.wall__title, .wall__lead) {
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 8px var(--bg);
   }
   .wall[data-wall-live] .wall__copy {
     justify-self: center;
-    width: min(42vw, 760px);
+    width: min(46vw, 760px);
   }
-  /* HP: judul di atas, tiga kolom foto bergerak di ruang bawahnya */
+  /* HP: foto lebih besar, di posisi sendiri; teks memakai hampir seluruh lebar layar */
   @media (max-width: 900px) {
     .wall[data-wall-live] {
-      height: 220svh;
+      height: 320svh;
     }
-    .wall[data-wall-live] .wall__stage {
-      display: flex;
-      padding-top: 88px; /* tinggi header + napas */
+    .wall[data-wall-live] .wall__tile {
+      left: var(--mx);
+      width: calc(var(--mw) * 1vw);
     }
     .wall[data-wall-live] .wall__copy {
-      width: auto;
-      padding-inline: var(--gut);
-    }
-    .wall[data-wall-live] .wall__tiles {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      min-height: 0;
-      margin-top: 20px;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px);
-      mask-image: linear-gradient(to bottom, transparent, #000 32px);
-    }
-    .wall[data-wall-live] .wall__col {
-      --col: calc((100% - 2 * var(--gut) - 16px) / 3);
-      gap: 8px;
-      width: var(--col);
-    }
-    .wall[data-wall-live] .wall__col:nth-child(1) {
-      left: var(--gut);
-    }
-    .wall[data-wall-live] .wall__col:nth-child(2) {
-      left: calc(var(--gut) + var(--col) + 8px);
-    }
-    .wall[data-wall-live] .wall__col:nth-child(3) {
-      right: var(--gut);
-    }
-    .wall[data-wall-live] .wall__col:nth-child(4) {
-      display: none;
+      width: min(88vw, 520px);
     }
   }
 </style>

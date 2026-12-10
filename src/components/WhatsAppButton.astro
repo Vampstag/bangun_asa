@@ -5,13 +5,13 @@ import { t } from '../i18n';
 const lang = langOf(Astro.url.pathname);
 const d = t(lang);
 const ui = d.ui;
-// mode giliran: tombol langsung membuka WhatsApp (sekali ketuk); nomornya ditentukan leads.ts
-const rotate = SITE.contact.waMode === 'giliran';
+// lebih dari satu CS aktif: tombol melayang selalu membuka pilihan CS (permintaan klien). Cuma satu: langsung ke WhatsApp.
+const choose = SITE.contact.phones.length > 1;
 ---
 
 <aside aria-label={ui.quickContact}>
-  <!-- Tombol melayang. Di HP tidak ada tombol permanen (hero, menu, dan bagian kontak sudah punya tombol WhatsApp); hanya mode "pilih CS" yang tetap memakainya. -->
-  {rotate ? (
+  <!-- Tombol melayang, tampil di desktop dan HP selama ada lebih dari satu CS untuk dipilih. -->
+  {!choose ? (
     <a class="wa" href={whatsappUrl(lang)} target="_blank" rel="noopener" aria-label={ui.chatWhatsAppAria} data-wa-pill>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -47,7 +47,7 @@ const rotate = SITE.contact.waMode === 'giliran';
     </button>
   )}
 
-  {!rotate && (
+  {choose && (
     <div class="wa-pop" id="wa-pop" data-wa-fixed role="group" aria-label={ui.chatWhatsApp} inert data-wa-pop>
       <p class="wa-pop__h">{ui.chooseCs}</p>
       {SITE.contact.phones.map((p) => (

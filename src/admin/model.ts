@@ -686,7 +686,7 @@ export const SECTIONS: Section[] = [
             t: 'select',
             k: 'wa_mode',
             label: 'Cara kerja tombol WhatsApp',
-            hint: 'Giliran: tiap pengunjung baru mendapat satu CS secara acak merata dan tetap ke CS yang sama selama 30 hari.',
+            hint: 'Giliran: tiap pengunjung baru mendapat satu CS secara acak merata dan tetap ke CS yang sama selama 30 hari. Tombol WhatsApp melayang di pojok selalu menampilkan pilihan semua CS aktif.',
             options: [
               { v: 'giliran', l: 'Giliran otomatis ke CS yang aktif' },
               { v: 'pilih', l: 'Pengunjung memilih CS sendiri' },

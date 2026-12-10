@@ -1347,7 +1347,7 @@ html.lb-open { background: #070606; }
 }
 
 @media (max-width: 900px) {
-  /* HP: tanpa tombol melayang permanen (menutupi isi); hero, menu, dan bagian kontak sudah punya tombol WhatsApp */
+  /* HP: tombol melayang versi tautan langsung disembunyikan (menutupi isi); versi pilihan CS tetap tampil */
   .wa[href] { display: none; }
   .wa-pop { left: 14px; right: 14px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom)); }
   .ftr { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
@@ -1398,7 +1398,9 @@ html.lb-open { background: #070606; }
 
   /* proses: model 3D menempel di bawah header dan ikut tahap yang sedang dibaca */
   .proc__side { display: contents; }
-  .proc__model { position: sticky; top: 74px; z-index: 5; margin: 20px calc(var(--gut) * -1) 0; padding: 4px var(--gut) 12px; background: var(--bg); box-shadow: 0 14px 18px -16px rgba(18, 18, 18, .35); }
+  .proc__model { position: sticky; top: 74px; z-index: 5; margin: 20px calc(var(--gut) * -1) 0; padding: 4px var(--gut) 12px; background: var(--bg); }
+  /* tanpa bayangan: teks yang lewat di bawah panel memudar ke warna latar, jadi panel terasa satu bidang dengan halaman */
+  .proc__model::after { content: ""; position: absolute; inset: 100% 0 auto; height: 40px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
   /* header sedang menepi: visual yang menempel naik ke tepi atas, tanpa celah di atasnya */
   .proc__model { transition: top .5s var(--ease); }
   html[data-hdr-hidden] .proc__model { top: 0; }
