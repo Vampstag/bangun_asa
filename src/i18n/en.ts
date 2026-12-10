@@ -289,7 +289,7 @@ export const en: Dict = {
       lead: 'Bangun Asa Konstruksi is a construction company founded on the belief that every building has a story behind it.',
       story: [
         'That is why we build to create *living spaces*, places where everyone can build *hope and a better future*. The structure is the means.',
-        'With more than 10 years of experience, Bangun Asa Konstruksi has been trusted with more than 200 projects and clients across many construction needs, from homes and renovations to commercial buildings. That experience keeps strengthening our commitment to professional, transparent, and responsible construction services.',
+        'Backed by a team with more than 10 years of experience, Bangun Asa Konstruksi has been trusted with more than 200 projects and clients across many construction needs, from homes and renovations to commercial buildings. That experience keeps strengthening our commitment to professional, transparent, and responsible construction services.',
         'Through a measured way of working, open communication, and consistent quality standards, we aim to be a *trusted partner* at every step of construction, from the planning stage until the building is ready to use.',
       ],
       trio: [
@@ -298,7 +298,7 @@ export const en: Dict = {
         { k: 'Commercial building', t: 'Where a business begins to grow.' },
       ],
       facts: [
-        { n: '10', s: '+', t: 'Years of experience' },
+        { n: '10', s: '+', t: 'Years of team experience' },
         { n: '200', s: '+', t: 'Projects and clients' },
       ],
       vmLabel: 'Vision and mission',
@@ -537,27 +537,27 @@ export const en: Dict = {
       end: { label: 'Your next project', title: 'Could Be Yours' },
       showcase: [
         {
-          title: 'Two-Storey House, Turquoise Facade',
-          meta: 'Completed build',
+          title: "Pak Efendi's House",
+          meta: 'New build · Tuban',
           facts: '',
           alt: 'Two-storey house with a turquoise facade and open terrace built by Bangun Asa Konstruksi',
         },
         {
-          title: 'Two-Storey House, Grey and Orange',
-          meta: 'Completed build',
+          title: "Pak Handik's House",
+          meta: 'New build · Blora',
           facts: '',
           alt: 'Grey and orange two-storey house with a glass canopy built by Bangun Asa Konstruksi',
         },
         {
-          title: 'Grey Gable-Roof House',
-          meta: 'Completed build',
-          facts: '',
+          title: "Bu Iis's House",
+          meta: 'New build · Kuningan',
+          facts: '6 × 12.8 m · Apr – Jul 2026',
           alt: 'Single-storey grey gable-roof house with an entry staircase built by Bangun Asa Konstruksi',
         },
         {
-          title: 'Brown and Grey Panel House',
-          meta: 'Completed build',
-          facts: '',
+          title: "Pak Resa's House",
+          meta: 'New build · Tuban',
+          facts: '6 × 8 m · Handed over Feb 2026',
           alt: 'Single-storey house with brown and grey facade panels built by Bangun Asa Konstruksi',
         },
       ],

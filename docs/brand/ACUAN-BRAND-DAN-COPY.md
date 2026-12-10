@@ -40,15 +40,15 @@ waktu pengerjaan dari tanggal foto lapangan paling awal dan paling akhir.
 | Bu Bertha | Gresik | Baru | belum pasti | Nov 2025–Mar 2026 | Peletakan batu pertama 29 Nov–1 Des 2025 (dari data EXIF; tanggal file di folder itu menyesatkan karena hasil salinan Juli 2026). Hanya ada gambar lama; foto terakhir 2 Mar 2026 di tahap rangka atap |
 | Pak Dadang | Tuban | Renovasi | 6 × 12 | Apr–Mei 2026 | Gambar kerja memakai kop proyek lain (Ahsana), ukuran dari denah itu |
 
-Tidak dipakai: **Bu Iis (Kuningan, Jawa Barat)** karena di luar wilayah layanan hasil revisi klien, **Pak Resa (Tuban)** karena baru ada render 3D, dan
+Tidak masuk daftar proyek: **Bu Iis (Kuningan)** (tampil sebagai kartu "Hasil bangun"), **Pak Resa (Tuban)** karena baru ada render 3D, dan
 **Bu Mur (Tuban)** karena tidak ada foto. Jenis proyek (baru atau renovasi) disimpulkan dari foto dan nama gambar kerja, jadi perlu dikonfirmasi tim.
 Sebagian besar foto masih tahap pengerjaan; ganti dengan foto serah terima saat tersedia (folder "Serah Terima Bangunan" berisi foto yang memperlihatkan wajah klien,
 jadi perlu izin dulu sebelum tayang).
 
-**Revisi klien 10 Desember 2026:** testimoni Pak Yopi dihapus atas permintaan klien, dan enam testimoni baru dari `Testimoni Klien.docx` dipasang (Pak Alif Lamongan, Bu Riyanti, Pak Ahsan, Pak Arma, Pak Edy, Pak Dadang), total 13. Testimoni Bu Iis ada di dokumen itu tetapi belum dipasang (Kuningan, di luar wilayah layanan; menunggu keputusan). Struktur tim dicocokkan dengan bagan baru (`IMG_6955.PNG`): 14 nama sama. Empat kartu fasad "Hasil bangun" kini punya kolom ukuran dan waktu, menunggu data dari klien.
+**Revisi klien 10 Desember 2026:** testimoni Pak Yopi dihapus atas permintaan klien, dan enam testimoni baru dari `Testimoni Klien.docx` dipasang (Pak Alif Lamongan, Bu Riyanti, Pak Ahsan, Pak Arma, Pak Edy, Pak Dadang), Testimoni Bu Iis (Kuningan) ikut dipasang atas keputusan pemilik situs, total 14. Klaim "lebih dari 10 tahun" adalah pengalaman tim; perusahaan berdiri 2024. Struktur tim dicocokkan dengan bagan baru (`IMG_6955.PNG`): 14 nama sama. Empat kartu fasad "Hasil bangun" diberi nama pemilik: tosca = Pak Efendi (Tuban), abu-oranye = Pak Handik (Blora), atap pelana = Bu Iis (Kuningan, 6 × 12,8 m, Apr sampai Jul 2026), coklat = Pak Resa (Tuban, 6 × 8 m, serah terima Feb 2026). Ukuran dan waktu Pak Efendi dan Pak Handik belum ada datanya.
 
 Testimoni di beranda diambil dari dokumen resmi "Client's Journey" (halaman "10+ Tahun Pengalaman"): delapan testimoni, ditulis dengan nama klien dan kota seperti di dokumen itu.
-Testimoni Bu Iis (Kuningan) tidak dipakai karena di luar wilayah layanan. Testimoni tampil tanpa foto. Foto serah terima dikumpulkan terpisah di bawah slider testimoni (bagian "Lebih dari 200 Rumah Telah Kami Serahterimakan") sebagai bukti, juga di halaman Proyek. Di halaman Proyek ada bagian
+Testimoni tampil tanpa foto. Foto serah terima dikumpulkan terpisah di bawah slider testimoni (bagian "Lebih dari 200 Rumah Telah Kami Serahterimakan") sebagai bukti, juga di halaman Proyek. Di halaman Proyek ada bagian
 "Lebih dari 200 rumah telah kami serahterimakan" dengan foto hasil bangun dan serah terima dari halaman Portofolio dokumen yang sama; foto serah terima
 memperlihatkan wajah pemilik rumah, jadi pastikan izinnya sudah ada. Tiga rumah di foto "Hasil bangun" bukan dari 11 proyek di daftar.
 

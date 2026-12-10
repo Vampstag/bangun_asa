@@ -283,7 +283,7 @@ export const id = {
       lead: 'Bangun Asa Konstruksi adalah perusahaan jasa konstruksi yang hadir dengan keyakinan bahwa setiap bangunan memiliki cerita di baliknya.',
       story: [
         'Karena itu, kami membangun untuk menghadirkan *ruang hidup*, tempat setiap orang membangun *harapan dan masa depan yang lebih baik*. Struktur adalah sarananya.',
-        'Berpengalaman lebih dari 10 tahun, Bangun Asa Konstruksi telah dipercaya menangani lebih dari 200 proyek dan klien dari berbagai kebutuhan pembangunan, mulai dari rumah tinggal, renovasi, hingga bangunan komersial. Pengalaman tersebut terus menguatkan komitmen kami untuk menghadirkan layanan konstruksi yang profesional, transparan, dan bertanggung jawab.',
+        'Dengan tim berpengalaman lebih dari 10 tahun, Bangun Asa Konstruksi telah dipercaya menangani lebih dari 200 proyek dan klien dari berbagai kebutuhan pembangunan, mulai dari rumah tinggal, renovasi, hingga bangunan komersial. Pengalaman tersebut terus menguatkan komitmen kami untuk menghadirkan layanan konstruksi yang profesional, transparan, dan bertanggung jawab.',
         'Melalui sistem kerja yang terukur, komunikasi yang terbuka, serta standar kualitas yang konsisten, kami berupaya menjadi *mitra terpercaya* dalam setiap perjalanan pembangunan, mulai dari tahap perencanaan hingga bangunan siap digunakan.',
       ],
       trio: [
@@ -292,7 +292,7 @@ export const id = {
         { k: 'Bangunan komersial', t: 'Awal berkembangnya sebuah usaha.' },
       ],
       facts: [
-        { n: '10', s: '+', t: 'Tahun pengalaman' },
+        { n: '10', s: '+', t: 'Tahun pengalaman tim' },
         { n: '200', s: '+', t: 'Proyek dan klien' },
       ],
       vmLabel: 'Visi dan misi',
@@ -532,27 +532,27 @@ export const id = {
       /** Rumah di halaman Portofolio dokumen Client's Journey yang belum punya halaman rincian (urutan: tosca, abu dan oranye, atap pelana abu-abu, coklat). */
       showcase: [
         {
-          title: 'Rumah Dua Lantai Fasad Tosca',
-          meta: 'Hasil bangun',
+          title: 'Rumah Pak Efendi',
+          meta: 'Pembangunan baru · Tuban',
           facts: '',
           alt: 'Rumah dua lantai dengan fasad tosca dan teras terbuka hasil bangun Bangun Asa Konstruksi',
         },
         {
-          title: 'Rumah Dua Lantai Abu dan Oranye',
-          meta: 'Hasil bangun',
+          title: 'Rumah Pak Handik',
+          meta: 'Pembangunan baru · Blora',
           facts: '',
           alt: 'Rumah dua lantai berwarna abu-abu dan oranye dengan kanopi kaca hasil bangun Bangun Asa Konstruksi',
         },
         {
-          title: 'Rumah Atap Pelana Abu-abu',
-          meta: 'Hasil bangun',
-          facts: '',
+          title: 'Rumah Bu Iis',
+          meta: 'Pembangunan baru · Kuningan',
+          facts: '6 × 12,8 m · Apr – Jul 2026',
           alt: 'Rumah satu lantai beratap pelana berwarna abu-abu dengan tangga masuk hasil bangun Bangun Asa Konstruksi',
         },
         {
-          title: 'Rumah Panel Coklat dan Abu',
-          meta: 'Hasil bangun',
-          facts: '',
+          title: 'Rumah Pak Resa',
+          meta: 'Pembangunan baru · Tuban',
+          facts: '6 × 8 m · Serah terima Feb 2026',
           alt: 'Rumah satu lantai dengan panel fasad coklat dan abu-abu hasil bangun Bangun Asa Konstruksi',
         },
       ],
