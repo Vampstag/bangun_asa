@@ -12,7 +12,7 @@ export const id = {
     slogan: 'Membangun Asa Menjadi Nyata',
     description:
       'Jasa pembangunan unit baru dan renovasi, dari rumah tinggal hingga bangunan komersial, di Tuban dan Malang, Jawa Timur. Dipercaya 200+ klien, proses transparan.',
-    areaServed: ['Jawa Timur', 'Jawa Tengah'],
+    areaServed: ['Jawa Timur', 'Jawa Tengah', 'Surabaya', 'Kediri'],
   },
   nav: [
     { label: 'Beranda', href: '/' },
@@ -439,7 +439,7 @@ export const id = {
           },
           {
             title: 'Jangkauan Proyek yang Luas',
-            text: 'Mayoritas proyek kami berada di Jawa Timur, namun Bangun Asa juga dipercaya mengerjakan berbagai proyek di Jawa Tengah. Dengan sistem kerja yang terstruktur dan koordinasi yang baik, kami siap menghadirkan layanan konstruksi profesional di berbagai lokasi.',
+            text: 'Mayoritas proyek kami berada di Jawa Timur, termasuk Tuban, Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, dan Malang. Bangun Asa juga dipercaya mengerjakan berbagai proyek di Jawa Tengah. Dengan sistem kerja yang terstruktur dan koordinasi yang baik, kami siap menghadirkan layanan konstruksi profesional di berbagai lokasi.',
           },
           {
             title: 'Dipercaya oleh 200+ Klien',
@@ -470,7 +470,7 @@ export const id = {
           text: 'Arsitek, estimator, pengawas lapangan, dan tenaga konstruksi bekerja dalam satu sistem, jadi hasilnya konsisten di setiap tahap.',
         },
         {
-          text: 'Mayoritas proyek di Jawa Timur, dan kami juga dipercaya di Jawa Tengah, dengan koordinasi yang terstruktur di setiap lokasi.',
+          text: 'Mayoritas proyek di Jawa Timur, termasuk Surabaya, Kediri, dan Malang. Kami juga dipercaya di Jawa Tengah, dengan koordinasi yang terstruktur di setiap lokasi.',
         },
         {
           text: 'Sejak 2024, lebih dari 200 klien mempercayakan rumah tinggal, renovasi, dan bangunan komersial kepada kami.',
@@ -573,6 +573,10 @@ export const id = {
       label: 'Tim',
       title: 'Orang-orang di Balik Setiap Bangunan',
       lead: 'Arsitek, estimator, pengawas lapangan, dan tenaga konstruksi bekerja satu tim, supaya setiap tahap berjalan lancar dan terkoordinasi.',
+      architect: {
+        title: 'Tim Arsitek Profesional Skala Nasional',
+        text: 'Tim arsitek kami siap membantu Anda mewujudkan fasad dan denah rumah yang sesuai dengan kebutuhan, selera, dan impian Anda. Lewat konsultasi yang personal, terarah, dan menyenangkan, kami memastikan setiap detail desain mencerminkan hunian yang ideal dan nyaman untuk Anda.',
+      },
       members: [
         { name: 'Pandu Ario Pratanu, S.T.', role: 'General Manager' },
         { name: 'Mu’tashimuddin', role: 'Project Manager dan Supervisor Pra Produksi' },
@@ -622,7 +626,7 @@ export const id = {
         },
         {
           q: 'Wilayah mana saja yang dilayani Bangun Asa Konstruksi?',
-          a: 'Sebagian besar proyek kami di Jawa Timur, dan kami juga mengerjakan proyek di Jawa Tengah. Lokasi Anda di luar itu? Ceritakan saja ke tim kami, kami coba carikan jalannya.',
+          a: 'Sebagian besar proyek kami di Jawa Timur, seperti Tuban, Surabaya, Kediri, dan Malang. Kami juga mengerjakan proyek di Jawa Tengah. Lokasi Anda di luar itu? Ceritakan saja ke tim kami, kami coba carikan jalannya.',
         },
         {
           q: 'Mengapa perencanaan sejak awal itu penting?',

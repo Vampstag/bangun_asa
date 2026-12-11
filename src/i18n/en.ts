@@ -12,7 +12,7 @@ export const en: Dict = {
     slogan: 'Building Hope Into Reality',
     description:
       'New builds and renovations, from homes to commercial buildings, in Tuban and Malang, East Java. Trusted by 200+ clients, with a transparent process.',
-    areaServed: ['East Java', 'Central Java'],
+    areaServed: ['East Java', 'Central Java', 'Surabaya', 'Kediri'],
   },
   nav: [
     { label: 'Home', href: '/' },
@@ -445,7 +445,7 @@ export const en: Dict = {
           },
           {
             title: 'A Wide Project Reach',
-            text: 'Most of our projects are in East Java, but Bangun Asa is also trusted with projects in Central Java. With a structured way of working and good coordination, we are ready to deliver professional construction services across many locations.',
+            text: 'Most of our projects are in East Java, including Tuban, Lamongan, Gresik, Bojonegoro, Surabaya, Kediri, and Malang. Bangun Asa is also trusted with projects in Central Java. With a structured way of working and good coordination, we are ready to deliver professional construction services across many locations.',
           },
           {
             title: 'Trusted by 200+ Clients',
@@ -476,7 +476,7 @@ export const en: Dict = {
           text: 'Architects, estimators, site supervisors, and construction workers operate as one system, so results stay consistent at every stage.',
         },
         {
-          text: 'Most of our projects are in East Java, and we are also trusted in Central Java, with structured coordination at every site.',
+          text: 'Most of our projects are in East Java, including Surabaya, Kediri, and Malang. We are also trusted in Central Java, with structured coordination at every site.',
         },
         {
           text: 'Since 2024, more than 200 clients have entrusted us with homes, renovations, and commercial buildings.',
@@ -578,6 +578,10 @@ export const en: Dict = {
       label: 'Team',
       title: 'The People Behind Every Building',
       lead: 'Architects, estimators, site supervisors, and construction crews work as one team, so every stage runs smoothly and in step.',
+      architect: {
+        title: 'A National-Scale Team of Professional Architects',
+        text: 'Our architects help you shape a facade and floor plan that match your needs, taste, and dreams. Through personal, focused, and enjoyable consultations, we make sure every design detail reflects a home that is ideal and comfortable for you.',
+      },
       members: [
         { name: 'Pandu Ario Pratanu, S.T.', role: 'General Manager' },
         { name: 'Mu’tashimuddin', role: 'Project Manager and Pre-Production Supervisor' },
@@ -627,7 +631,7 @@ export const en: Dict = {
         },
         {
           q: 'Which areas does Bangun Asa Konstruksi serve?',
-          a: 'Most of our projects are in East Java, and we also take on projects in Central Java. Located elsewhere? Just tell our team and we will see what we can do.',
+          a: 'Most of our projects are in East Java, in places like Tuban, Surabaya, Kediri, and Malang. We also take on projects in Central Java. Located elsewhere? Just tell our team and we will see what we can do.',
         },
         {
           q: 'Why does early planning matter?',

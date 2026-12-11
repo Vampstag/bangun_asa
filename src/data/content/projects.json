@@ -712,6 +712,58 @@
           "caption_en": "Upstairs balcony."
         }
       ]
+    },
+    {
+      "title_id": "Rumah Pak Sapuan",
+      "title_en": "Pak Sapuan's House",
+      "meta_id": "Pembangunan baru · Tuban",
+      "meta_en": "New build · Tuban",
+      "image": "/src/assets/uploads/sapuan-tuban.webp",
+      "alt_id": "Rumah satu lantai Pak Sapuan di Tuban dengan atap pelana tinggi berpapan putih dan jendela berbingkai hitam",
+      "alt_en": "Pak Sapuan's single-storey house in Tuban with a tall white-clad gable and black-framed windows",
+      "featured": true,
+      "desc_id": "Rumah satu lantai di Tuban dengan atap pelana tinggi berlapis papan putih, jendela berbingkai hitam, dinding bata ekspos, carport, dan taman depan.",
+      "desc_en": "A single-storey house in Tuban with a tall gable in white cladding, black-framed windows, an exposed brick wall, a carport, and a front garden.",
+      "photos": []
+    },
+    {
+      "title_id": "Rumah Bu Anggia",
+      "title_en": "Bu Anggia's House",
+      "meta_id": "Pembangunan baru · Bojonegoro",
+      "meta_en": "New build · Bojonegoro",
+      "image": "/src/assets/uploads/anggia-bojonegoro.webp",
+      "alt_id": "Rumah satu lantai Bu Anggia di Bojonegoro dengan dua atap pelana dan aksen papan warna tosca",
+      "alt_en": "Bu Anggia's single-storey house in Bojonegoro with twin gables and turquoise cladding",
+      "featured": true,
+      "desc_id": "Rumah satu lantai di Bojonegoro dengan dua atap pelana, aksen papan warna tosca, jendela berbingkai putih, dan kanopi carport di samping teras.",
+      "desc_en": "A single-storey house in Bojonegoro with twin gables, turquoise cladding, white-framed windows, and a carport canopy beside the porch.",
+      "photos": []
+    },
+    {
+      "title_id": "Rumah Pak Sutopo",
+      "title_en": "Pak Sutopo's House",
+      "meta_id": "Pembangunan baru · Jakarta",
+      "meta_en": "New build · Jakarta",
+      "image": "/src/assets/uploads/sutopo-jakarta.webp",
+      "alt_id": "Rumah satu lantai Pak Sutopo di Jakarta dengan fasad bermotif kayu dan batu alam serta teras berpilar",
+      "alt_en": "Pak Sutopo's single-storey house in Jakarta with wood-look and stone facade panels and a pillared porch",
+      "featured": true,
+      "desc_id": "Rumah satu lantai di Jakarta dengan atap limasan, fasad bermotif kayu dan batu alam, teras berpilar, dan pagar besi berpanel kayu.",
+      "desc_en": "A single-storey house in Jakarta with a hip roof, wood-look and natural stone facade, a pillared porch, and a steel gate with wooden panels.",
+      "photos": []
+    },
+    {
+      "title_id": "Renovasi Rumah Bu Wahyu",
+      "title_en": "Bu Wahyu's House Renovation",
+      "meta_id": "Renovasi · Tuban",
+      "meta_en": "Renovation · Tuban",
+      "image": "/src/assets/uploads/wahyu-tuban.webp",
+      "alt_id": "Carport beratap dan teras rumah Bu Wahyu di Tuban setelah renovasi, dengan dinding roster dan pintu kayu",
+      "alt_en": "Covered carport and porch of Bu Wahyu's house in Tuban after renovation, with a breeze-block wall and wooden door",
+      "featured": false,
+      "desc_id": "Renovasi rumah satu lantai di Tuban. Hasilnya carport luas beratap di depan rumah, lantai paving, dinding roster, dan teras dengan pintu kayu.",
+      "desc_en": "A renovation of a single-storey house in Tuban. The result is a wide covered carport in front, paving, a breeze-block wall, and a porch with a wooden door.",
+      "photos": []
     }
   ]
 }

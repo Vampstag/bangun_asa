@@ -275,6 +275,8 @@ export const SECTIONS: Section[] = [
           text('home.team.label', 'Label'),
           text('home.team.title', 'Judul'),
           area('home.team.lead', 'Kalimat pengantar'),
+          text('home.team.architect.title', 'Judul tim arsitek'),
+          area('home.team.architect.text', 'Penjelasan tim arsitek'),
           list(
             'home.team.members',
             'Anggota tim',

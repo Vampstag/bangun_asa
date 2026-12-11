@@ -11,9 +11,11 @@ const { TEAM } = getHome(langOf(Astro.url.pathname));
     <SectionHead label={TEAM.label} title={TEAM.title} />
 
     <div class="split team__body">
-      <p class="team__lead" data-reveal>
-        {TEAM.lead}
-      </p>
+      <div class="team__intro" data-reveal>
+        <p class="team__lead">{TEAM.lead}</p>
+        <h3 class="team__arch">{TEAM.architect.title}</h3>
+        <p class="team__lead">{TEAM.architect.text}</p>
+      </div>
       <ul class="team__list">
         {TEAM.members.map((m) => (
           <li data-reveal>
