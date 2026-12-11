@@ -1,0 +1,54 @@
+VIDEO HERO
+==========
+Taruh di folder ini (nama persis):
+
+  hero-hd.mp4   1920x1080, untuk layar lebar (mulai 1000 px) dengan koneksi yang cukup
+  hero-sd.mp4   1280x720, untuk tablet mendatar dan koneksi lambat
+  hero-tegak.mp4  608x1080, untuk HP (layar tegak). Potongan tengah dari sumber, perintahnya:
+                  filter "...,fps=25,crop=608:1080", -crf 26 -maxrate 1500k. Buat ulang setiap video hero diganti.
+
+HD atau SD wajib salah satu (situs memakai yang ada). Begitu ada, halaman depan otomatis memakainya sebagai latar (refresh browser).
+Tanpa file, hero memakai foto proyek. Tidak perlu mengubah kode.
+
+YANG TERPASANG SEKARANG
+Video revisi, dikompres dari sumber 1920x1080 (43 MB, 50 fps, 36,8 detik; sudah dipangkas menjadi 23,8 detik) yang disimpan di
+docs/sumber-klien/hero-video-sumber-asli.mp4 (tidak ikut ke GitHub). HD: H.264, tanpa audio, 25 fps. SD: H.264, tanpa audio, 25 fps (hanya untuk HP dan koneksi lambat), atom "moov" di depan (faststart) supaya mulai diputar sebelum selesai diunduh.
+
+  hero-hd.mp4   1920x1080   ~1,9 Mbps    5,5 MB   25 fps, 23,8 detik (dikompres ulang 8 Des 2026 dari versi 9,3 MB; kemiripan SSIM 0,977)
+  hero-sd.mp4   1280x720    ~1,0 Mbps    3,4 MB   25 fps (setengah dari sumber, gerak tetap mulus)   crf 27, batas 1,3 Mbps
+
+Diukur pada semua frame terhadap sumber (versi SD dibandingkan setelah diperbesar ke 1080p); makin tinggi makin dekat.
+Dikompres dengan ffmpeg (x264, preset veryslow, dua kali proses).
+
+Potongan gambar denah yang berwatermark "La Structures" sudah dibuang dari video ini (dicek pada tiap setengah detik, tanpa watermark terlihat).
+Klip lainnya adalah rekaman lapangan; pastikan lisensinya bila berasal dari stok.
+
+Catatan ekspor: sebagian besar potongan aslinya sekitar 24-32 gambar per detik lalu diekspor di 50 fps. Untuk revisi
+berikutnya, ekspor dengan frame rate yang sama dengan rekaman (mis. 25 atau 30 fps) supaya gerak paling rata.
+
+Menghemat data
+- Memperpendek video paling efektif: 20 detik saja sudah memangkas ukuran sekitar 45%.
+- Naikkan kualitas lagi: bitrate HD 4,5 Mbps (42,0 dB, ~19 MB), tapi sebanding dengan beban unduh yang jauh lebih besar.
+
+Spesifikasi untuk video pengganti
+- Tanpa suara. Dibuat bisa diulang mulus (loop). 30 fps (atau samakan dengan sumber; jangan ubah frame rate saat kompres).
+- Komposisi: area teks (kiri bawah) sebaiknya tidak terlalu terang atau ramai.
+- Gerakan lambat dan stabil terlihat paling mewah.
+
+Cara mengompres
+- Dengan ffmpeg (jika terpasang). Pakai frame rate sumber (jangan tambahkan -r):
+  ffmpeg -i sumber.mp4 -an -vf "scale=1920:-2" -c:v libx264 -b:v 3000k -maxrate 4800k -bufsize 6000k -preset veryslow -pix_fmt yuv420p -movflags +faststart hero-hd.mp4
+  ffmpeg -i sumber.mp4 -an -vf "scale=1280:-2" -c:v libx264 -b:v 1500k -maxrate 2400k -bufsize 3000k -preset veryslow -pix_fmt yuv420p -movflags +faststart hero-sd.mp4
+- Tanpa ffmpeg: HandBrake (gratis), preset "Fast 1080p30" dan "Fast 720p30", hapus audio, centang "Web optimized".
+- Di Windows tanpa alat tambahan: transcoder bawaan lewat PowerShell (MediaTranscoder), lalu pindahkan atom moov ke depan.
+
+Perilaku otomatis
+- Foto tampil dulu, video fade in begitu siap diputar.
+- Video berhenti saat hero keluar layar (hemat baterai).
+- Pengguna dengan "reduce motion" atau mode hemat data tetap melihat foto saja.
+
+REVISI KLIEN (1 Desember 2026)
+Tiga klip dibuang dari sumber asli supaya hanya rekaman lapangan lokal yang tampil: tangan di meja gambar (8,0 sampai 12,0 dtk),
+cetak biru dengan watermark situs stok (12,0 sampai 17,0 dtk), dan tumpukan kayu (24,9 sampai 28,9 dtk). Sisa tiga bagian
+(udara lokasi, pengecoran dan bekisting, pengaci dan perancah) disambung langsung: 0 sampai 8,0 dtk, 17,0 sampai 24,9 dtk, 28,9 sampai 36,8 dtk dari sumber.
+Perintah encode ulang: lihat filter trim + concat di riwayat commit "Revisi klien 1 Desember 2026".
