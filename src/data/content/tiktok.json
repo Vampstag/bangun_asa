@@ -1,6 +1,6 @@
 {
   "_info": "Dihasilkan oleh tools/sync-tiktok.cjs (npm run sync:tiktok). Jangan diedit manual; jalankan ulang skrip untuk memperbarui.",
-  "fetchedAt": "2026-12-21",
+  "fetchedAt": "2026-12-24",
   "profile": {
     "handle": "bangun_asa",
     "name": "Bangun Asa",
@@ -8,6 +8,11 @@
     "url": "https://www.tiktok.com/@bangun_asa"
   },
   "videos": [
+    {
+      "id": "7722791716721331476",
+      "url": "https://www.tiktok.com/@bangun_asa/video/7722791716721331476",
+      "cover": "tt-7722791716721331476.webp"
+    },
     {
       "id": "7721689640821935381",
       "url": "https://www.tiktok.com/@bangun_asa/video/7721689640821935381",
@@ -42,11 +47,6 @@
       "id": "7713434689607896328",
       "url": "https://www.tiktok.com/@bangun_asa/video/7713434689607896328",
       "cover": "tt-7713434689607896328.webp"
-    },
-    {
-      "id": "7712658848439422215",
-      "url": "https://www.tiktok.com/@bangun_asa/video/7712658848439422215",
-      "cover": "tt-7712658848439422215.webp"
     }
   ]
 }
